@@ -1,88 +1,45 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
+
 import { archives, parseBlogDate, posts } from '@/content/blog/publication'
 import { countryPages } from '@/content/world-journey'
 import { siteConfig } from '@/lib/seo'
 
-/**
- * Dynamic sitemap generation for the travel journal.
- */
+const ninetyDays = 90 * 24 * 60 * 60 * 1000
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = siteConfig.url
-  const currentDate = new Date()
-
-  // Main static pages
-  const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/world`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/vlogs`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/packing-checklist`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-  ]
-
-  const countryPageEntries: MetadataRoute.Sitemap = countryPages.map(
-    (country) => ({
-      url: `${baseUrl}/countries/${country.slug}`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    }),
-  )
-
-  const monthlyArchivePages: MetadataRoute.Sitemap = archives.map((archive) => {
-    const archiveDate = parseBlogDate(archive.date)
-    const isRecent =
-      currentDate.getTime() - archiveDate.getTime() < 90 * 24 * 60 * 60 * 1000
-
-    return {
-      url: `${baseUrl}${archive.url}`,
-      lastModified: archiveDate,
-      changeFrequency: isRecent ? 'weekly' : ('monthly' as const),
-      priority: isRecent ? 0.8 : 0.6,
-    }
+  const now = new Date()
+  const page = (
+    path: string,
+    changeFrequency: 'weekly' | 'monthly',
+    priority: number,
+    lastModified = now,
+  ) => ({
+    url: `${siteConfig.url}${path}`,
+    lastModified,
+    changeFrequency,
+    priority,
   })
-
-  const individualPostPages: MetadataRoute.Sitemap = posts.map((post) => {
-    const postDate = parseBlogDate(post.date)
-    const isRecent =
-      currentDate.getTime() - postDate.getTime() < 90 * 24 * 60 * 60 * 1000
-
-    return {
-      url: `${baseUrl}${post.url}`,
-      lastModified: postDate,
-      changeFrequency: isRecent ? 'weekly' : ('monthly' as const),
-      priority: isRecent ? 0.9 : 0.7,
-    }
-  })
+  const dated = (path: string, date: string, recent: number, older: number) => {
+    const lastModified = parseBlogDate(date)
+    const isRecent = now.getTime() - lastModified.getTime() < ninetyDays
+    return page(
+      path,
+      isRecent ? 'weekly' : 'monthly',
+      isRecent ? recent : older,
+      lastModified,
+    )
+  }
 
   return [
-    ...staticPages,
-    ...countryPageEntries,
-    ...monthlyArchivePages,
-    ...individualPostPages,
+    page('', 'weekly', 1.0),
+    page('/blog', 'weekly', 0.9),
+    page('/world', 'weekly', 0.9),
+    page('/vlogs', 'weekly', 0.8),
+    page('/packing-checklist', 'monthly', 0.7),
+    ...countryPages.map((country) =>
+      page(`/countries/${country.slug}`, 'monthly', 0.7),
+    ),
+    ...archives.map((archive) => dated(archive.url, archive.date, 0.8, 0.6)),
+    ...posts.map((post) => dated(post.url, post.date, 0.9, 0.7)),
   ]
 }

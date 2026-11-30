@@ -1,5 +1,5 @@
-import { siteConfig } from '@/lib/seo'
 import { parseBlogDate, posts } from '@/content/blog/publication'
+import { siteConfig } from '@/lib/seo'
 
 function escapeXml(text: string): string {
   return text
@@ -13,11 +13,7 @@ function escapeXml(text: string): string {
 export async function GET() {
   const baseUrl = siteConfig.url
 
-  const sortedPosts = [...posts].sort(
-    (a, b) => parseBlogDate(b.date).getTime() - parseBlogDate(a.date).getTime(),
-  )
-
-  const rssItems = sortedPosts
+  const rssItems = posts
     .map((post) => {
       const postUrl = `${baseUrl}${post.url}`
       const pubDate = parseBlogDate(post.date).toUTCString()
