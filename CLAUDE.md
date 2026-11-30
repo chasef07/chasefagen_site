@@ -9,7 +9,8 @@ See `README.md` for setup, commands, routes, and content authoring instructions.
 Development and production builds explicitly use Webpack.
 
 Run `bun test` for content and behavior checks, and `bun run check` for
-formatting, lint, and a production build.
+formatting, lint, and a production build. After a build, run
+`bun run start` and `bun scripts/smoke-routes.ts` to check every sitemap route.
 
 ## Content ownership
 
@@ -21,6 +22,15 @@ Use its date parser for both ISO calendar dates and legacy display dates.
 `src/lib/journal.ts` groups published entries into journal years and months.
 `src/lib/seo.ts` owns the site identity, canonical URL, metadata, and structured
 data. The App Router exposes the RSS feed, sitemap, and robots directives.
+`src/lib/countries.ts` owns country codes and regions, including region colors.
+`src/content/world-journey.ts` owns country pages and the globe route.
+
+## Components
+
+`src/components/journal/` holds the server-rendered page sections, and
+`PageHeader` owns the shared page title block. `src/components/globe/` holds the
+client-only globe; `GlobeScene` loads through `next/dynamic` so Three.js stays
+out of other pages.
 
 ## Configuration
 
