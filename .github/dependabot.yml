@@ -20,8 +20,6 @@ updates:
         patterns:
           - 'tailwindcss'
           - '@tailwindcss/*'
-          - 'framer-motion'
-          - 'lucide-react'
       tooling:
         patterns:
           - 'eslint*'
