@@ -72,11 +72,11 @@ export const blogArchives: BlogArchive[] = [
   {
     year: 2026,
     slug: 'november',
-    title: 'November 2026: Hibernation in Florida',
+    title: 'November 2026: Florida to Santa Teresa',
     date: '2026-11-18',
     displayDate: 'November 2026',
     excerpt:
-      'Six weeks of rest, family, and consistent training at home in Clearwater before the next adventures in Costa Rica, Europe, and Georgia.',
+      'Six weeks of rest and family at home in Clearwater, then back to Santa Teresa to surf big waves with Rachel on her first trip to Costa Rica.',
     image: '/assets/images/misc/posttrip.jpg',
   },
   {
