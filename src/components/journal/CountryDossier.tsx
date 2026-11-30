@@ -10,7 +10,7 @@ import {
 } from '@/content/blog/publication'
 import { foodData } from '@/content/food-data'
 import type { CountryPage } from '@/content/world-journey'
-import { getCountry, regionNames } from '@/lib/countries'
+import { getCountry, regions } from '@/lib/countries'
 import { isPreoptimizedImage } from '@/lib/images'
 
 export function CountryDossier({ country }: { country: CountryPage }) {
@@ -26,7 +26,7 @@ export function CountryDossier({ country }: { country: CountryPage }) {
           <Link href="/world" className="hover:text-accent">
             The world
           </Link>
-          {region && ` · ${regionNames[region]}`}
+          {region && ` · ${regions[region].name}`}
         </p>
         <h1 className="flex flex-wrap items-center gap-x-6 gap-y-2 font-display text-[clamp(3rem,9vw,7.5rem)] leading-[0.9] font-light tracking-[-0.035em] italic">
           {country.name}
