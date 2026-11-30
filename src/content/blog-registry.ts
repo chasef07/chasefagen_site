@@ -35,7 +35,6 @@ export type BlogArchive = {
   displayDate: string
   excerpt: string
   image: string
-  imageFit?: 'cover' | 'contain'
   imagePosition?: string
 }
 

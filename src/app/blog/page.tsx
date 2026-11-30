@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 import { EntryList } from '@/components/journal/EntryList'
-import { archives, posts } from '@/content/blog/publication'
+import { posts } from '@/content/blog/publication'
 import { countryPages } from '@/content/world-journey'
 import { buildJournalYears } from '@/lib/journal'
 import { generatePageMetadata } from '@/lib/seo'
@@ -14,7 +14,7 @@ export const metadata = generatePageMetadata({
 })
 
 export default function EntriesPage() {
-  const years = buildJournalYears(posts, archives)
+  const years = buildJournalYears(posts)
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 sm:px-8">

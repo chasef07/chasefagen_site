@@ -2,13 +2,13 @@ import Link from 'next/link'
 
 import { RouteBand } from '@/components/journal/RouteBand'
 import { SiteNav } from '@/components/journal/SiteNav'
-import { archives, posts } from '@/content/blog/publication'
+import { posts } from '@/content/blog/publication'
 import { currentJourneyStop, upcomingCountries } from '@/content/world-journey'
 import { buildJournalYears } from '@/lib/journal'
 import { buildRouteBand } from '@/lib/route-band'
 
 const routeCells = buildRouteBand(
-  buildJournalYears(posts, archives).flatMap((year) => year.months),
+  buildJournalYears(posts).flatMap((year) => year.months),
   upcomingCountries,
 )
 

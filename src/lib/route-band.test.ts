@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
-import { archives, posts } from '@/content/blog/publication'
+import { posts } from '@/content/blog/publication'
 import { upcomingCountries } from '@/content/world-journey'
 import { buildJournalYears, type JournalMonth } from './journal'
 import { buildRouteBand } from './route-band'
 
-const months = buildJournalYears(posts, archives).flatMap((year) => year.months)
+const months = buildJournalYears(posts).flatMap((year) => year.months)
 
 describe('Route band', () => {
   const cells = buildRouteBand(months, upcomingCountries)
