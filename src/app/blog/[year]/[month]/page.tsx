@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { EntryList } from '@/components/journal/EntryList'
+import { PageHeader } from '@/components/journal/PageHeader'
 import {
   archiveStaticParams,
   getAdjacentArchives,
@@ -81,23 +82,22 @@ export default async function ArchivePage({ params }: Props) {
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 sm:px-8">
-      <header className="flex flex-col gap-5 border-b border-rule pt-14 pb-12 sm:pt-20">
-        <p className="font-mono text-[13px] tracking-[0.08em] text-ink-soft uppercase">
-          {monthPosts.length} {monthPosts.length === 1 ? 'entry' : 'entries'}
-          {countries.length > 0 && ` · ${countries.join(', ')}`}
-        </p>
-        <h1 className="font-display text-[clamp(3.5rem,11vw,9rem)] leading-[0.88] font-light tracking-[-0.035em] italic">
-          {archive.displayDate}
-        </h1>
+      <PageHeader
+        eyebrow={
+          <>
+            {monthPosts.length} {monthPosts.length === 1 ? 'entry' : 'entries'}
+            {countries.length > 0 && ` · ${countries.join(', ')}`}
+          </>
+        }
+        title={archive.displayDate}
+        lede={archive.excerpt}
+      >
         {subtitle && (
           <p className="font-display text-[clamp(1.5rem,3vw,2.25rem)] leading-tight">
             {subtitle}
           </p>
         )}
-        <p className="max-w-2xl text-xl leading-relaxed text-ink-soft">
-          {archive.excerpt}
-        </p>
-      </header>
+      </PageHeader>
 
       {photos.length > 0 && (
         <section

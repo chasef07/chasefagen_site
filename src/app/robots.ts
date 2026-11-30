@@ -1,45 +1,27 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
+
 import { siteConfig } from '@/lib/seo'
 
-/**
- * Dynamic robots.txt generation for Next.js App Router
- * Provides proper crawling directives for search engines and AI bots
- */
+const crawler = ['/api/', '/_next/', '/admin/']
+const aiCrawler = ['/api/', '/admin/']
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/_next/', '/admin/', '/*.json$', '/private/'],
+        disallow: [...crawler, '/*.json$', '/private/'],
       },
-      // Specific rules for major search engines
-      {
-        userAgent: 'Googlebot',
-        allow: '/',
-        disallow: ['/api/', '/_next/', '/admin/'],
-      },
-      {
-        userAgent: 'Bingbot',
-        allow: '/',
-        disallow: ['/api/', '/_next/', '/admin/'],
-      },
-      // AI/LLM bot permissions
+      { userAgent: 'Googlebot', allow: '/', disallow: crawler },
+      { userAgent: 'Bingbot', allow: '/', disallow: crawler },
       {
         userAgent: ['GPTBot', 'ChatGPT-User'],
         allow: '/',
-        disallow: ['/api/', '/admin/'],
+        disallow: aiCrawler,
       },
-      {
-        userAgent: 'AnthropicBot',
-        allow: '/',
-        disallow: ['/api/', '/admin/'],
-      },
-      {
-        userAgent: 'PerplexityBot',
-        allow: '/',
-        disallow: ['/api/', '/admin/'],
-      },
+      { userAgent: 'AnthropicBot', allow: '/', disallow: aiCrawler },
+      { userAgent: 'PerplexityBot', allow: '/', disallow: aiCrawler },
     ],
     sitemap: `${siteConfig.url}/sitemap.xml`,
     host: siteConfig.url,

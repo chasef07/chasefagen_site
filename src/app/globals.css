@@ -23,19 +23,6 @@
 
 :root {
   color-scheme: light;
-
-  /* The WebGL globe reads these names directly. */
-  --ui-body-bg: #f3eee3;
-  --ui-bg-strong: #eae2d2;
-  --ui-bg-elevated: #fbf8f2;
-  --ui-border-strong: #b5a990;
-  --ui-text-primary: #211c16;
-  --ui-text-muted: #6b6257;
-  --ui-accent: #a8461f;
-  --ui-current-location: #a8461f;
-  --ui-globe-bg: #f3eee3;
-  --ui-globe-sphere: #fbf8f2;
-  --ui-globe-line: #b5a990;
 }
 
 @layer base {

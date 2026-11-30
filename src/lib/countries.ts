@@ -1,13 +1,16 @@
 export type Region =
   'home' | 'middle-east' | 'africa' | 'asia' | 'latin-america' | 'europe'
 
-export const regionNames: Record<Region, string> = {
-  home: 'Home',
-  'middle-east': 'Middle East & Caucasus',
-  africa: 'Africa',
-  asia: 'Asia',
-  'latin-america': 'Latin America',
-  europe: 'Europe',
+export const regions: Record<Region, { name: string; fill: string }> = {
+  home: { name: 'Home', fill: 'bg-region-home' },
+  'middle-east': {
+    name: 'Middle East & Caucasus',
+    fill: 'bg-region-middle-east',
+  },
+  africa: { name: 'Africa', fill: 'bg-region-africa' },
+  asia: { name: 'Asia', fill: 'bg-region-asia' },
+  'latin-america': { name: 'Latin America', fill: 'bg-region-latin-america' },
+  europe: { name: 'Europe', fill: 'bg-region-europe' },
 }
 
 const countries = {

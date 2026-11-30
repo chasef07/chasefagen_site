@@ -3,54 +3,54 @@
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useState } from 'react'
+
+import type { GeoJSON } from '@/components/globe/GlobeScene'
+import { useMediaQuery } from '@/components/globe/useMediaQuery'
 import {
   journeyRoute,
   journeyStopKey,
   type JourneyStop,
 } from '@/content/world-journey'
-import { fetchGeoJSON, type GeoJSON } from '@/utils/geojson-loader'
 
-const GlobeScene = dynamic(() => import('../GlobeScene'), {
+const GlobeScene = dynamic(() => import('@/components/globe/GlobeScene'), {
   ssr: false,
 })
-
-type GlobeStatus = 'loading' | 'retrying' | 'ready' | 'failed'
 
 export default function GlobeExperience() {
   const [selectedCountry, setSelectedCountry] = useState<JourneyStop | null>(
     null,
   )
   const [geoData, setGeoData] = useState<GeoJSON | null>(null)
-  const [status, setStatus] = useState<GlobeStatus>('loading')
+  const [failed, setFailed] = useState(false)
+  const [retrying, setRetrying] = useState(false)
   const [sceneReady, setSceneReady] = useState(false)
-  const [isDesktop, setIsDesktop] = useState(false)
+  const isDesktop = useMediaQuery('(min-width: 1024px)')
 
-  useEffect(() => {
-    const query = window.matchMedia('(min-width: 1024px)')
-    const update = () => setIsDesktop(query.matches)
-    update()
-    query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
-  }, [])
-
-  const load = useCallback(async (retrying = false) => {
-    if (retrying) setSceneReady(false)
-    setStatus(retrying ? 'retrying' : 'loading')
-    try {
-      setGeoData(await fetchGeoJSON())
-    } catch {
-      setStatus('failed')
-    }
-  }, [])
+  const load = useCallback(
+    () =>
+      fetch('/data/countries.geojson')
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`GeoJSON request failed: ${response.status}`)
+          }
+          return response.json()
+        })
+        .then(setGeoData, () => setFailed(true)),
+    [],
+  )
   const markSceneReady = useCallback(() => setSceneReady(true), [])
 
   useEffect(() => {
     void load()
   }, [load])
 
-  useEffect(() => {
-    if (geoData && sceneReady) setStatus('ready')
-  }, [geoData, sceneReady])
+  const status = failed
+    ? 'failed'
+    : geoData && sceneReady
+      ? 'ready'
+      : retrying
+        ? 'retrying'
+        : 'loading'
 
   const guidance = isDesktop
     ? 'Click and drag to explore destinations'
@@ -69,7 +69,12 @@ export default function GlobeExperience() {
             </p>
             <button
               type="button"
-              onClick={() => void load(true)}
+              onClick={() => {
+                setFailed(false)
+                setRetrying(true)
+                setSceneReady(false)
+                void load()
+              }}
               className="min-h-11 border border-ink px-4 font-mono text-[13px] tracking-[0.08em] uppercase hover:bg-ink hover:text-paper"
             >
               Retry globe
@@ -78,8 +83,8 @@ export default function GlobeExperience() {
         ) : (
           <div className="relative h-full w-full">
             <GlobeScene
-              onSelectCountry={setSelectedCountry}
-              selectedCountry={selectedCountry}
+              onSelect={setSelectedCountry}
+              selected={selectedCountry}
               geoData={geoData}
               isMobile={!isDesktop}
               onReady={markSceneReady}

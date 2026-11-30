@@ -9,8 +9,6 @@ export interface BlogPost {
   excerpt: string
   slug: string
   year: string
-  readingTime?: number
-  tags?: string[]
 }
 
 export interface BlogImage {

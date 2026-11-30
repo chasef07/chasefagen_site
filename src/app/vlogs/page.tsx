@@ -1,5 +1,6 @@
 import Image from 'next/image'
 
+import { PageHeader } from '@/components/journal/PageHeader'
 import { vlogsData } from '@/content/vlogs-data'
 import { generatePageMetadata } from '@/lib/seo'
 
@@ -13,17 +14,11 @@ export const metadata = generatePageMetadata({
 export default function VlogsPage() {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 sm:px-8">
-      <header className="flex flex-col gap-5 border-b border-rule pt-14 pb-12 sm:pt-20">
-        <p className="font-mono text-[13px] tracking-[0.08em] text-ink-soft uppercase">
-          {vlogsData.length} videos
-        </p>
-        <h1 className="font-display text-[clamp(3.5rem,11vw,9rem)] leading-[0.88] font-light tracking-[-0.035em] italic">
-          Vlogs
-        </h1>
-        <p className="max-w-2xl text-xl leading-relaxed text-ink-soft">
-          Travel stories that work better in motion.
-        </p>
-      </header>
+      <PageHeader
+        eyebrow={<>{vlogsData.length} videos</>}
+        title="Vlogs"
+        lede="Travel stories that work better in motion."
+      />
 
       <ul className="grid gap-x-6 gap-y-12 pt-12 sm:grid-cols-2 lg:grid-cols-3">
         {vlogsData.map((vlog) => (

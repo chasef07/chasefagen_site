@@ -1,11 +1,7 @@
-import { Metadata } from 'next'
-import { BlogPost } from '@/types/blog'
-import type { PublishedPost } from '@/content/blog/publication'
-import { monthSlug, parseBlogDate, postPath } from '@/content/blog/publication'
+import type { Metadata } from 'next'
 
-/**
- * SEO configuration and utilities for Chase Fagen's travel journal.
- */
+import type { PublishedPost } from '@/content/blog/publication'
+import { parseBlogDate } from '@/content/blog/publication'
 
 export const siteConfig = {
   name: 'Chase Fagen Blog',
@@ -26,9 +22,6 @@ export const siteConfig = {
   ],
 } as const
 
-/**
- * Generate comprehensive metadata for pages
- */
 export function generatePageMetadata({
   title,
   description,
@@ -132,34 +125,27 @@ export function generatePostMetadata(post: PublishedPost): Metadata {
   })
 }
 
-/**
- * Generate JSON-LD structured data for articles
- */
-export function generateArticleJsonLd(
-  post: BlogPost,
-  images: string[] = [],
-): object {
-  const imageUrls =
-    images.length > 0
-      ? images
-      : post.images?.map((img) =>
-          img.src.startsWith('http') ? img.src : `${siteConfig.url}${img.src}`,
-        ) || []
+const sameAs = [
+  `https://twitter.com/${siteConfig.author.twitter.replace('@', '')}`,
+  `https://instagram.com/${siteConfig.author.instagram.replace('@', '')}`,
+]
 
+export function generateArticleJsonLd(post: PublishedPost): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.excerpt,
-    image: imageUrls,
+    image: post.images.map((image) =>
+      image.src.startsWith('http')
+        ? image.src
+        : `${siteConfig.url}${image.src}`,
+    ),
     author: {
       '@type': 'Person',
       name: siteConfig.author.name,
       url: siteConfig.url,
-      sameAs: [
-        `https://twitter.com/${siteConfig.author.twitter?.replace('@', '')}`,
-        `https://instagram.com/${siteConfig.author.instagram?.replace('@', '')}`,
-      ],
+      sameAs,
     },
     publisher: {
       '@type': 'Organization',
@@ -173,11 +159,7 @@ export function generateArticleJsonLd(
     dateModified: parseBlogDate(post.date).toISOString(),
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `${siteConfig.url}${postPath(
-        post.year,
-        monthSlug(post.date),
-        post.slug,
-      )}`,
+      '@id': `${siteConfig.url}${post.url}`,
     },
     articleSection: 'Travel',
     keywords: [
@@ -190,15 +172,10 @@ export function generateArticleJsonLd(
       '@type': 'Place',
       name: post.location,
     },
-    ...(post.readingTime && {
-      timeRequired: `PT${post.readingTime}M`,
-    }),
+    timeRequired: `PT${post.readingTime}M`,
   }
 }
 
-/**
- * Generate JSON-LD for website/organization
- */
 export function generateWebsiteJsonLd(): object {
   return {
     '@context': 'https://schema.org',
@@ -211,16 +188,10 @@ export function generateWebsiteJsonLd(): object {
       name: siteConfig.author.name,
       url: siteConfig.url,
     },
-    sameAs: [
-      `https://twitter.com/${siteConfig.author.twitter?.replace('@', '')}`,
-      `https://instagram.com/${siteConfig.author.instagram?.replace('@', '')}`,
-    ],
+    sameAs,
   }
 }
 
-/**
- * Generate JSON-LD for breadcrumb navigation
- */
 export function generateBreadcrumbJsonLd(
   items: Array<{ name: string; url: string }>,
 ): object {

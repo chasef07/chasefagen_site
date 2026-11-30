@@ -15,7 +15,7 @@ export type BlogArchive = SourceArchive & {
   url: string
 }
 
-export function calculateReadingTime(content: string): number {
+function readingMinutes(content: string): number {
   const words = content.trim().split(/\s+/).filter(Boolean).length
   return Math.max(1, Math.ceil(words / 200))
 }
@@ -154,7 +154,7 @@ export function createBlogPublication(
 
     return {
       ...post,
-      readingTime: calculateReadingTime(post.content),
+      readingTime: readingMinutes(post.content),
       url: postPath(post.year, month, post.slug),
       entryNumber: newestFirst.length - index,
     }
@@ -262,16 +262,4 @@ export function getArchivesForCountry(countryName: string): BlogArchive[] {
         .map((archive) => [archive.url, archive]),
     ).values(),
   ]
-}
-
-export function getPostCardImage(post: BlogPost): string {
-  return (
-    post.images[0]?.src ??
-    getArchiveForPost(post)?.image ??
-    '/assets/images/misc/posttrip.jpg'
-  )
-}
-
-export function getPostCardImagePosition(post: BlogPost): string | undefined {
-  return post.images[0]?.imagePosition ?? getArchiveForPost(post)?.imagePosition
 }

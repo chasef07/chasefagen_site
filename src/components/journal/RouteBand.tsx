@@ -5,9 +5,8 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 
 import type { Region } from '@/lib/countries'
-import { regionNames } from '@/lib/countries'
+import { regions } from '@/lib/countries'
 import type { RouteCell } from '@/lib/route-band'
-import { regionFill } from '@/components/journal/region-fill'
 
 const countryName = new Intl.DisplayNames(['en'], { type: 'region' })
 
@@ -48,13 +47,13 @@ export function RouteBand({ cells }: { cells: RouteCell[] }) {
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 font-mono text-[11px] tracking-wider text-ink-soft uppercase">
         <p>The route · {cells[0]?.label} → now</p>
         <ul className="hidden flex-wrap gap-x-4 gap-y-1 md:flex">
-          {(Object.keys(regionNames) as Region[]).map((region) => (
+          {(Object.keys(regions) as Region[]).map((region) => (
             <li key={region} className="flex items-center gap-1.5">
               <span
                 aria-hidden="true"
-                className={`size-2.5 ${regionFill[region]}`}
+                className={`size-2.5 ${regions[region].fill}`}
               />
-              {regionNames[region]}
+              {regions[region].name}
             </li>
           ))}
           <li className="flex items-center gap-1.5">
@@ -97,7 +96,7 @@ export function RouteBand({ cells }: { cells: RouteCell[] }) {
                       {cell.segments.map((segment) => (
                         <span
                           key={segment.code}
-                          className={`block min-h-1 transition-opacity group-hover:opacity-80 ${regionFill[segment.region]}`}
+                          className={`block min-h-1 transition-opacity group-hover:opacity-80 ${regions[segment.region].fill}`}
                           style={{ flexGrow: segment.entries }}
                         />
                       ))}

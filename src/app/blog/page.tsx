@@ -1,7 +1,8 @@
 import Link from 'next/link'
 
 import { EntryList } from '@/components/journal/EntryList'
-import { archives, posts } from '@/content/blog/publication'
+import { PageHeader } from '@/components/journal/PageHeader'
+import { posts } from '@/content/blog/publication'
 import { countryPages } from '@/content/world-journey'
 import { buildJournalYears } from '@/lib/journal'
 import { generatePageMetadata } from '@/lib/seo'
@@ -14,18 +15,18 @@ export const metadata = generatePageMetadata({
 })
 
 export default function EntriesPage() {
-  const years = buildJournalYears(posts, archives)
+  const years = buildJournalYears(posts)
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 sm:px-8">
-      <header className="flex flex-col gap-5 border-b border-rule pt-14 pb-12 sm:pt-20">
-        <p className="font-mono text-[13px] tracking-[0.08em] text-ink-soft uppercase">
-          {posts.length} entries · {countryPages.length} countries
-        </p>
-        <h1 className="font-display text-[clamp(3.5rem,11vw,9rem)] leading-[0.88] font-light tracking-[-0.035em] italic">
-          Every entry
-        </h1>
-      </header>
+      <PageHeader
+        eyebrow={
+          <>
+            {posts.length} entries · {countryPages.length} countries
+          </>
+        }
+        title="Every entry"
+      />
 
       {years.map((year) => (
         <section

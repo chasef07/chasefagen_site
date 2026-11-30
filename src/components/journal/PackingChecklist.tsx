@@ -128,6 +128,8 @@ export function PackingChecklist() {
   useEffect(() => {
     try {
       const saved = localStorage.getItem(storageKey)
+      // localStorage exists only after hydration, so restore progress here.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (saved !== null) setCheckedItems(parsePackingProgress(saved, itemIds))
     } catch {
       setStorageError(
