@@ -11,7 +11,7 @@ A personal travel journal built with Next.js 16 and React 19. It has a date-base
 
 ## Getting started
 
-Install [Bun](https://bun.sh/) 1.4.3, the `packageManager` version, then run:
+Install [Bun](https://bun.sh/) 1.5.0, the `packageManager` version, then run:
 
 ```bash
 bun install --frozen-lockfile
