@@ -14,11 +14,13 @@ export function CountryFlag({
   const code = getCountryCode(country)
   if (!code) return null
 
+  // Nepal's flag is not a rectangle, so a box around it looks wrong.
+  const shape = code === 'NP' ? '' : 'rounded-xs outline outline-black/20'
   return (
     <span
       {...props}
       aria-hidden="true"
-      className={`fi shrink-0 fi-${code.toLowerCase()} ${className ?? ''}`}
+      className={`fi shrink-0 ${shape} fi-${code.toLowerCase()} ${className ?? ''}`}
     />
   )
 }

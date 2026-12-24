@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 import { archives, parseBlogDate, posts } from '@/content/blog/publication'
-import { countryPages } from '@/content/world-journey'
+import { countryPages } from '@/content/country-pages'
 import { siteConfig } from '@/lib/seo'
 
 const ninetyDays = 90 * 24 * 60 * 60 * 1000

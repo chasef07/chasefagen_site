@@ -38,24 +38,20 @@ export function ThenAndNow({ themes }: { themes: StoryTheme[] }) {
               className="flex flex-col gap-3 border-t-[3px] border-ink pt-3.5"
             >
               <p className="flex items-center gap-2.5 font-semibold">
-                <CountryFlag
-                  country={moment.country}
-                  className="rounded-xs text-2xl outline outline-black/20"
-                />
-                {moment.date}
+                <CountryFlag country={moment.country} className="text-2xl" />
+                <span className="leading-tight">
+                  {moment.place}
+                  <span className="block font-normal">{moment.date}</span>
+                </span>
               </p>
               <blockquote
                 cite={moment.url}
                 className="flex-1 font-display text-2xl leading-tight font-semibold"
               >
-                {moment.quote}
+                <Link href={moment.url} className="hover:text-accent">
+                  {moment.quote}
+                </Link>
               </blockquote>
-              <Link
-                href={moment.url}
-                className="flex min-h-11 w-fit items-center underline underline-offset-4 hover:text-accent"
-              >
-                {moment.place}
-              </Link>
             </li>
           ))}
         </ol>

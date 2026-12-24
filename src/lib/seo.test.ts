@@ -10,8 +10,8 @@ import {
 describe('social metadata', () => {
   test('uses the Chase Fagen Blog brand card', () => {
     const metadata = generatePageMetadata({
-      title: 'World',
-      description: 'Travel notes organized by country.',
+      title: 'Vlogs',
+      description: 'Travel videos.',
       path: '/vlogs',
     })
 

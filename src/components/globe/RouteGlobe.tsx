@@ -110,11 +110,11 @@ export function RouteGlobe({
                 title={country}
                 aria-label={country}
                 aria-current={code === legs[index].code ? 'true' : undefined}
-                className="group grid h-12 w-11 place-items-center border-b-4 border-transparent aria-[current=true]:border-route lg:h-10 lg:w-9"
+                className="group grid h-12 w-11 place-items-center border-b-4 border-transparent aria-[current=true]:border-accent lg:h-10 lg:w-9"
               >
                 <CountryFlag
                   country={country}
-                  className="rounded-xs text-[21px] outline outline-black/20 transition-transform group-hover:scale-125"
+                  className="text-[21px] transition-transform group-hover:scale-125"
                 />
               </a>
             </li>

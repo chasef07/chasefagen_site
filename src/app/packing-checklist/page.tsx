@@ -1,6 +1,7 @@
 import { PackingChecklist } from '@/components/journal/PackingChecklist'
 import { PageHeader } from '@/components/journal/PageHeader'
 import { generatePageMetadata } from '@/lib/seo'
+import { story } from '@/lib/story'
 
 export const metadata = generatePageMetadata({
   title: 'Packing list',
@@ -15,6 +16,7 @@ export default function PackingChecklistPage() {
       <PageHeader
         title="Packing"
         lede="The compact list that made it through a year on the road."
+        route={story.stops}
       />
       <div className="page-width pt-12">
         <PackingChecklist />

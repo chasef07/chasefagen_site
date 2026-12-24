@@ -1,23 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 
 import { getPostsForCountry, posts } from '@/content/blog/publication'
-import { countryPages } from '@/content/world-journey'
-import { buildJournalYears, findClosestEntriesByYear } from './journal'
+import { countryPages } from '@/content/country-pages'
+import { findClosestEntriesByYear } from './journal'
 import { getCountryCode } from './countries'
 
 describe('Journal chronology', () => {
-  test('derives every month from posts and sorts newest first', () => {
-    const years = buildJournalYears(posts)
-
-    expect(years.map(({ year }) => year)).toEqual([2026, 2025, 2024])
-    expect(years[0].months[0].key).toBe('2026-11')
-    expect(
-      years
-        .find(({ year }) => year === 2025)
-        ?.months.find(({ key }) => key === '2025-09')?.posts,
-    ).toHaveLength(1)
-  })
-
   test('finds the nearest entry to today in each journal year', () => {
     const echoes = findClosestEntriesByYear(
       new Date('2026-07-30T12:00:00Z'),

@@ -1,4 +1,5 @@
 import { HeaderGlobe } from '@/components/globe/HeaderGlobe'
+import { preloadLand } from '@/components/globe/land'
 import { CountryFlag } from '@/components/journal/CountryFlag'
 import type { StoryStop } from '@/lib/story'
 
@@ -18,27 +19,38 @@ export function PageHeader({
   /** Shows a globe with the route up to its last stop. */
   route?: StoryStop[]
 }) {
+  const hasGlobe = route.length > 0
+  if (hasGlobe) preloadLand()
   return (
     <header className="bg-sea">
-      <div className="page-width flex flex-wrap items-center justify-between gap-x-12 gap-y-6 pt-6 pb-10 sm:flex-nowrap sm:pt-10 sm:pb-12">
-        <div className="flex min-w-0 flex-col gap-4">
-          <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.02] font-semibold tracking-[-0.02em] text-balance">
+      {/* On a phone the globe sits beside the details, under a full-width title. */}
+      <div className="page-width grid grid-cols-[minmax(0,1fr)_8.5rem] items-center gap-x-6 gap-y-4 pt-6 pb-8 sm:flex sm:justify-between sm:gap-x-12 sm:pt-10 sm:pb-12">
+        <div className="contents min-w-0 sm:flex sm:flex-col sm:gap-4">
+          <h1 className="col-span-full font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.02] font-semibold tracking-[-0.02em] text-balance">
             {title}
           </h1>
           {details && (
-            <div className="flex items-center gap-3 text-lg leading-snug">
+            <div
+              className={`flex gap-x-3 gap-y-2 text-lg leading-snug sm:flex-row sm:items-center ${hasGlobe ? 'flex-col' : 'col-span-full items-center'}`}
+            >
               {country && (
                 <CountryFlag
                   country={country}
-                  className="rounded-xs text-[42px] outline outline-black/20"
+                  className="text-[30px] sm:text-[42px]"
                 />
               )}
               <p>{details}</p>
             </div>
           )}
-          {lede && <p className="max-w-2xl text-xl leading-relaxed">{lede}</p>}
+          {lede && (
+            <p
+              className={`max-w-2xl text-xl leading-relaxed ${details || !hasGlobe ? 'col-span-full row-start-3' : ''}`}
+            >
+              {lede}
+            </p>
+          )}
         </div>
-        {route.length > 0 && <HeaderGlobe route={route} />}
+        {hasGlobe && <HeaderGlobe route={route} />}
       </div>
     </header>
   )

@@ -2,15 +2,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { posts } from '@/content/blog/publication'
 import { moments } from '@/content/story'
-import { countryPages } from '@/content/world-journey'
+import { countryPages } from '@/content/country-pages'
 import type { CountryName } from '@/lib/countries'
-import {
-  buildStory,
-  routeToCountry,
-  routeToPost,
-  shortTitle,
-  story,
-} from '@/lib/story'
+import { buildStory, routeToCountry, routeToPost, story } from '@/lib/story'
 
 describe('the home page story', () => {
   test('ends on the latest entry', () => {
@@ -95,21 +89,5 @@ describe('the home page story', () => {
         moment.country as (typeof story.stops)[number]['country'],
       )
     }
-  })
-
-  test('shortens titles that only repeat the date and place', () => {
-    expect(shortTitle('January 27th 2025, Nong Khiaw, Laos')).toBe('Nong Khiaw')
-    expect(shortTitle('Wednesday, July 9th, Tokyo, Japan')).toBe('Tokyo')
-    expect(shortTitle('Saturday November 9th 2024, Moshi, Tanzania')).toBe(
-      'Moshi',
-    )
-    expect(shortTitle('March 6th 2025, Koh Rong, Cambodia - Best Day')).toBe(
-      'Best Day',
-    )
-    expect(shortTitle('Ha Giang Loop - RATED')).toBe('Ha Giang Loop - RATED')
-    expect(shortTitle('October 7th Anniversary')).toBe(
-      'October 7th Anniversary',
-    )
-    expect(shortTitle('Approaching 26')).toBe('Approaching 26')
   })
 })

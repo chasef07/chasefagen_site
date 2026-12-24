@@ -7,6 +7,10 @@ export const may2026Posts: BlogPost[] = [
     date: 'May 29, 2026',
     location: 'Ericeira, Portugal',
     country: 'Portugal',
+    alsoVisited: [
+      { country: 'Netherlands', location: 'Utrecht, Netherlands' },
+      { country: 'Belgium', location: 'Ghent, Belgium' },
+    ],
     slug: 'europe-to-ericeira',
     year: '2026',
     excerpt:

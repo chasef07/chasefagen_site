@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import 'flag-icons/css/flag-icons.min.css';
+@import './flags.css';
 
 @theme {
   --color-sea: #8fcbdc;
@@ -29,6 +29,10 @@
     background: var(--color-paper);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
   }
 
   ::selection {

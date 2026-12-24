@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { preloadLand } from '@/components/globe/land'
 import { CountryWall } from '@/components/home/CountryWall'
 import { FollowTheStory } from '@/components/home/FollowTheStory'
 import { ThenAndNow } from '@/components/home/ThenAndNow'
@@ -13,14 +14,18 @@ import { story } from '@/lib/story'
 export const revalidate = 3600
 
 export default function Page() {
+  preloadLand()
   const echoes = findClosestEntriesByYear(new Date(), posts).filter(
-    (echo) => echo.post !== posts[0],
+    ({ post, offsetDays }) => post !== posts[0] && Math.abs(offsetDays) <= 30,
   )
 
   return (
     <main>
-      <h1 className="sr-only">Chase Fagen&apos;s travel journal</h1>
       <div className="bg-sea">
+        <h1 className="page-width pt-3 text-lg leading-snug font-semibold text-balance">
+          A travel journal: {posts.length} entries from {story.countries.length}{' '}
+          countries
+        </h1>
         <FollowTheStory
           moments={story.moments}
           stops={story.stops}
@@ -47,25 +52,24 @@ export default function Page() {
               Newest entries
             </h2>
             <EntryList posts={posts.slice(0, 6)} />
-            <Link
-              href="/blog"
-              className="flex min-h-11 w-fit items-center font-semibold underline underline-offset-4 hover:text-accent"
-            >
+            <Link href="/blog" className="text-link">
               All {posts.length} entries
             </Link>
           </section>
-          <section
-            aria-labelledby="echoes-heading"
-            className="flex min-w-0 flex-[1_1_16rem] flex-col gap-5"
-          >
-            <h2
-              id="echoes-heading"
-              className="font-display text-3xl font-semibold"
+          {echoes.length > 0 && (
+            <section
+              aria-labelledby="echoes-heading"
+              className="flex min-w-0 flex-[1_1_16rem] flex-col gap-5"
             >
-              Around this date
-            </h2>
-            <EchoList echoes={echoes} />
-          </section>
+              <h2
+                id="echoes-heading"
+                className="font-display text-3xl font-semibold"
+              >
+                Around this date
+              </h2>
+              <EchoList echoes={echoes} />
+            </section>
+          )}
         </div>
       </div>
     </main>

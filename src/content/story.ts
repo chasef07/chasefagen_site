@@ -7,8 +7,8 @@ export type Moment = {
   quote: string
   /** Which of the entry's photos to show, counting from 0. */
   photo?: number
-  /** For a country that shares an entry with the next one on the route. */
-  at?: { country: CountryName; place: string }
+  /** Tells the story from one of the entry's `alsoVisited` countries. */
+  at?: CountryName
 }
 
 export type Theme = {
@@ -138,13 +138,13 @@ export const moments: readonly Moment[] = [
     entry: '/blog/2026/may/europe-to-ericeira',
     quote:
       'I really liked the town of Utrecht in the Netherlands and the biking culture',
-    at: { country: 'Netherlands', place: 'Utrecht, Netherlands' },
+    at: 'Netherlands',
   },
   {
     entry: '/blog/2026/may/europe-to-ericeira',
     quote:
       'Rachel and I spent a few days in Belgium and drove to Ghent, Bruges, and through Brussels.',
-    at: { country: 'Belgium', place: 'Ghent, Belgium' },
+    at: 'Belgium',
   },
   {
     entry: '/blog/2026/july/one-year-later-ericeira',

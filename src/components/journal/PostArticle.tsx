@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { EchoList, MarginNote } from '@/components/journal/MarginNotes'
+import { NeighborNav } from '@/components/journal/NeighborNav'
 import { PageHeader } from '@/components/journal/PageHeader'
 import { PostBody } from '@/components/journal/PostBody'
 import type { PublishedPost } from '@/content/blog/publication'
@@ -35,7 +36,10 @@ export function PostArticle({ post }: { post: PublishedPost }) {
   const echoes = findClosestEntriesByYear(
     parseBlogDate(post.date),
     posts,
-  ).filter((echo) => String(echo.year) !== post.year)
+  ).filter(
+    ({ year, offsetDays }) =>
+      String(year) !== post.year && Math.abs(offsetDays) <= 30,
+  )
   const monthSiblings = archive
     ? posts.filter(
         (sibling) =>
@@ -65,7 +69,16 @@ export function PostArticle({ post }: { post: PublishedPost }) {
         title={post.title}
         details={
           <>
-            <span className="font-semibold">{post.location}</span>
+            {country?.href ? (
+              <Link
+                href={country.href}
+                className="font-semibold underline underline-offset-4 hover:text-accent"
+              >
+                {post.location}
+              </Link>
+            ) : (
+              <span className="font-semibold">{post.location}</span>
+            )}
             <br />
             {formatDate(post.date, 'full')}
           </>
@@ -78,30 +91,24 @@ export function PostArticle({ post }: { post: PublishedPost }) {
         <article className="min-w-0 max-w-[42rem] flex-[999_1_34rem]">
           <PostBody post={post} />
 
-          <nav
-            aria-label="More entries"
-            className="mt-16 grid gap-4 border-t border-ink pt-5 text-base sm:grid-cols-2"
-          >
-            {older && (
-              <Link href={older.url} className="group flex flex-col gap-1">
-                <span className="text-ink-soft">← Previous entry</span>
-                <span className="font-display text-xl font-semibold group-hover:text-accent">
-                  {older.title}
-                </span>
-              </Link>
-            )}
-            {newer && (
-              <Link
-                href={newer.url}
-                className="group flex flex-col gap-1 sm:col-start-2 sm:text-right"
-              >
-                <span className="text-ink-soft">Next entry →</span>
-                <span className="font-display text-xl font-semibold group-hover:text-accent">
-                  {newer.title}
-                </span>
-              </Link>
-            )}
-          </nav>
+          <NeighborNav
+            label="More entries"
+            className="mt-16 border-t border-ink pt-5"
+            before={
+              older && {
+                href: older.url,
+                hint: 'Previous entry',
+                label: older.title,
+              }
+            }
+            after={
+              newer && {
+                href: newer.url,
+                hint: 'Next entry',
+                label: newer.title,
+              }
+            }
+          />
         </article>
 
         <aside className="flex min-w-0 flex-[1_1_16rem] flex-col gap-11">
@@ -142,7 +149,7 @@ export function PostArticle({ post }: { post: PublishedPost }) {
             </dl>
           </MarginNote>
           {echoes.length > 0 && (
-            <MarginNote title="Same date, other years">
+            <MarginNote title="Around this date, other years">
               <EchoList echoes={echoes} />
             </MarginNote>
           )}
@@ -153,9 +160,9 @@ export function PostArticle({ post }: { post: PublishedPost }) {
                   <li key={sibling.id}>
                     <Link
                       href={sibling.url}
-                      className="flex gap-3 hover:text-accent"
+                      className="grid grid-cols-[3.75rem_1fr] hover:text-accent"
                     >
-                      <span className="shrink-0 text-ink-soft">
+                      <span className="text-ink-soft">
                         {formatDate(sibling.date, 'short')}
                       </span>
                       <span>{sibling.title}</span>

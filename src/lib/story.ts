@@ -9,11 +9,7 @@ import {
   type Moment,
   type Theme,
 } from '@/content/story'
-import {
-  countryPages,
-  journeyRoute,
-  type JourneyStop,
-} from '@/content/world-journey'
+import { countryPages } from '@/content/country-pages'
 import { getCountry, type Country, type CountryName } from '@/lib/countries'
 import { formatDate } from '@/lib/dates'
 
@@ -27,7 +23,7 @@ export type StoryMoment = {
   url: string
   heading: string
   place: string
-  country: string
+  country: CountryName
   date: string
   entryNumber: number
   isLatest: boolean
@@ -42,7 +38,7 @@ export type StoryTheme = {
     url: string
     quote: string
     place: string
-    country: string
+    country: CountryName
     date: string
   }[]
 }
@@ -82,28 +78,15 @@ function findQuotedPost(
   return post
 }
 
-/** Stops named after a place in the USA end in its name: "Florida, USA". */
-function isIn(country: CountryName, { name }: JourneyStop) {
-  return name === country || name.endsWith(`, ${country}`)
-}
-
 type Visit = { country: Country; post: PublishedPost }
 
 /** Every entry's country in the order visited, after any others it tells about. */
-function buildVisits(
-  oldestFirst: PublishedPost[],
-  moments: readonly Moment[],
-): Visit[] {
+function buildVisits(oldestFirst: PublishedPost[]): Visit[] {
   return oldestFirst.flatMap((post) =>
     [
-      ...moments
-        .filter(({ entry }) => entry === post.url)
-        .map(({ at }) => at?.country),
+      ...(post.alsoVisited ?? []).map(({ country }) => country),
       post.country,
-    ]
-      .map(getCountry)
-      .filter((country) => country !== undefined)
-      .map((country) => ({ country, post })),
+    ].map((name) => ({ country: getCountry(name), post })),
   )
 }
 
@@ -122,15 +105,11 @@ function buildRoute(visits: Visit[]) {
       current.posts.push(post)
       continue
     }
-    const place = journeyRoute.find((stop) => isIn(country.name, stop))
-    if (place) {
-      const [latitude, longitude] = place.coordinates
-      stops.push({
-        country: country.name,
-        code: country.code,
-        coordinates: [longitude, latitude],
-      })
-    }
+    stops.push({
+      country: country.name,
+      code: country.code,
+      coordinates: [...country.coordinates],
+    })
     const slug = country.name.toLowerCase().replaceAll(' ', '-')
     const stay = legs.filter((leg) => leg.country === country.name).length + 1
     legs.push({
@@ -138,21 +117,11 @@ function buildRoute(visits: Visit[]) {
       country: country.name,
       code: country.code,
       href: countryPath(country.name),
-      stop: Math.max(0, stops.length - 1),
+      stop: stops.length - 1,
       posts: [post],
     })
   }
   return { legs, stops }
-}
-
-const datedTitle =
-  /^(?:\w+day,? \w+ \d{1,2}(?:st|nd|rd|th),?(?: \d{4},)?|\w+ \d{1,2}(?:st|nd|rd|th) \d{4},) /
-
-/** Early entries are titled by date and place; the date is already beside them. */
-export function shortTitle(title: string) {
-  const [, ownTitle] = title.split(' - ')
-  if (!datedTitle.test(title)) return title
-  return ownTitle ?? title.replace(datedTitle, '').split(',')[0]
 }
 
 function buildCountries(visits: Visit[]): StoryCountry[] {
@@ -166,7 +135,7 @@ function buildCountries(visits: Visit[]): StoryCountry[] {
     }
     group.entries.push({
       url: post.url,
-      title: shortTitle(post.title),
+      title: post.title,
       date: formatDate(post.date, 'shortYear'),
     })
     countries.set(country.name, group)
@@ -183,7 +152,7 @@ export function buildStory(
     (left, right) => left.entryNumber - right.entryNumber,
   )
   const latest = oldestFirst.at(-1)
-  const visits = buildVisits(oldestFirst, momentRecords)
+  const visits = buildVisits(oldestFirst)
   const { legs, stops } = buildRoute(visits)
   const countries = buildCountries(visits)
 
@@ -192,7 +161,9 @@ export function buildStory(
     heading: string,
     { photo, at }: Pick<Moment, 'photo' | 'at'>,
   ): StoryMoment {
-    const country = at?.country ?? post.country ?? ''
+    const shared = post.alsoVisited?.find(({ country }) => country === at)
+    if (at && !shared) throw new Error(`${post.url} did not also visit ${at}`)
+    const { country, location } = shared ?? post
     const image = photo === undefined ? undefined : post.images[photo]
     if (photo !== undefined && !image) {
       throw new Error(`Story photo ${photo} not found in ${post.url}`)
@@ -200,7 +171,7 @@ export function buildStory(
     return {
       url: post.url,
       heading,
-      place: at?.place ?? post.location,
+      place: location,
       country,
       date: formatDate(post.date, 'long'),
       entryNumber: post.entryNumber,
@@ -210,9 +181,9 @@ export function buildStory(
         alt: image.alt,
         position: image.imagePosition,
       },
-      stop:
-        legs.find((leg) => leg.country === country && leg.posts.includes(post))
-          ?.stop ?? 0,
+      stop: legs.find(
+        (leg) => leg.country === country && leg.posts.includes(post),
+      )!.stop,
     }
   }
 
@@ -220,16 +191,21 @@ export function buildStory(
     toMoment(findQuotedPost(posts, record), record.quote, record),
   )
   // A new entry or country shows up by its title until someone picks a quote.
-  const untold = [
-    latest,
-    ...countries
-      .filter(({ name }) => !moments.some(({ country }) => country === name))
-      .map(({ entries }) => posts.find(({ url }) => url === entries[0].url)),
-  ]
-  for (const post of untold) {
-    if (!post || moments.some(({ url }) => url === post.url)) continue
-    const photo = post.images.length > 0 ? 0 : undefined
-    moments.push(toMoment(post, shortTitle(post.title), { photo }))
+  function addUntold(post: PublishedPost, country: CountryName) {
+    moments.push(
+      toMoment(post, post.title, {
+        photo: post.images.length > 0 ? 0 : undefined,
+        at: country === post.country ? undefined : country,
+      }),
+    )
+  }
+  if (latest && !moments.some(({ isLatest }) => isLatest)) {
+    addUntold(latest, latest.country)
+  }
+  for (const { country, post } of visits) {
+    if (!moments.some((moment) => moment.country === country.name)) {
+      addUntold(post, country.name)
+    }
   }
   moments.sort((left, right) => left.entryNumber - right.entryNumber)
 
@@ -246,7 +222,7 @@ export function buildStory(
         url: post.url,
         quote: record.quote,
         place: post.location,
-        country: post.country ?? '',
+        country: post.country,
         date: formatDate(post.date, 'long'),
       })),
   }))
@@ -270,5 +246,5 @@ function routeTo(leg?: StoryLeg): StoryStop[] {
 export const routeToPost = (post: PublishedPost) =>
   routeTo(story.legs.findLast(({ posts }) => posts.includes(post)))
 
-export const routeToCountry = (country: string) =>
+export const routeToCountry = (country: CountryName) =>
   routeTo(story.legs.findLast((leg) => leg.country === country))

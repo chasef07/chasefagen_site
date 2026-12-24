@@ -4,26 +4,55 @@ import Link from 'next/link'
 import { CountryFlag } from '@/components/journal/CountryFlag'
 import { EntryList } from '@/components/journal/EntryList'
 import { MarginNote } from '@/components/journal/MarginNotes'
+import { NeighborNav } from '@/components/journal/NeighborNav'
 import { PageHeader } from '@/components/journal/PageHeader'
 import {
   getArchivesForCountry,
   getPostsForCountry,
+  type PublishedPost,
 } from '@/content/blog/publication'
 import { foodData } from '@/content/food-data'
-import type { CountryPage } from '@/content/world-journey'
+import type { CountryPage } from '@/content/country-pages'
 import { vlogsData } from '@/content/vlogs-data'
 import { getCountry, regions } from '@/lib/countries'
-import { routeToCountry, story } from '@/lib/story'
+import { DEFAULT_POSITION } from '@/lib/images'
+import { routeToCountry, story, type StoryCountry } from '@/lib/story'
+
+function toNeighbor(hint: string, country?: StoryCountry) {
+  if (!country?.href) return undefined
+  return {
+    href: country.href,
+    hint,
+    label: (
+      <>
+        <CountryFlag country={country.name} />
+        {country.name}
+      </>
+    ),
+  }
+}
+
+/** One photo from each of a few entries, spread across the whole stay. */
+function pickPhotos(posts: PublishedPost[]) {
+  const told = posts.filter(({ images }) => images.length > 0).reverse()
+  const count = Math.min(4, told.length)
+  if (count < 3) return []
+  return Array.from({ length: count }, (_, index) => {
+    const { url, title, images } =
+      told[Math.round((index * (told.length - 1)) / (count - 1))]
+    return { url, title, image: images[0] }
+  })
+}
 
 export function CountryDossier({ country }: { country: CountryPage }) {
   const posts = getPostsForCountry(country.name)
   const archives = getArchivesForCountry(country.name)
   const dishes = foodData[country.name] ?? []
-  const region = getCountry(country.name)?.region
-  const videos = vlogsData.filter((vlog) => {
-    const places: string[] = vlog.countries ?? [vlog.country]
-    return places.includes(country.name)
-  })
+  const { region } = getCountry(country.name)
+  const photos = pickPhotos(posts)
+  const videos = vlogsData.filter(({ countries }) =>
+    countries.includes(country.name),
+  )
   // The USA has no page of its own, so the trip skips over it here.
   const trip = story.countries.filter(({ href }) => href)
   const place = trip.findIndex(({ name }) => name === country.name)
@@ -33,11 +62,38 @@ export function CountryDossier({ country }: { country: CountryPage }) {
     <main>
       <PageHeader
         title={country.name}
-        details={region && regions[region]}
+        details={regions[region]}
         lede={country.description}
         country={country.name}
         route={routeToCountry(country.name)}
       />
+
+      {photos.length > 0 && (
+        <ul
+          className={`page-width grid gap-3 pt-10 ${photos.length === 4 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'}`}
+        >
+          {photos.map(({ url, title, image }) => (
+            <li key={url}>
+              <Link
+                href={url}
+                className="group relative block aspect-[3/4] overflow-hidden rounded-md bg-paper-deep"
+              >
+                <Image
+                  src={image.src}
+                  alt={title}
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 640px) 50vw, 270px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  style={{
+                    objectPosition: image.imagePosition ?? DEFAULT_POSITION,
+                  }}
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
 
       <div className="page-width flex flex-wrap gap-x-16 gap-y-14 pt-12">
         <section
@@ -69,10 +125,10 @@ export function CountryDossier({ country }: { country: CountryPage }) {
           </MarginNote>
           {archives.length > 0 && (
             <MarginNote title="Months here">
-              <ul className="flex flex-col gap-1.5">
+              <ul className="flex flex-col">
                 {archives.map((archive) => (
                   <li key={archive.url}>
-                    <Link href={archive.url} className="hover:text-accent">
+                    <Link href={archive.url} className="text-link">
                       {archive.displayDate}
                     </Link>
                   </li>
@@ -82,14 +138,14 @@ export function CountryDossier({ country }: { country: CountryPage }) {
           )}
           {videos.length > 0 && (
             <MarginNote title="Videos">
-              <ul className="flex flex-col gap-1.5">
+              <ul className="flex flex-col">
                 {videos.map((video) => (
                   <li key={video.id}>
                     <a
                       href={`https://www.youtube.com/watch?v=${video.youtubeId}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="hover:text-accent"
+                      className="text-link"
                     >
                       {video.title} ↗
                     </a>
@@ -109,9 +165,14 @@ export function CountryDossier({ country }: { country: CountryPage }) {
           <h2 id="food-heading" className="font-display text-3xl font-semibold">
             What I ate
           </h2>
-          <div className="grid gap-x-6 gap-y-10 border-t border-ink pt-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            className={`grid gap-x-6 gap-y-10 border-t border-ink pt-6 ${dishes.length > 1 ? 'sm:grid-cols-2 lg:grid-cols-3' : ''}`}
+          >
             {dishes.map((dish) => (
-              <figure key={dish.name} className="flex flex-col gap-3">
+              <figure
+                key={dish.name}
+                className={`grid content-start gap-x-6 gap-y-3 ${dishes.length > 1 ? '' : 'sm:grid-cols-[minmax(0,20rem)_1fr]'}`}
+              >
                 <span className="relative block aspect-[4/3] overflow-hidden rounded-md bg-paper-deep">
                   <Image
                     src={dish.image}
@@ -135,38 +196,11 @@ export function CountryDossier({ country }: { country: CountryPage }) {
         </section>
       )}
 
-      <nav
-        aria-label="Along the route"
-        className="page-width grid gap-4 pt-16 sm:grid-cols-2"
-      >
-        {before?.href && (
-          <Link href={before.href} className="group flex flex-col gap-1">
-            <span className="text-ink-soft">← Country before</span>
-            <span className="flex items-center gap-2.5 font-display text-xl font-semibold group-hover:text-accent">
-              <CountryFlag
-                country={before.name}
-                className="rounded-xs outline outline-black/20"
-              />
-              {before.name}
-            </span>
-          </Link>
-        )}
-        {after?.href && (
-          <Link
-            href={after.href}
-            className="group flex flex-col gap-1 sm:col-start-2 sm:items-end"
-          >
-            <span className="text-ink-soft">Country after →</span>
-            <span className="flex items-center gap-2.5 font-display text-xl font-semibold group-hover:text-accent">
-              {after.name}
-              <CountryFlag
-                country={after.name}
-                className="rounded-xs outline outline-black/20"
-              />
-            </span>
-          </Link>
-        )}
-      </nav>
+      <NeighborNav
+        label="Along the route"
+        before={toNeighbor('Country before', before)}
+        after={toNeighbor('Country after', after)}
+      />
     </main>
   )
 }

@@ -7,15 +7,19 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Globe } from '@/components/globe/globe'
 import { StoryGlobe } from '@/components/globe/StoryGlobe'
 import { CountryFlag } from '@/components/journal/CountryFlag'
+import { DEFAULT_POSITION } from '@/lib/images'
 import type { StoryCountry, StoryMoment, StoryStop } from '@/lib/story'
 
 const READ_MS = 6500
 const SLIDE_MS = 1200
+const PLACE_KEY = 'story-place'
 
 const easeInOut = (t: number) =>
   t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2
 const prefersStill = () =>
   matchMedia('(prefers-reduced-motion: reduce)').matches
+
+const slideKey = ({ url, country }: StoryMoment) => `${url} ${country}`
 
 const roundButton =
   'grid size-12 shrink-0 place-items-center rounded-full bg-ink text-xl leading-none text-white hover:bg-ink-soft'
@@ -40,13 +44,15 @@ export function FollowTheStory({
     ...moments.slice(-1),
     ...moments.slice(0, -1),
   ])
-  const section = useRef<HTMLElement>(null)
   const track = useRef<HTMLOListElement>(null)
   const globe = useRef<Globe>(null)
   const slide = useRef(0)
   const [index, setIndex] = useState(0)
   const [isPlaying, setIsPlaying] = useState(true)
-  const [isResting, setIsResting] = useState(false)
+  const [isOffScreen, setIsOffScreen] = useState(false)
+  const [isHidden, setIsHidden] = useState(false)
+  const [isBeingRead, setIsBeingRead] = useState(false)
+  const isResting = isOffScreen || isHidden || isBeingRead
   const current = slides[index]
 
   const stop = useCallback(() => setIsPlaying(false), [])
@@ -134,33 +140,52 @@ export function FollowTheStory({
     }
   }, [])
 
-  // Play only while someone can see it and nobody is reading or pointing at it.
+  // Coming back from an entry opens the story that led there.
   useEffect(() => {
-    if (!section.current) return
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsResting(!entry.isIntersecting),
-      { threshold: 0.5 },
-    )
-    observer.observe(section.current)
+    const place = sessionStorage.getItem(PLACE_KEY)
+    sessionStorage.removeItem(PLACE_KEY)
+    const next = slides.findIndex((item) => slideKey(item) === place)
+    if (next < 0) return
     // eslint-disable-next-line react-hooks/set-state-in-effect -- known only in the browser
-    if (prefersStill()) setIsPlaying(false)
-    return () => observer.disconnect()
-  }, [])
+    setIsPlaying(false)
+    globe.current?.flyTo(slides[next].stop)
+    if (track.current) {
+      track.current.scrollLeft = next * track.current.clientWidth
+    }
+  }, [slides])
 
   useEffect(() => {
+    if (!track.current) return
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsOffScreen(!entry.isIntersecting),
+      { threshold: 0.5 },
+    )
+    observer.observe(track.current)
+    const onVisibility = () => setIsHidden(document.hidden)
+    document.addEventListener('visibilitychange', onVisibility)
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- known only in the browser
+    if (prefersStill()) setIsPlaying(false)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [])
+
+  // Play only while someone can see it and nobody is reading or pointing at it.
+  useEffect(() => {
     if (!isPlaying || isResting) return
-    const timer = setTimeout(() => {
-      if (!document.hidden) goTo((index + 1) % slides.length)
-    }, READ_MS)
+    const timer = setTimeout(() => goTo((index + 1) % slides.length), READ_MS)
     return () => clearTimeout(timer)
   }, [index, isPlaying, isResting, goTo, slides.length])
 
   return (
     <section
-      ref={section}
       aria-label="Follow the story"
       className="page-width pt-2 pb-6"
       onKeyDown={(event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+          return
+        }
         if (event.key === 'ArrowRight') step(1)
         else if (event.key === 'ArrowLeft') step(-1)
         else return
@@ -182,22 +207,27 @@ export function FollowTheStory({
           <ol
             ref={track}
             aria-label="Stories"
-            aria-live={isPlaying ? 'off' : 'polite'}
             onScroll={followScroll}
             onPointerDown={() => {
               stop()
               releaseTrack()
             }}
+            onPointerEnter={(event) => {
+              if (event.pointerType === 'mouse') setIsBeingRead(true)
+            }}
+            onPointerLeave={() => setIsBeingRead(false)}
+            onFocus={() => setIsBeingRead(true)}
+            onBlur={() => setIsBeingRead(false)}
             onWheel={(event) => {
               if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return
               stop()
               releaseTrack()
             }}
-            className="no-scrollbar relative -mx-1 flex snap-x snap-mandatory items-center overflow-x-auto overscroll-x-contain"
+            className="no-scrollbar relative -mx-1 flex snap-x snap-mandatory items-start overflow-x-auto overflow-y-hidden md:items-center overscroll-x-contain"
           >
             {slides.map((moment, itemIndex) => (
               <li
-                key={`${moment.url} ${moment.country}`}
+                key={slideKey(moment)}
                 aria-hidden={itemIndex !== index}
                 inert={itemIndex !== index}
                 className="flex w-full shrink-0 snap-center snap-always flex-col gap-4 px-1"
@@ -206,7 +236,11 @@ export function FollowTheStory({
               </li>
             ))}
           </ol>
-          <div className="flex items-center gap-3">
+          <p role="status" className="sr-only">
+            {!isPlaying &&
+              `${current.place}, ${current.date}. Story ${index + 1} of ${slides.length}.`}
+          </p>
+          <div className="flex items-center gap-3 max-md:order-first max-md:justify-center max-md:pb-2">
             <button
               type="button"
               aria-label="Previous story"
@@ -246,11 +280,11 @@ export function FollowTheStory({
               aria-label={name}
               aria-current={name === current.country ? 'true' : undefined}
               onClick={() => goToCountry(code)}
-              className="group grid h-11 w-[2.125rem] place-items-center border-b-4 border-transparent aria-[current=true]:border-route"
+              className="group grid h-11 w-[2.125rem] place-items-center border-b-4 border-transparent aria-[current=true]:border-accent"
             >
               <CountryFlag
                 country={name}
-                className="rounded-xs text-[20px] outline outline-black/20 transition-transform group-hover:scale-125 group-aria-[current=true]:scale-115"
+                className="text-[20px] transition-transform group-hover:scale-125 group-aria-[current=true]:scale-115"
               />
             </button>
           </li>
@@ -258,6 +292,18 @@ export function FollowTheStory({
       </ol>
     </section>
   )
+}
+
+/** Without a photo the words fill the slide, and the shorter the bigger. */
+function headingSize({ heading, photo }: StoryMoment) {
+  if (photo) return 'text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1]'
+  if (heading.length <= 60) {
+    return 'text-[clamp(2.5rem,5.4vw,4rem)] leading-[1.04] tracking-[-0.02em]'
+  }
+  if (heading.length <= 90) {
+    return 'text-[clamp(2.125rem,4.6vw,3.375rem)] leading-[1.04] tracking-[-0.02em]'
+  }
+  return 'text-[clamp(1.875rem,3.8vw,2.75rem)] leading-[1.08] tracking-[-0.01em]'
 }
 
 function Slide({
@@ -270,10 +316,7 @@ function Slide({
   return (
     <>
       <div className="flex items-center gap-3">
-        <CountryFlag
-          country={moment.country}
-          className="rounded-xs text-[42px] outline outline-black/20"
-        />
+        <CountryFlag country={moment.country} className="text-[42px]" />
         <p className="min-w-0 leading-tight font-semibold">
           {moment.place}
           <span className="block font-normal">
@@ -282,9 +325,11 @@ function Slide({
           </span>
         </p>
       </div>
-      <p className="font-display text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.1] font-semibold text-balance">
+      <h2
+        className={`font-display font-semibold text-balance ${headingSize(moment)}`}
+      >
         {moment.heading}
-      </p>
+      </h2>
       {moment.photo && (
         <div className="relative h-44 overflow-hidden rounded-md bg-sea-deep sm:h-52">
           <Image
@@ -293,14 +338,17 @@ function Slide({
             fill
             sizes="(max-width: 768px) 100vw, 520px"
             className="object-cover"
-            style={{ objectPosition: moment.photo.position }}
+            style={{
+              objectPosition: moment.photo.position ?? DEFAULT_POSITION,
+            }}
           />
         </div>
       )}
       <Link
         href={moment.url}
         draggable={false}
-        className="flex min-h-11 w-fit items-center font-semibold underline underline-offset-4 hover:text-accent"
+        onClick={() => sessionStorage.setItem(PLACE_KEY, slideKey(moment))}
+        className="text-link"
       >
         Read entry {moment.entryNumber} of {entryCount}
       </Link>

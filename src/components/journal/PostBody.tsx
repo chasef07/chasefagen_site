@@ -1,33 +1,51 @@
 import Image from 'next/image'
 import { Fragment } from 'react'
 
+import { photoSize } from '@/lib/photo-size'
 import type { BlogImage, BlogPost } from '@/types/blog'
 
-function PostImage({
-  image,
-  eager = false,
+/** Photos that belong to one paragraph share a row at one height, uncropped. */
+function PhotoRow({
+  images,
+  eager,
 }: {
-  image: BlogImage
-  eager?: boolean
+  images: BlogImage[]
+  eager?: BlogImage
 }) {
+  const isAlone = images.length === 1
   return (
-    <figure className="my-4 flex flex-col gap-3">
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-paper-deep">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          sizes="(max-width: 640px) calc(100vw - 2rem), 672px"
-          className="object-contain"
-          loading={eager ? 'eager' : 'lazy'}
-        />
-      </div>
-      {image.caption && (
-        <figcaption className="text-sm leading-relaxed text-ink-soft">
-          {image.caption}
-        </figcaption>
-      )}
-    </figure>
+    <div className="my-4 flex flex-wrap gap-3">
+      {images.map((image) => {
+        const [width, height] = photoSize(image.src)
+        const ratio = width / height
+        const isUpright = ratio < 1
+        const phoneWidth = isUpright && !isAlone ? '50vw' : '100vw'
+        const laptopWidth = isAlone ? (isUpright ? 480 : 672) : 380
+        return (
+          <figure
+            key={image.src}
+            className={`flex min-w-0 flex-col gap-3 ${isUpright ? 'max-w-[30rem]' : ''}`}
+            // Growing by more than 1 lets a photo fill a row of its own.
+            style={{ flex: `${ratio * 10} 1 ${ratio * 11}rem` }}
+          >
+            <Image
+              src={image.src}
+              alt={image.alt}
+              width={width}
+              height={height}
+              sizes={`(max-width: 640px) ${phoneWidth}, ${laptopWidth}px`}
+              className="h-auto w-full rounded-md bg-paper-deep"
+              loading={image === eager ? 'eager' : 'lazy'}
+            />
+            {image.caption && (
+              <figcaption className="text-sm leading-relaxed text-ink-soft">
+                {image.caption}
+              </figcaption>
+            )}
+          </figure>
+        )
+      })}
+    </div>
   )
 }
 
@@ -62,13 +80,12 @@ export function PostBody({ post }: { post: BlogPost }) {
           <p className="break-words whitespace-pre-line">
             {withBold(paragraph)}
           </p>
-          {(imagesByParagraph.get(index + 1) ?? []).map((image, imageIndex) => (
-            <PostImage
-              key={`${image.src}-${imageIndex}`}
-              image={image}
-              eager={image === post.images[0]}
+          {imagesByParagraph.has(index + 1) && (
+            <PhotoRow
+              images={imagesByParagraph.get(index + 1)!}
+              eager={post.images[0]}
             />
-          ))}
+          )}
         </Fragment>
       ))}
     </div>

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { EntryList } from '@/components/journal/EntryList'
+import { NeighborNav } from '@/components/journal/NeighborNav'
 import { PageHeader } from '@/components/journal/PageHeader'
 import {
   archiveStaticParams,
@@ -12,6 +13,7 @@ import {
 } from '@/content/blog/publication'
 import { getCountry } from '@/lib/countries'
 import { formatDate } from '@/lib/dates'
+import { DEFAULT_POSITION } from '@/lib/images'
 import { generatePageMetadata } from '@/lib/seo'
 import { routeToPost } from '@/lib/story'
 
@@ -101,10 +103,12 @@ export default async function ArchivePage({ params }: Props) {
                   src={image.src}
                   alt={image.alt}
                   fill
-                  priority={index < 3}
+                  loading={index < 3 ? 'eager' : 'lazy'}
                   sizes="(max-width: 768px) 50vw, 360px"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  style={{ objectPosition: image.imagePosition }}
+                  style={{
+                    objectPosition: image.imagePosition ?? DEFAULT_POSITION,
+                  }}
                 />
               </span>
               <span className="text-sm text-ink-soft group-hover:text-accent">
@@ -128,30 +132,23 @@ export default async function ArchivePage({ params }: Props) {
         <EntryList posts={oldestFirst} dateFormat="short" />
       </section>
 
-      <nav
-        aria-label="Other months"
-        className="page-width grid gap-4 pt-14 sm:grid-cols-2"
-      >
-        {older && (
-          <Link href={older.url} className="group flex flex-col gap-1">
-            <span className="text-ink-soft">← Earlier month</span>
-            <span className="font-display text-xl font-semibold group-hover:text-accent">
-              {older.displayDate}
-            </span>
-          </Link>
-        )}
-        {newer && (
-          <Link
-            href={newer.url}
-            className="group flex flex-col gap-1 sm:col-start-2 sm:text-right"
-          >
-            <span className="text-ink-soft">Later month →</span>
-            <span className="font-display text-xl font-semibold group-hover:text-accent">
-              {newer.displayDate}
-            </span>
-          </Link>
-        )}
-      </nav>
+      <NeighborNav
+        label="Other months"
+        before={
+          older && {
+            href: older.url,
+            hint: 'Earlier month',
+            label: older.displayDate,
+          }
+        }
+        after={
+          newer && {
+            href: newer.url,
+            hint: 'Later month',
+            label: newer.displayDate,
+          }
+        }
+      />
     </main>
   )
 }

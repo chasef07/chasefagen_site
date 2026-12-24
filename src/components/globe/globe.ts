@@ -37,6 +37,9 @@ export const MAX_ZOOM = 6
 const FLIGHT_MS = 1300
 const EASE_MS = 120
 const TAP_SLOP = 6
+/** How far outside a flag, and from a country's spot, a tap still counts. */
+const FLAG_REACH = 8
+const SPOT_REACH = 22
 const GLOBE_SHARE = 0.47
 /** Flags disappear just before the edge, where they would hang in the air. */
 const VISIBLE_RADIANS = 1.45
@@ -103,6 +106,14 @@ export function createGlobe({
   let zoomTarget = MIN_ZOOM
   /** Pulls back in the middle of a leg, so a close-up never races over the sea. */
   let pullBack = 0
+  /** Where each flag was last drawn, the current one first. */
+  let shownFlags: {
+    code: string
+    x: number
+    y: number
+    top: number
+    width: number
+  }[] = []
 
   function viewOf(stop: number): View {
     return { center: stops[stop].coordinates, progress: stop }
@@ -187,6 +198,7 @@ export function createGlobe({
   function placeFlags(visited: Set<string>, current: string, radius: number) {
     const middle = center()
     context.strokeStyle = colors.ink
+    shownFlags = []
     for (const element of flagElements) {
       const code = element.dataset.code!
       const position = positions.get(code)!
@@ -205,10 +217,41 @@ export function createGlobe({
       context.moveTo(x, y)
       context.lineTo(x, top)
       context.stroke()
+      shownFlags[isCurrent ? 'unshift' : 'push']({ code, x, y, top, width })
       element.style.fontSize = `${width / FLAG_RATIO}px`
       element.style.zIndex = isCurrent ? '1' : '0'
       element.style.transform = `translate(${x}px, ${top}px)`
     }
+  }
+
+  /** The country a tap is for: its flag, its land, or a spot close by. */
+  function countryAt(x: number, y: number) {
+    const flag = shownFlags.find(
+      ({ x: left, top, width }) =>
+        x > left - FLAG_REACH &&
+        x < left + width + FLAG_REACH &&
+        y > top - FLAG_REACH &&
+        y < top + width / FLAG_RATIO + FLAG_REACH,
+    )
+    if (flag) return flag.code
+
+    const place = projection.invert?.([x, y])
+    const country =
+      place &&
+      land.find(
+        ({ code, type, coordinates }) =>
+          positions.has(code) && geoContains({ type, coordinates }, place),
+      )
+    if (country) return country.code
+
+    const distanceTo = (spot: { x: number; y: number }) =>
+      Math.hypot(spot.x - x, spot.y - y)
+    const [nearest] = [...shownFlags].sort(
+      (left, right) => distanceTo(left) - distanceTo(right),
+    )
+    return nearest && distanceTo(nearest) < SPOT_REACH
+      ? nearest.code
+      : undefined
   }
 
   function tick(now: number) {
@@ -327,14 +370,8 @@ export function createGlobe({
       const wasTap = pointers.size === 1 && travelled < TAP_SLOP
       pointers.delete(event.pointerId)
       if (!wasTap) return
-      const place = projection.invert?.([event.offsetX, event.offsetY])
-      const country =
-        place &&
-        land.find(
-          ({ code, type, coordinates }) =>
-            positions.has(code) && geoContains({ type, coordinates }, place),
-        )
-      if (country) onCountry(country.code)
+      const code = countryAt(event.offsetX, event.offsetY)
+      if (code) onCountry(code)
     },
     listeners,
   )
@@ -358,12 +395,22 @@ export function createGlobe({
 
   const observer = new ResizeObserver(resize)
   observer.observe(canvas)
+  // A zoomed globe takes every swipe, so it must not wait for the reader
+  // further down the page.
+  const visibility = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting && zoomTarget > MIN_ZOOM) setZoom(MIN_ZOOM)
+  })
+  visibility.observe(canvas)
 
   return {
     show({ from, to, share }) {
       if (flight && share === 0 && flight.to === from) return
+      const next = between(viewOf(from), viewOf(to), share)
+      // Most scrolling stays within one stop, where there is nothing to redraw.
+      const isSettled = !flight && !offset[0] && !offset[1]
+      if (isSettled && next.progress === view.progress) return
       flight = undefined
-      view = between(viewOf(from), viewOf(to), share)
+      view = next
       pullBack = pullBackFor(viewOf(from), viewOf(to), share)
       if (offset[0] || offset[1]) returnToStory()
       animate()
@@ -380,6 +427,7 @@ export function createGlobe({
     destroy() {
       cancelAnimationFrame(frame)
       observer.disconnect()
+      visibility.disconnect()
       listeners.abort()
     },
   }

@@ -1,6 +1,8 @@
 import { parseBlogDate, posts } from '@/content/blog/publication'
 import { siteConfig } from '@/lib/seo'
 
+export const dynamic = 'force-static'
+
 function escapeXml(text: string): string {
   return text
     .replace(/&/g, '&amp;')

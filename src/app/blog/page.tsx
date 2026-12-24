@@ -6,9 +6,9 @@ import { CountryFlag } from '@/components/journal/CountryFlag'
 import { EntryList } from '@/components/journal/EntryList'
 import { IntentLink } from '@/components/journal/IntentLink'
 import { PageHeader } from '@/components/journal/PageHeader'
-import { posts } from '@/content/blog/publication'
+import { archives, posts } from '@/content/blog/publication'
 import { formatDate } from '@/lib/dates'
-import { buildJournalYears } from '@/lib/journal'
+import { DEFAULT_POSITION } from '@/lib/images'
 import { generatePageMetadata } from '@/lib/seo'
 import { story, type StoryLeg } from '@/lib/story'
 
@@ -19,14 +19,26 @@ export const metadata = generatePageMetadata({
   keywords: ['travel journal', 'travel stories'],
 })
 
-const legs = [...story.legs].reverse()
+const legs = story.legs.toReversed()
+const years = Map.groupBy(archives, ({ year }) => year)
 
 export default function EntriesPage() {
   return (
     <main>
       <PageHeader
         title="Every entry"
-        details={`${posts.length} entries in ${story.countries.length} countries, newest first`}
+        details={
+          <>
+            {posts.length} entries in {story.countries.length} countries, newest
+            first.{' '}
+            <a
+              href="#months-heading"
+              className="font-semibold underline underline-offset-4 hover:text-accent"
+            >
+              Jump to a month
+            </a>
+          </>
+        }
       />
 
       <div className="page-width gap-x-16 lg:grid lg:grid-cols-[minmax(0,1fr)_21rem]">
@@ -53,7 +65,7 @@ export default function EntriesPage() {
         <h2 id="months-heading" className="font-display text-3xl font-semibold">
           By month
         </h2>
-        {buildJournalYears(posts).map(({ year, months }) => (
+        {[...years].map(([year, months]) => (
           <div
             key={year}
             className="flex flex-col gap-x-8 gap-y-1 border-t border-rule pt-3 sm:flex-row"
@@ -62,10 +74,10 @@ export default function EntriesPage() {
               {year}
             </h3>
             <ul className="flex flex-wrap gap-x-5">
-              {months.map(({ key, href, label }) => (
-                <li key={key}>
-                  <IntentLink href={href} className="text-link">
-                    {label}
+              {months.map(({ url, displayDate }) => (
+                <li key={url}>
+                  <IntentLink href={url} className="text-link">
+                    {displayDate.split(' ')[0]}
                   </IntentLink>
                 </li>
               ))}
@@ -94,7 +106,7 @@ function Leg({ leg: { id, country, href, posts } }: { leg: StoryLeg }) {
     >
       <CountryFlag
         country={country}
-        className="absolute! top-2 left-0 rounded-xs text-[21px] outline outline-black/20 sm:top-1 sm:text-[36px]"
+        className="absolute! top-2 left-0 text-[21px] sm:top-1 sm:text-[36px]"
       />
       <section
         aria-labelledby={`${id}-heading`}
@@ -133,7 +145,9 @@ function Leg({ leg: { id, country, href, posts } }: { leg: StoryLeg }) {
                     fill
                     sizes="(max-width: 640px) 33vw, 220px"
                     className="object-cover transition-transform duration-500 hover:scale-[1.03]"
-                    style={{ objectPosition: image.imagePosition }}
+                    style={{
+                      objectPosition: image.imagePosition ?? DEFAULT_POSITION,
+                    }}
                   />
                 </IntentLink>
               </li>

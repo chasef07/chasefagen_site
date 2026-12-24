@@ -22,7 +22,7 @@ export function HeaderGlobe({ route }: { route: StoryStop[] }) {
       start={Math.max(0, last - 1)}
       isSmall
       label={`Globe turned to ${route[last].country}, with the route up to here`}
-      className="order-first w-36 shrink-0 sm:order-none sm:w-60"
+      className="col-start-2 row-start-2 shrink-0 sm:w-60"
     />
   )
 }

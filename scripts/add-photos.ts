@@ -5,15 +5,18 @@ import {
   mkdtempSync,
   readFileSync,
   rmSync,
+  writeFileSync,
 } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { basename, extname, join } from 'node:path'
 
-import sharp from 'sharp'
+import { format } from 'prettier'
+import sharp, { type ResizeOptions } from 'sharp'
 
-import { FULL_SIZE, SMALL_WIDTH, smallPhotoSrc } from '../src/lib/images'
+import { FULL_SIZE, photoFile, SMALL_WIDTHS } from '../src/lib/images'
 
 const publicDir = join(import.meta.dir, '..', 'public')
+const sizesFile = join(import.meta.dir, '../src/content/photo-sizes.json')
 
 // Sharp's prebuilt binaries cannot decode iPhone HEIC files, which also turn
 // up under .jpg names. macOS can, so let sips hand Sharp a lossless copy.
@@ -35,20 +38,40 @@ function readPhoto(source: string): Buffer {
   }
 }
 
-/** Writes both sizes. Sharp drops metadata, including GPS coordinates. */
+/**
+ * Writes every size and returns the shape of the large one. Sharp drops
+ * metadata, including GPS coordinates.
+ */
 export async function writePhoto(source: string, src: string) {
   const photo = sharp(readPhoto(source)).rotate()
 
-  for (const [path, size] of [
-    [src, { width: FULL_SIZE, height: FULL_SIZE, fit: 'inside' }],
-    [smallPhotoSrc(src), { width: SMALL_WIDTH }],
-  ] as const) {
-    await photo
+  const write = (path: string, size: ResizeOptions) =>
+    photo
       .clone()
       .resize({ ...size, withoutEnlargement: true })
       .webp({ quality: 75 })
       .toFile(join(publicDir, path))
-  }
+
+  for (const width of SMALL_WIDTHS)
+    await write(photoFile(src, width), { width })
+  const { width, height } = await write(src, {
+    width: FULL_SIZE,
+    height: FULL_SIZE,
+    fit: 'inside',
+  })
+  return [width, height]
+}
+
+/** Pages need each photo's shape before it loads. */
+async function recordSize(src: string, size: number[]) {
+  const sizes = { ...JSON.parse(readFileSync(sizesFile, 'utf8')), [src]: size }
+  const sorted = Object.fromEntries(
+    Object.entries(sizes).sort(([left], [right]) => (left < right ? -1 : 1)),
+  )
+  writeFileSync(
+    sizesFile,
+    await format(JSON.stringify(sorted, null, 2), { parser: 'json' }),
+  )
 }
 
 if (import.meta.main) {
@@ -71,7 +94,8 @@ if (import.meta.main) {
     if (existsSync(join(publicDir, src))) {
       throw new Error(`${src} already exists. Rename the photo and try again.`)
     }
-    await writePhoto(source.replace(/^~(?=\/)/, homedir()), src)
+    const size = await writePhoto(source.replace(/^~(?=\/)/, homedir()), src)
+    await recordSize(src, size)
     console.log(src)
   }
 }

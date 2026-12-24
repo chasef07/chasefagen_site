@@ -1,0 +1,137 @@
+/*
+ * The flags of the countries in `src/lib/countries.ts`. The full flag-icons
+ * stylesheet covers every country and is ten times the size. Flags with a
+ * detailed coat of arms are 320 pixel pictures here, because their drawings
+ * weigh up to 180 KB.
+ */
+.fi {
+  position: relative;
+  display: inline-block;
+  width: 1.333333em;
+  background: center / contain no-repeat;
+  line-height: 1em;
+}
+
+.fi::before {
+  content: '\00a0';
+}
+
+.fi-ae {
+  background-image: url('~flag-icons/flags/4x3/ae.svg');
+}
+
+.fi-ba {
+  background-image: url('~flag-icons/flags/4x3/ba.svg');
+}
+
+.fi-be {
+  background-image: url('~flag-icons/flags/4x3/be.svg');
+}
+
+.fi-ch {
+  background-image: url('~flag-icons/flags/4x3/ch.svg');
+}
+
+.fi-cn {
+  background-image: url('~flag-icons/flags/4x3/cn.svg');
+}
+
+.fi-cr {
+  background-image: url('~flag-icons/flags/4x3/cr.svg');
+}
+
+.fi-fr {
+  background-image: url('~flag-icons/flags/4x3/fr.svg');
+}
+
+.fi-ge {
+  background-image: url('~flag-icons/flags/4x3/ge.svg');
+}
+
+.fi-gt {
+  background-image: url('./flags/gt.webp');
+}
+
+.fi-id {
+  background-image: url('~flag-icons/flags/4x3/id.svg');
+}
+
+.fi-il {
+  background-image: url('~flag-icons/flags/4x3/il.svg');
+}
+
+.fi-it {
+  background-image: url('~flag-icons/flags/4x3/it.svg');
+}
+
+.fi-jp {
+  background-image: url('~flag-icons/flags/4x3/jp.svg');
+}
+
+.fi-ke {
+  background-image: url('~flag-icons/flags/4x3/ke.svg');
+}
+
+.fi-kh {
+  background-image: url('./flags/kh.webp');
+}
+
+.fi-la {
+  background-image: url('~flag-icons/flags/4x3/la.svg');
+}
+
+.fi-me {
+  background-image: url('./flags/me.webp');
+}
+
+.fi-nl {
+  background-image: url('~flag-icons/flags/4x3/nl.svg');
+}
+
+.fi-np {
+  background-image: url('~flag-icons/flags/4x3/np.svg');
+}
+
+.fi-pa {
+  background-image: url('~flag-icons/flags/4x3/pa.svg');
+}
+
+.fi-ph {
+  background-image: url('~flag-icons/flags/4x3/ph.svg');
+}
+
+.fi-pt {
+  background-image: url('./flags/pt.webp');
+}
+
+.fi-rs {
+  background-image: url('./flags/rs.webp');
+}
+
+.fi-rw {
+  background-image: url('~flag-icons/flags/4x3/rw.svg');
+}
+
+.fi-sg {
+  background-image: url('~flag-icons/flags/4x3/sg.svg');
+}
+
+.fi-sv {
+  background-image: url('./flags/sv.webp');
+}
+
+.fi-th {
+  background-image: url('~flag-icons/flags/4x3/th.svg');
+}
+
+.fi-tz {
+  background-image: url('~flag-icons/flags/4x3/tz.svg');
+}
+
+.fi-us {
+  background-image: url('~flag-icons/flags/4x3/us.svg');
+}
+
+.fi-vn {
+  background-image: url('~flag-icons/flags/4x3/vn.svg');
+}

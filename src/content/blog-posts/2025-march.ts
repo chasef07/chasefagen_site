@@ -3,7 +3,7 @@ import { BlogPost } from '../../types/blog'
 export const march2025Posts: BlogPost[] = [
   {
     id: 'six-month-awards',
-    title: 'Monday March 31st, 2025, Ninh Binh, Vietnam - 6 Month Trip Awards',
+    title: '6 Month Trip Awards',
     date: '2025-03-31',
     location: 'Ninh Binh, Vietnam',
     country: 'Vietnam',
@@ -48,7 +48,7 @@ Nepal 🇳🇵 | Laos 🇱🇦
   },
   {
     id: 'buying-motorbike-vietnam',
-    title: 'March 31st 2025, Ninh Binh, Vietnam',
+    title: 'Buying a Motorbike in Hanoi',
     date: '2025-03-31',
     location: 'Ninh Binh, Vietnam',
     country: 'Vietnam',
@@ -90,7 +90,7 @@ It was a long day of driving, but I'm moving forward tomorrow. So stoked!`,
   },
   {
     id: 'hanoi-first-impressions',
-    title: 'March 30th 2025, Hanoi, Vietnam',
+    title: 'Egg Coffee and Train Street',
     date: '2025-03-30',
     location: 'Hanoi, Vietnam',
     country: 'Vietnam',
@@ -125,7 +125,7 @@ Tomorrow, I (hopefully) leave Hanoi and start a crazy adventure. Stay tuned for 
   },
   {
     id: 'chengdu-life-spa-experience',
-    title: 'March 28th 2025, Chengdu, China',
+    title: 'A Night at the Life Spa',
     date: '2025-03-28',
     location: 'Chengdu, China',
     country: 'China',
@@ -154,7 +154,7 @@ It was definitely a super unique experience.`,
   },
   {
     id: 'chengdu-national-parks',
-    title: 'March 27th 2025, Chengdu, China',
+    title: 'Huanglong and Jiuzhaigou',
     date: '2025-03-27',
     location: 'Chengdu, China',
     country: 'China',
@@ -192,7 +192,7 @@ Seeing China's unique landscapes and getting a glimpse of Tibetan culture outsid
   },
   {
     id: 'chengdu-people-park-apps',
-    title: 'March 25th 2025, Chengdu, China',
+    title: "Tea in People's Park",
     date: '2025-03-25',
     location: 'Chengdu, China',
     country: 'China',
@@ -238,7 +238,7 @@ Also, in People's Park, you see people playing badminton, dancing, and playing g
   },
   {
     id: 'chengdu-pandas-opera',
-    title: 'March 24th 2025, Chengdu, China',
+    title: 'Pandas and Sichuan Opera',
     date: '2025-03-24',
     location: 'Chengdu, China',
     country: 'China',
@@ -278,7 +278,7 @@ I also had Kung Pao chicken, which Chengdu is known for. The spice killed me, bu
   },
   {
     id: 'qingcheng-mountain-daoism',
-    title: 'March 23rd 2025, Chengdu, China',
+    title: 'Hiking Qingcheng Mountain',
     date: '2025-03-23',
     location: 'Chengdu, China',
     country: 'China',
@@ -310,7 +310,7 @@ I found an awesome and cheap place on Trip.com. The owner, whose English name wa
   },
   {
     id: 'chengdu-bathhouse-apps',
-    title: 'March 22nd 2025, Chengdu, China',
+    title: 'Chinese Bathhouse and a New Drone',
     date: '2025-03-22',
     location: 'Chengdu, China',
     country: 'China',
@@ -350,7 +350,7 @@ To end the day, I went back to People's Park at night for some tea.`,
   },
   {
     id: 'cambodia-to-chengdu',
-    title: 'March 21st 2025, Chengdu, China',
+    title: 'From Angkor Sunrise to Chengdu',
     date: '2025-03-21',
     location: 'Chengdu, China',
     country: 'China',
@@ -402,7 +402,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
   },
   {
     id: 'siem-reap-inner-machinations',
-    title: 'March 19th 2025, Siem Reap, Cambodia',
+    title: 'Sailing in the Deep Sea',
     date: '2025-03-19',
     location: 'Siem Reap, Cambodia',
     country: 'Cambodia',
@@ -415,7 +415,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
   },
   {
     id: 'angkor-ten-temples',
-    title: 'March 18th 2025, Siem Reap, Cambodia',
+    title: '10 Temples 1 Man',
     date: '2025-03-18',
     location: 'Siem Reap, Cambodia',
     country: 'Cambodia',
@@ -435,7 +435,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
   },
   {
     id: 'siem-reap-cycling-tour',
-    title: 'March 17th 2025, Siem Reap, Cambodia',
+    title: 'Cycling the Siem Reap Countryside',
     date: '2025-03-17',
     location: 'Siem Reap, Cambodia',
     country: 'Cambodia',
@@ -455,7 +455,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
   },
   {
     id: 'apopo-hero-rats',
-    title: 'March 16th 2025, Siem Reap, Cambodia',
+    title: 'Apopo Hero Rats',
     date: '2025-03-16',
     location: 'Siem Reap, Cambodia',
     country: 'Cambodia',
@@ -481,7 +481,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
   },
   {
     id: 'shabbat-older-travelers',
-    title: 'March 15th 2025, Siem Reap, Cambodia',
+    title: 'Shabbat Dinner with the Expats',
     date: '2025-03-15',
     location: 'Siem Reap, Cambodia',
     country: 'Cambodia',
@@ -494,7 +494,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
   },
   {
     id: 'phnom-penh-purim-toilet-paper',
-    title: 'March 14th 2025, Phnom Penh, Cambodia',
+    title: 'Recharging in Phnom Penh',
     date: '2025-03-14',
     location: 'Phnom Penh, Cambodia',
     country: 'Cambodia',
@@ -507,7 +507,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
   },
   {
     id: 'three-musketeers-lessons',
-    title: 'March 13th 2025, Phnom Penh, Cambodia',
+    title: 'Lessons from The Three Musketeers',
     date: '2025-03-13',
     location: 'Phnom Penh, Cambodia',
     country: 'Cambodia',
@@ -520,7 +520,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
   },
   {
     id: 'kampot-pepper-police-fine',
-    title: 'March 11th 2025, Kampot, Cambodia',
+    title: 'Kampot Pepper and My First Fine',
     date: '2025-03-11',
     location: 'Kampot, Cambodia',
     country: 'Cambodia',
@@ -533,7 +533,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
   },
   {
     id: 'kampot-cute-city-economics',
-    title: 'March 10th 2025, Kampot, Cambodia',
+    title: 'A $10 Morning in Kampot',
     date: '2025-03-10',
     location: 'Kampot, Cambodia',
     country: 'Cambodia',
@@ -546,7 +546,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
   },
   {
     id: 'kampot-arrival-cute-city',
-    title: 'March 9th 2025, Kampot, Cambodia',
+    title: 'Why Is Kampot Super Cute?',
     date: '2025-03-09',
     location: 'Kampot, Cambodia',
     country: 'Cambodia',
@@ -572,7 +572,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
   },
   {
     id: 'koh-rong-barefoot-routine',
-    title: 'March 8th 2025, Koh Rong, Cambodia',
+    title: 'Koh Rong Morning Routine',
     date: '2025-03-08',
     location: 'Koh Rong, Cambodia',
     country: 'Cambodia',
@@ -585,7 +585,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
   },
   {
     id: 'koh-rong-best-day-life',
-    title: 'March 6th 2025, Koh Rong, Cambodia - Best Day',
+    title: 'Best Day in Koh Rong',
     date: '2025-03-06',
     location: 'Koh Rong, Cambodia',
     country: 'Cambodia',
@@ -611,7 +611,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
   },
   {
     id: 'koh-rong-bioluminescence',
-    title: 'March 6th 2025, Koh Rong, Cambodia - Arrival',
+    title: 'Koh Rong Arrival - Glowing Plankton',
     date: '2025-03-06',
     location: 'Koh Rong, Cambodia',
     country: 'Cambodia',

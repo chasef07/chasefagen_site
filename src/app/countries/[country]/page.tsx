@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 
 import { CountryDossier } from '@/components/journal/CountryDossier'
-import { countryPages, getCountryPage } from '@/content/world-journey'
+import { countryPages, getCountryPage } from '@/content/country-pages'
 import { generatePageMetadata } from '@/lib/seo'
 
 type Props = {

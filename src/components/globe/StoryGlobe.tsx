@@ -9,6 +9,7 @@ import {
   type Globe,
   type Land,
 } from '@/components/globe/globe'
+import { LAND_URL } from '@/components/globe/land'
 import { CountryFlag } from '@/components/journal/CountryFlag'
 import type { StoryStop } from '@/lib/story'
 
@@ -64,13 +65,20 @@ export function StoryGlobe({
     ref.current = globe
 
     // Without the outlines the globe still shows the route and the flags.
+    // A globe that a phone hides never asks for them.
     const request = new AbortController()
-    fetch('/data/land.json', { signal: request.signal })
-      .then((response) => (response.ok ? response.json() : []))
-      .then((land: Land) => globe.setLand(land))
-      .catch(() => {})
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      visibility.disconnect()
+      fetch(LAND_URL, { signal: request.signal })
+        .then((response) => (response.ok ? response.json() : []))
+        .then((land: Land) => globe.setLand(land))
+        .catch(() => {})
+    })
+    visibility.observe(canvas.current)
 
     return () => {
+      visibility.disconnect()
       request.abort()
       globe.destroy()
       ref.current = null
@@ -106,13 +114,13 @@ export function StoryGlobe({
           >
             <CountryFlag
               country={country}
-              className="block! align-top outline outline-ink/60"
+              className="block! rounded-none! align-top outline-ink/60!"
             />
           </span>
         ))}
       </div>
       {!isSmall && (
-        <div className="absolute right-0 bottom-0 z-10 flex flex-col gap-1.5">
+        <div className="absolute right-px bottom-px z-10 flex flex-col gap-1.5">
           {zoomButtons.map(({ name, sign, to, off }) => (
             <button
               key={name}
