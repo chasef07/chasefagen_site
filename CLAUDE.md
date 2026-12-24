@@ -27,6 +27,9 @@ data. The App Router exposes the RSS feed, sitemap, and robots directives.
 
 ## Components
 
+`src/app/(home)/` and `src/app/(journal)/` have separate layouts, fonts, and colors;
+`theme-atlas` in `globals.css` holds the home page colors. `src/content/story.ts`
+owns the home page quotes, and `src/lib/story.ts` checks them against the entries.
 `src/components/journal/` holds the server-rendered page sections, and
 `PageHeader` owns the shared page title block. `src/components/globe/` holds the
 client-only globe; `GlobeScene` loads through `next/dynamic` so Three.js stays

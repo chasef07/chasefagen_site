@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 @import 'flag-icons/css/flag-icons.min.css';
 
-@theme inline {
+@theme {
   --color-paper: #f3eee3;
   --color-paper-deep: #eae2d2;
   --color-ink: #211c16;
@@ -16,9 +16,17 @@
   --color-region-latin-america: #c4643f;
   --color-region-europe: #3f6ea5;
 
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-serif: var(--font-newsreader), Georgia, serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --color-sea: #8fcbdc;
+  --color-sea-deep: #74b9cd;
+  --color-sun: #ffd23f;
+  --color-route: #d3202a;
+}
+
+/* Each layout sets the three faces, so the same classes work in both looks. */
+@theme inline {
+  --font-display: var(--display-face), Georgia, serif;
+  --font-serif: var(--body-face), Georgia, serif;
+  --font-mono: var(--label-face), ui-monospace, monospace;
 }
 
 :root {
@@ -29,7 +37,6 @@
   html {
     background: var(--color-paper);
     color: var(--color-ink);
-    font-family: var(--font-serif);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -42,6 +49,16 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
+}
+
+/* The home page: the journal's roles in the colors of a school atlas. */
+@utility theme-atlas {
+  --color-paper: var(--color-sea);
+  --color-ink: #0e2730;
+  --color-ink-soft: #2a4753;
+  --color-rule: #5b9db2;
+  --color-accent: #9c0f18;
+  --label-face: var(--body-face);
 }
 
 @utility no-scrollbar {

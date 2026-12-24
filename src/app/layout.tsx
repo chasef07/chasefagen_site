@@ -3,27 +3,6 @@ import './globals.css'
 import { generatePageMetadata, generateWebsiteJsonLd } from '@/lib/seo'
 import { SpeedInsights } from '@vercel/speed-insights/react'
 import { Analytics } from '@vercel/analytics/react'
-import { Fraunces, IBM_Plex_Mono, Newsreader } from 'next/font/google'
-
-import { SiteFooter } from '@/components/journal/SiteFooter'
-import { SiteHeader } from '@/components/journal/SiteHeader'
-
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  axes: ['opsz'],
-  variable: '--font-fraunces',
-})
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  axes: ['opsz'],
-  variable: '--font-newsreader',
-})
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-plex-mono',
-})
 
 export const metadata: Metadata = generatePageMetadata({
   title: 'Chase Fagen Blog',
@@ -39,11 +18,7 @@ export default function RootLayout({
   const websiteJsonLd = generateWebsiteJsonLd()
 
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} ${newsreader.variable} ${plexMono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="48x48" />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -60,7 +35,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body suppressHydrationWarning className="flex min-h-svh flex-col">
+      <body suppressHydrationWarning>
         {process.env.NEXT_PUBLIC_GA_ID && (
           <>
             <script
@@ -81,17 +56,7 @@ export default function RootLayout({
           </>
         )}
 
-        <a
-          href="#main-content"
-          className="fixed top-3 left-3 z-50 -translate-y-20 bg-ink px-3 py-2 font-mono text-sm text-paper transition-transform focus:translate-y-0"
-        >
-          Skip to content
-        </a>
-        <SiteHeader />
-        <div id="main-content" className="flex-1">
-          {children}
-        </div>
-        <SiteFooter />
+        {children}
         <SpeedInsights />
         <Analytics />
       </body>

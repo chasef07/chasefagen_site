@@ -6,7 +6,7 @@ A personal travel journal built with Next.js 16 and React 19. It has a date-base
 
 - Next.js 16 App Router and React 19, built with Webpack
 - TypeScript and Tailwind CSS 4
-- React Three Fiber, Drei, and Three.js for the globe
+- React Three Fiber, Drei, and Three.js for the `/world` globe, and d3-geo for the home page globe
 - Bun 1.4.3 for installs, scripts, and tests
 
 ## Getting started
@@ -37,7 +37,7 @@ bun scripts/smoke-routes.ts http://localhost:3000  # Check every sitemap route
 
 | Route                             | Purpose                                                  |
 | --------------------------------- | -------------------------------------------------------- |
-| `/`                               | Latest entry and entries from this date in other years   |
+| `/`                               | The story on a globe, then and now, and every country    |
 | `/blog`                           | Every entry, grouped by year and month                   |
 | `/blog/[year]/[month]`            | Monthly Archive                                          |
 | `/blog/[year]/[month]/[postSlug]` | Individual Post                                          |
@@ -56,6 +56,7 @@ src/
 ├── app/                    # Routes, metadata, feed, sitemap, robots, and social image
 ├── components/
 │   ├── globe/              # Client-only 3D globe and its controls
+│   ├── home/               # Home page story, globe, themes, and country wall
 │   └── journal/            # Page sections shared by the routes
 ├── content/
 │   ├── blog-posts/         # Raw monthly Post records
@@ -80,6 +81,12 @@ public/
 6. Run `bun test && bun run check`.
 
 `src/content/blog/publication.ts` is the only module that validates calendar identity and derives canonical paths, missing Archives, reading times, entry numbers, and static parameters.
+
+## Home page story
+
+The home page opens on the newest entry without any extra work. `src/content/story.ts` holds the picked moments and the "Then and now" themes. Each one names an entry by its path and a quote copied word for word; the build fails if the quote is not in the entry. A new country needs a stop in `src/content/world-journey.ts` to appear on the globe.
+
+`public/data/land.json` is a smaller copy of `countries.geojson`. Run `bun scripts/build-land.ts` after changing the original.
 
 ## Photos
 
