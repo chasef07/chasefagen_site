@@ -66,7 +66,11 @@ export function RouteBand({ cells }: { cells: RouteCell[] }) {
         </ul>
       </div>
 
-      <div ref={scroller} className="no-scrollbar overflow-x-auto pt-1 pb-1">
+      {/* Positioned so it clips the absolutely positioned sr-only labels. */}
+      <div
+        ref={scroller}
+        className="no-scrollbar relative overflow-x-auto pt-1 pb-1"
+      >
         <ol className="grid min-w-full auto-cols-[minmax(1.75rem,1fr)] grid-flow-col items-end gap-[3px]">
           {cells.map((cell, index) => {
             const marker = yearMarker(cells, index)
