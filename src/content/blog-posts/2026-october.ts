@@ -6,7 +6,7 @@ export const october2026Posts: BlogPost[] = [
     title: 'Anywhere',
     date: '2026-10-17',
     location: 'Clearwater, Florida',
-    country: 'United States',
+    country: 'USA',
     slug: 'anywhere',
     year: '2026',
     excerpt:
@@ -31,7 +31,7 @@ Anywhere.`,
     title: "My Life's Work",
     date: '2026-10-12',
     location: 'Clearwater, Florida',
-    country: 'United States',
+    country: 'USA',
     slug: 'my-lifes-work',
     year: '2026',
     excerpt:

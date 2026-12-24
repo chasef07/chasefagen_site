@@ -195,6 +195,7 @@ Seeing China's unique landscapes and getting a glimpse of Tibetan culture outsid
     title: 'March 25th 2025, Chengdu, China',
     date: '2025-03-25',
     location: 'Chengdu, China',
+    country: 'China',
     slug: 'chengdu-people-park-apps',
     year: '2025',
     excerpt:
@@ -240,6 +241,7 @@ Also, in People's Park, you see people playing badminton, dancing, and playing g
     title: 'March 24th 2025, Chengdu, China',
     date: '2025-03-24',
     location: 'Chengdu, China',
+    country: 'China',
     slug: 'chengdu-pandas-opera',
     year: '2025',
     excerpt:
@@ -279,6 +281,7 @@ I also had Kung Pao chicken, which Chengdu is known for. The spice killed me, bu
     title: 'March 23rd 2025, Chengdu, China',
     date: '2025-03-23',
     location: 'Chengdu, China',
+    country: 'China',
     slug: 'qingcheng-mountain-daoism',
     year: '2025',
     excerpt:
@@ -310,6 +313,7 @@ I found an awesome and cheap place on Trip.com. The owner, whose English name wa
     title: 'March 22nd 2025, Chengdu, China',
     date: '2025-03-22',
     location: 'Chengdu, China',
+    country: 'China',
     slug: 'chengdu-bathhouse-apps',
     year: '2025',
     excerpt:
@@ -349,6 +353,7 @@ To end the day, I went back to People's Park at night for some tea.`,
     title: 'March 21st 2025, Chengdu, China',
     date: '2025-03-21',
     location: 'Chengdu, China',
+    country: 'China',
     slug: 'cambodia-to-chengdu',
     year: '2025',
     excerpt:
@@ -400,6 +405,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 19th 2025, Siem Reap, Cambodia',
     date: '2025-03-19',
     location: 'Siem Reap, Cambodia',
+    country: 'Cambodia',
     slug: 'siem-reap-inner-machinations',
     year: '2025',
     excerpt:
@@ -412,6 +418,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 18th 2025, Siem Reap, Cambodia',
     date: '2025-03-18',
     location: 'Siem Reap, Cambodia',
+    country: 'Cambodia',
     slug: 'angkor-ten-temples',
     year: '2025',
     excerpt:
@@ -431,6 +438,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 17th 2025, Siem Reap, Cambodia',
     date: '2025-03-17',
     location: 'Siem Reap, Cambodia',
+    country: 'Cambodia',
     slug: 'siem-reap-cycling-tour',
     year: '2025',
     excerpt:
@@ -450,6 +458,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 16th 2025, Siem Reap, Cambodia',
     date: '2025-03-16',
     location: 'Siem Reap, Cambodia',
+    country: 'Cambodia',
     slug: 'apopo-hero-rats',
     year: '2025',
     excerpt:
@@ -475,6 +484,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 15th 2025, Siem Reap, Cambodia',
     date: '2025-03-15',
     location: 'Siem Reap, Cambodia',
+    country: 'Cambodia',
     slug: 'shabbat-older-travelers',
     year: '2025',
     excerpt:
@@ -487,6 +497,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 14th 2025, Phnom Penh, Cambodia',
     date: '2025-03-14',
     location: 'Phnom Penh, Cambodia',
+    country: 'Cambodia',
     slug: 'phnom-penh-purim-toilet-paper',
     year: '2025',
     excerpt:
@@ -499,6 +510,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 13th 2025, Phnom Penh, Cambodia',
     date: '2025-03-13',
     location: 'Phnom Penh, Cambodia',
+    country: 'Cambodia',
     slug: 'three-musketeers-lessons',
     year: '2025',
     excerpt:
@@ -511,6 +523,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 11th 2025, Kampot, Cambodia',
     date: '2025-03-11',
     location: 'Kampot, Cambodia',
+    country: 'Cambodia',
     slug: 'kampot-pepper-police-fine',
     year: '2025',
     excerpt:
@@ -523,6 +536,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 10th 2025, Kampot, Cambodia',
     date: '2025-03-10',
     location: 'Kampot, Cambodia',
+    country: 'Cambodia',
     slug: 'kampot-cute-city-economics',
     year: '2025',
     excerpt:
@@ -535,6 +549,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 9th 2025, Kampot, Cambodia',
     date: '2025-03-09',
     location: 'Kampot, Cambodia',
+    country: 'Cambodia',
     slug: 'kampot-arrival-cute-city',
     year: '2025',
     excerpt:
@@ -560,6 +575,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 8th 2025, Koh Rong, Cambodia',
     date: '2025-03-08',
     location: 'Koh Rong, Cambodia',
+    country: 'Cambodia',
     slug: 'koh-rong-barefoot-routine',
     year: '2025',
     excerpt:
@@ -572,6 +588,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 6th 2025, Koh Rong, Cambodia - Best Day',
     date: '2025-03-06',
     location: 'Koh Rong, Cambodia',
+    country: 'Cambodia',
     slug: 'koh-rong-best-day-life',
     year: '2025',
     excerpt:
@@ -597,6 +614,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 6th 2025, Koh Rong, Cambodia - Arrival',
     date: '2025-03-06',
     location: 'Koh Rong, Cambodia',
+    country: 'Cambodia',
     slug: 'koh-rong-bioluminescence',
     year: '2025',
     excerpt:

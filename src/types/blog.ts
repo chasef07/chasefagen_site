@@ -1,9 +1,11 @@
+import type { CountryName } from '../lib/countries'
+
 export interface BlogPost {
   id: string
   title: string
   date: string
   location: string
-  country?: string
+  country: CountryName
   content: string
   images: BlogImage[]
   excerpt: string

@@ -6,7 +6,7 @@ export const april2026Posts: BlogPost[] = [
     title: 'San Diego With Ron',
     date: 'April 19, 2026',
     location: 'San Diego, California',
-    country: 'United States',
+    country: 'USA',
     slug: 'san-diego-ron-friendship',
     year: '2026',
     excerpt:
@@ -23,7 +23,7 @@ I still feel drawn to living in a walkable small town, but San Diego has a lot o
     title: 'Approaching 26',
     date: 'April 5, 2026',
     location: 'Clearwater, Florida',
-    country: 'United States',
+    country: 'USA',
     slug: 'approaching-26-april-reflections',
     year: '2026',
     excerpt:
@@ -42,7 +42,7 @@ I think the shift I feel most right now is that at 25 I needed to prove I could 
     title: 'Approaching 26: Reflections From Claude',
     date: 'April 5, 2026',
     location: 'Clearwater, Florida',
-    country: 'United States',
+    country: 'USA',
     slug: 'turning-26-reflections-from-claude',
     year: '2026',
     excerpt:

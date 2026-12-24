@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import { posts } from '@/content/blog/publication'
+import { getPostsForCountry, posts } from '@/content/blog/publication'
 import { countryPages } from '@/content/world-journey'
 import { buildJournalYears, findClosestEntriesByYear } from './journal'
 import { getCountryCode } from './countries'
@@ -31,9 +31,13 @@ describe('Journal chronology', () => {
     expect(echoes[1].offsetDays).toBe(3)
   })
 
-  test('normalizes country aliases to one ISO code', () => {
-    expect(getCountryCode('USA')).toBe('US')
-    expect(getCountryCode('United States')).toBe('US')
+  test('lists every Cambodia and China entry on its country page', () => {
+    for (const country of ['Cambodia', 'China']) {
+      const located = posts.filter((post) => post.location.endsWith(country))
+
+      expect(located.length).toBeGreaterThan(0)
+      expect(getPostsForCountry(country)).toEqual(located)
+    }
   })
 
   test('uses ISO codes for the current European route', () => {

@@ -6,7 +6,7 @@ export const september2026Posts: BlogPost[] = [
     title: 'Doing the Thing in SF',
     date: '2026-09-19',
     location: 'San Francisco, California',
-    country: 'United States',
+    country: 'USA',
     slug: 'doing-the-thing-in-sf',
     year: '2026',
     excerpt:
@@ -29,7 +29,7 @@ With love. I am proud of the man I am becoming I am Proud of the risks I took to
     title: 'Five Days in San Francisco',
     date: '2026-09-06',
     location: 'San Francisco, California',
-    country: 'United States',
+    country: 'USA',
     slug: 'five-days-in-san-francisco',
     year: '2026',
     excerpt:

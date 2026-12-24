@@ -54,17 +54,10 @@ export type Country = {
   region: Region
 }
 
-const countryAliases: Record<string, CountryName> = {
-  'United States': 'USA',
-}
-
 export function getCountry(name?: string): Country | undefined {
-  if (!name) return undefined
-
-  const canonical = countryAliases[name] ?? name
-  if (!(canonical in countries)) return undefined
-  const country = countries[canonical as CountryName]
-  return { name: canonical as CountryName, ...country }
+  if (!name || !(name in countries)) return undefined
+  const canonical = name as CountryName
+  return { name: canonical, ...countries[canonical] }
 }
 
 export function getCountryCode(name?: string): CountryCode | undefined {

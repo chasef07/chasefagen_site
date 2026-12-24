@@ -6,7 +6,7 @@ export const november2026Posts: BlogPost[] = [
     title: 'Hibernation',
     date: '2026-11-18',
     location: 'Clearwater, Florida',
-    country: 'United States',
+    country: 'USA',
     slug: 'hibernation',
     year: '2026',
     excerpt:

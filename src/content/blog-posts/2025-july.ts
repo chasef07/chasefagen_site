@@ -6,7 +6,7 @@ export const july2025Posts: BlogPost[] = [
     title: 'Friday, July 25th, Clearwater, FL, USA',
     date: '2025-07-25',
     location: 'Clearwater, FL, USA',
-    country: 'United States',
+    country: 'USA',
     slug: 'home-sweet-florida',
     year: '2025',
     excerpt:
@@ -48,7 +48,7 @@ A couple of weeks ago, I was surfing and swimming with whale sharks, or motorbik
     title: 'Thursday, July 24th, Los Angeles, CA, USA',
     date: '2025-07-24',
     location: 'Los Angeles, CA, USA',
-    country: 'United States',
+    country: 'USA',
     slug: 'la-layover-griffin',
     year: '2025',
     excerpt:

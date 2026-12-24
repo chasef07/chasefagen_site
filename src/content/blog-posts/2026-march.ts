@@ -6,7 +6,7 @@ export const march2026Posts: BlogPost[] = [
     title: 'Back Home in Florida: Building the Temple',
     date: 'March 28, 2026',
     location: 'Clearwater, Florida',
-    country: 'United States',
+    country: 'USA',
     slug: 'clearwater-back-home-building-the-temple',
     year: '2026',
     excerpt:
@@ -19,7 +19,7 @@ export const march2026Posts: BlogPost[] = [
     title: 'Paramus NJ: Working Hard and Head Down',
     date: 'March 22, 2026',
     location: 'Paramus, New Jersey',
-    country: 'United States',
+    country: 'USA',
     slug: 'paramus-nj-working-hard-head-down',
     year: '2026',
     excerpt:

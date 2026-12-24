@@ -45,10 +45,7 @@ function segmentsFor(month: JournalMonth): RouteSegment[] {
   const segments = new Map<CountryCode, RouteSegment>()
 
   for (const post of [...month.posts].reverse()) {
-    if (!post.country) continue
-    const country = getCountry(post.country)
-    if (!country) throw new Error(`Unmapped country: ${post.country}`)
-
+    const country = getCountry(post.country)!
     const segment = segments.get(country.code) ?? {
       code: country.code,
       region: country.region,

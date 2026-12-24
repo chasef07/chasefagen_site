@@ -6,7 +6,7 @@ export const august2026Posts: BlogPost[] = [
     title: 'Coming Home With New Eyes',
     date: '2026-08-26',
     location: 'Palm Harbor, Florida',
-    country: 'United States',
+    country: 'USA',
     slug: 'coming-home-with-new-eyes',
     year: '2026',
     excerpt:
@@ -42,7 +42,7 @@ I am excited for the next week at home—and to carry this centeredness with me 
     title: 'Fresh Off a 10-Hour Flight',
     date: '2026-08-25',
     location: 'New York, USA',
-    country: 'United States',
+    country: 'USA',
     slug: 'fresh-off-a-10-hour-flight',
     year: '2026',
     excerpt:
