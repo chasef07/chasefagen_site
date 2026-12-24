@@ -26,6 +26,7 @@ import { august2026Posts } from './blog-posts/2026-august'
 import { september2026Posts } from './blog-posts/2026-september'
 import { october2026Posts } from './blog-posts/2026-october'
 import { november2026Posts } from './blog-posts/2026-november'
+import { december2026Posts } from './blog-posts/2026-december'
 
 export type BlogArchive = {
   year: number
@@ -65,9 +66,20 @@ export const allBlogPosts: BlogPost[] = [
   ...september2026Posts,
   ...october2026Posts,
   ...november2026Posts,
+  ...december2026Posts,
 ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 
 export const blogArchives: BlogArchive[] = [
+  {
+    year: 2026,
+    slug: 'december',
+    title: 'December 2026: At Home in Florida',
+    date: '2026-12-24',
+    displayDate: 'December 2026',
+    excerpt:
+      'The last days of a long stay at home in Clearwater, with the Netherlands, the new year, and snowboarding in France ahead.',
+    image: '/assets/images/misc/posttrip.webp',
+  },
   {
     year: 2026,
     slug: 'november',
