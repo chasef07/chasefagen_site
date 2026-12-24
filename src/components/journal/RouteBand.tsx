@@ -1,9 +1,9 @@
 'use client'
 
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 
+import { IntentLink } from '@/components/journal/IntentLink'
 import type { Region } from '@/lib/countries'
 import { regions } from '@/lib/countries'
 import type { RouteCell } from '@/lib/route-band'
@@ -81,7 +81,7 @@ export function RouteBand({ cells }: { cells: RouteCell[] }) {
                   {marker}
                 </span>
                 {cell.kind === 'month' ? (
-                  <Link
+                  <IntentLink
                     href={cell.href}
                     aria-current={
                       isActive(pathname, cell.href) ? 'page' : undefined
@@ -104,7 +104,7 @@ export function RouteBand({ cells }: { cells: RouteCell[] }) {
                     <span className="text-center font-mono text-[10px] leading-none text-ink-soft group-hover:text-ink group-aria-[current=page]:text-ink">
                       {cell.code}
                     </span>
-                  </Link>
+                  </IntentLink>
                 ) : cell.kind === 'quiet' ? (
                   <span
                     title={`${cell.label} · no entries`}

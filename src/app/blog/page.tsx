@@ -1,6 +1,5 @@
-import Link from 'next/link'
-
 import { EntryList } from '@/components/journal/EntryList'
+import { IntentLink } from '@/components/journal/IntentLink'
 import { PageHeader } from '@/components/journal/PageHeader'
 import { posts } from '@/content/blog/publication'
 import { countryPages } from '@/content/world-journey'
@@ -53,9 +52,9 @@ export default function EntriesPage() {
                 id={`month-${month.key}`}
                 className="font-mono text-xs tracking-[0.12em] uppercase"
               >
-                <Link href={month.href} className="hover:text-accent">
+                <IntentLink href={month.href} className="hover:text-accent">
                   {month.label}
-                </Link>
+                </IntentLink>
                 <span className="text-ink-soft"> · {month.posts.length}</span>
               </h3>
               <EntryList posts={month.posts} dateFormat="short" />

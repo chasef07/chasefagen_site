@@ -1,5 +1,4 @@
-import Link from 'next/link'
-
+import { IntentLink } from '@/components/journal/IntentLink'
 import type { PublishedPost } from '@/content/blog/publication'
 import { getCountryCode } from '@/lib/countries'
 import { formatDate } from '@/lib/dates'
@@ -15,7 +14,7 @@ export function EntryList({
     <ol className="border-t border-ink">
       {posts.map((post) => (
         <li key={post.id} className="border-b border-rule">
-          <Link
+          <IntentLink
             href={post.url}
             className="group grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-[6.5rem_minmax(0,13rem)_minmax(0,1fr)_2rem] sm:items-baseline sm:gap-x-5"
           >
@@ -34,7 +33,7 @@ export function EntryList({
             <span className="hidden text-right font-mono text-xs text-ink-soft sm:block">
               {getCountryCode(post.country)}
             </span>
-          </Link>
+          </IntentLink>
         </li>
       ))}
     </ol>
