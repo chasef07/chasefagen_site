@@ -1,8 +1,11 @@
 import Image from 'next/image'
+import { preconnect } from 'react-dom'
 
+import { CountryFlag } from '@/components/journal/CountryFlag'
 import { PageHeader } from '@/components/journal/PageHeader'
-import { vlogsData } from '@/content/vlogs-data'
+import { vlogsData, type Vlog } from '@/content/vlogs-data'
 import { generatePageMetadata } from '@/lib/seo'
+import { story } from '@/lib/story'
 
 export const metadata = generatePageMetadata({
   title: 'Vlogs',
@@ -12,46 +15,73 @@ export const metadata = generatePageMetadata({
 })
 
 export default function VlogsPage() {
+  preconnect('https://img.youtube.com')
+  const [newest, ...others] = vlogsData
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 sm:px-8">
+    <main>
       <PageHeader
-        eyebrow={<>{vlogsData.length} videos</>}
         title="Vlogs"
+        details={`${vlogsData.length} videos`}
         lede="Travel stories that work better in motion."
+        route={story.stops}
       />
 
-      <ul className="grid gap-x-6 gap-y-12 pt-12 sm:grid-cols-2 lg:grid-cols-3">
-        {vlogsData.map((vlog) => (
-          <li key={vlog.id}>
-            <a
-              href={`https://www.youtube.com/watch?v=${vlog.youtubeId}`}
-              target="_blank"
-              rel="noreferrer"
-              className="group flex flex-col gap-3"
-            >
-              <span className="relative block aspect-video overflow-hidden bg-paper-deep">
-                <Image
-                  src={`https://img.youtube.com/vi/${vlog.youtubeId}/hqdefault.jpg`}
-                  alt=""
-                  fill
-                  unoptimized
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </span>
-              <span className="font-mono text-xs tracking-[0.08em] text-ink-soft uppercase">
-                {vlog.country} · YouTube ↗
-              </span>
-              <span className="font-display text-2xl leading-snug group-hover:text-accent">
-                {vlog.title}
-              </span>
-              <span className="text-base leading-relaxed text-ink-soft">
-                {vlog.description}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div className="page-width flex flex-col gap-14 pt-12">
+        <Video vlog={newest} isFeature />
+        <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {others.map((vlog) => (
+            <li key={vlog.id}>
+              <Video vlog={vlog} />
+            </li>
+          ))}
+        </ul>
+      </div>
     </main>
+  )
+}
+
+function Video({
+  vlog: { title, countries, place = countries[0], description, youtubeId },
+  isFeature = false,
+}: {
+  vlog: Vlog
+  /** Fills the page width, with the words beside the picture. */
+  isFeature?: boolean
+}) {
+  return (
+    <a
+      href={`https://www.youtube.com/watch?v=${youtubeId}`}
+      target="_blank"
+      rel="noreferrer"
+      className={`group grid gap-x-10 gap-y-3 ${isFeature ? 'items-center md:grid-cols-[3fr_2fr]' : ''}`}
+    >
+      <span className="relative block aspect-video overflow-hidden rounded-md bg-paper-deep">
+        <Image
+          src={`https://img.youtube.com/vi/${youtubeId}/${isFeature ? 'sddefault' : 'hqdefault'}.jpg`}
+          alt=""
+          fill
+          unoptimized
+          loading={isFeature ? 'eager' : 'lazy'}
+          fetchPriority={isFeature ? 'high' : undefined}
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      </span>
+      <span className="flex flex-col gap-3">
+        <span className="flex items-center gap-2 text-sm text-ink-soft">
+          {countries.map((country) => (
+            <CountryFlag key={country} country={country} className="text-lg" />
+          ))}
+          {place}, on YouTube ↗
+        </span>
+        <span
+          className={`font-display font-semibold group-hover:text-accent ${isFeature ? 'text-4xl leading-tight text-balance' : 'text-2xl leading-snug'}`}
+        >
+          {title}
+        </span>
+        <span className="text-base leading-relaxed text-ink-soft">
+          {description}
+        </span>
+      </span>
+    </a>
   )
 }

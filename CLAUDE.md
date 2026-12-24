@@ -8,8 +8,8 @@ Use Bun, with the version specified by `packageManager` in `package.json`.
 See `README.md` for setup, commands, routes, and content authoring instructions.
 Development and production builds explicitly use Webpack.
 
-Run `bun test` for content and behavior checks, and `bun run check` for
-formatting, lint, and a production build. After a build, run
+Run `bun test` for content and behavior checks, and `bun run check` for those
+plus formatting, lint, and a production build. After a build, run
 `bun run start` and `bun scripts/smoke-routes.ts` to check every sitemap route.
 
 ## Content ownership
@@ -19,18 +19,20 @@ Raw Post and Archive records live in `src/content/blog-registry.ts` and
 identity and owns canonical paths, reading times, derived Archives, and lookups.
 Use its date parser for both ISO calendar dates and legacy display dates.
 
-`src/lib/journal.ts` groups published entries into journal years and months.
+`src/lib/journal.ts` finds the entries written closest to a date in each year.
 `src/lib/seo.ts` owns the site identity, canonical URL, metadata, and structured
 data. The App Router exposes the RSS feed, sitemap, and robots directives.
-`src/lib/countries.ts` owns country codes and regions, including region colors.
-`src/content/world-journey.ts` owns country pages and the globe route.
+`src/lib/countries.ts` owns country codes, regions, and coordinates.
+`src/content/country-pages.ts` owns country pages. `src/lib/story.ts` derives the
+globe route from the entries.
 
 ## Components
 
-`src/components/journal/` holds the server-rendered page sections, and
-`PageHeader` owns the shared page title block. `src/components/globe/` holds the
-client-only globe; `GlobeScene` loads through `next/dynamic` so Three.js stays
-out of other pages.
+`globals.css` holds the one theme that every page shares. `src/content/story.ts`
+owns the home page quotes, and `src/lib/story.ts` checks them against the entries.
+`src/components/journal/` holds the page sections, and `PageHeader` owns the shared page title block. `src/components/globe/` draws
+the canvas globe: `StoryGlobe` on the home page, `RouteGlobe` beside the entries,
+and `HeaderGlobe` in `PageHeader`. All three read the route from `src/lib/story.ts`.
 
 ## Configuration
 

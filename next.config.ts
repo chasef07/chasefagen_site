@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next'
 import { posts } from './src/content/blog/publication'
-import { FULL_SIZE, SMALL_WIDTH } from './src/lib/images'
+import { FULL_SIZE } from './src/lib/images'
 
 const immutable = 'public, max-age=31536000, immutable'
 
@@ -8,17 +8,27 @@ const nextConfig: NextConfig = {
   images: {
     loader: 'custom',
     loaderFile: './src/lib/image-loader.ts',
-    deviceSizes: [SMALL_WIDTH, FULL_SIZE],
-    imageSizes: [],
+    // Next leaves out widths far below the first device size.
+    deviceSizes: [800, FULL_SIZE],
+    imageSizes: [400],
   },
   poweredByHeader: false,
   reactStrictMode: true,
   async redirects() {
-    return posts.map((post) => ({
-      source: `/blog/${post.year}/${post.slug}`,
-      destination: post.url,
-      permanent: true,
-    }))
+    return [
+      // The home page took over the world page and the list of countries.
+      { source: '/world', destination: '/', permanent: true },
+      {
+        source: '/countries',
+        destination: '/#countries-heading',
+        permanent: true,
+      },
+      ...posts.map((post) => ({
+        source: `/blog/${post.year}/${post.slug}`,
+        destination: post.url,
+        permanent: true,
+      })),
+    ]
   },
   async headers() {
     return [
@@ -27,8 +37,14 @@ const nextConfig: NextConfig = {
         headers: [{ key: 'Cache-Control', value: immutable }],
       },
       {
+        // Its name stays the same when the map changes, so it must expire.
         source: '/data/:path*',
-        headers: [{ key: 'Cache-Control', value: immutable }],
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, stale-while-revalidate=604800',
+          },
+        ],
       },
       {
         source: '/:path*',

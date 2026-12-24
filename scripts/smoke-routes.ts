@@ -13,17 +13,18 @@ if (sitemapPaths.length === 0) throw new Error('sitemap.xml listed no pages')
 const expectations: [path: string, status: number][] = [
   ...sitemapPaths.map((path): [string, number] => [path, 200]),
   ['/blog', 200],
-  ['/countries', 200],
+  ['/countries', 308],
+  ['/world', 308],
   ['/feed.xml', 200],
   ['/robots.txt', 200],
-  ['/blog/2026/anywhere', 200],
+  ['/blog/2026/anywhere', 308],
   ['/blog/2026/november/no-such-entry', 404],
   ['/no-such-page', 404],
 ]
 
 const failures: string[] = []
 for (const [path, expected] of expectations) {
-  const response = await fetch(`${base}${path}`)
+  const response = await fetch(`${base}${path}`, { redirect: 'manual' })
   if (response.status !== expected) {
     failures.push(`${path} returned ${response.status}, expected ${expected}`)
   }

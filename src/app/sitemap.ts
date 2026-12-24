@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 import { archives, parseBlogDate, posts } from '@/content/blog/publication'
-import { countryPages } from '@/content/world-journey'
+import { countryPages } from '@/content/country-pages'
 import { siteConfig } from '@/lib/seo'
 
 const ninetyDays = 90 * 24 * 60 * 60 * 1000
@@ -33,7 +33,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page('', 'weekly', 1.0),
     page('/blog', 'weekly', 0.9),
-    page('/world', 'weekly', 0.9),
     page('/vlogs', 'weekly', 0.8),
     page('/packing-checklist', 'monthly', 0.7),
     ...countryPages.map((country) =>

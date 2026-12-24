@@ -1,29 +1,19 @@
 import type { Metadata } from 'next'
+import { Cabin, Zilla_Slab } from 'next/font/google'
+
 import './globals.css'
+import { SiteFooter } from '@/components/journal/SiteFooter'
+import { SiteHeader } from '@/components/journal/SiteHeader'
 import { generatePageMetadata, generateWebsiteJsonLd } from '@/lib/seo'
 import { SpeedInsights } from '@vercel/speed-insights/react'
 import { Analytics } from '@vercel/analytics/react'
-import { Fraunces, IBM_Plex_Mono, Newsreader } from 'next/font/google'
 
-import { SiteFooter } from '@/components/journal/SiteFooter'
-import { SiteHeader } from '@/components/journal/SiteHeader'
-
-const fraunces = Fraunces({
+const zillaSlab = Zilla_Slab({
   subsets: ['latin'],
-  style: ['normal', 'italic'],
-  axes: ['opsz'],
-  variable: '--font-fraunces',
+  weight: '600',
+  variable: '--font-zilla-slab',
 })
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  axes: ['opsz'],
-  variable: '--font-newsreader',
-})
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-plex-mono',
-})
+const cabin = Cabin({ subsets: ['latin'], variable: '--font-cabin' })
 
 export const metadata: Metadata = generatePageMetadata({
   title: 'Chase Fagen Blog',
@@ -41,7 +31,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${newsreader.variable} ${plexMono.variable}`}
+      className={`${zillaSlab.variable} ${cabin.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -83,7 +73,7 @@ export default function RootLayout({
 
         <a
           href="#main-content"
-          className="fixed top-3 left-3 z-50 -translate-y-20 bg-ink px-3 py-2 font-mono text-sm text-paper transition-transform focus:translate-y-0"
+          className="fixed top-3 left-3 z-50 -translate-y-20 bg-ink px-3 py-2 text-paper transition-transform focus:translate-y-0"
         >
           Skip to content
         </a>

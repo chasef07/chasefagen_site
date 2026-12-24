@@ -3,7 +3,7 @@ import { BlogPost } from '../../types/blog'
 export const january2025Posts: BlogPost[] = [
   {
     id: 'nong-khiaw-excursion',
-    title: 'January 31st 2025, Nong Khiaw, Laos',
+    title: 'The Baci Ceremony',
     date: '2025-01-31',
     location: 'Nong Khiaw, Laos',
     country: 'Laos',
@@ -29,7 +29,7 @@ export const january2025Posts: BlogPost[] = [
   },
   {
     id: 'nong-khiaw-preparation',
-    title: 'January 29th 2025, Nong Khiaw, Laos',
+    title: 'The Secret War in Laos',
     date: '2025-01-29',
     location: 'Nong Khiaw, Laos',
     country: 'Laos',
@@ -55,7 +55,7 @@ export const january2025Posts: BlogPost[] = [
   },
   {
     id: 'nong-khiaw-arrival',
-    title: 'January 27th 2025, Nong Khiaw, Laos',
+    title: 'Freestyling to Nong Khiaw',
     date: '2025-01-27',
     location: 'Nong Khiaw, Laos',
     country: 'Laos',
@@ -75,7 +75,7 @@ export const january2025Posts: BlogPost[] = [
   },
   {
     id: 'luang-prabang-waterfall',
-    title: 'January 26th 2025, Luang Prabang, Laos',
+    title: 'Luang Prabang Bowling Alley',
     date: '2025-01-26',
     location: 'Luang Prabang, Laos',
     country: 'Laos',
@@ -98,7 +98,7 @@ export const january2025Posts: BlogPost[] = [
   },
   {
     id: 'luang-prabang-arrival',
-    title: 'January 24th 2025, Luang Prabang, Laos',
+    title: 'Slow Boat Down the Mekong',
     date: '2025-01-24',
     location: 'Luang Prabang, Laos',
     country: 'Laos',
@@ -115,7 +115,7 @@ export const january2025Posts: BlogPost[] = [
   },
   {
     id: 'entering-laos',
-    title: 'January 22nd 2025, Huay Xai, Laos',
+    title: 'Welcome to Laos',
     date: '2025-01-22',
     location: 'Huay Xai, Laos',
     country: 'Laos',
@@ -135,7 +135,7 @@ export const january2025Posts: BlogPost[] = [
   },
   {
     id: 'chiang-rai-four-months',
-    title: 'January 21st 2025, Chiang Rai, Thailand',
+    title: 'Four Months Down',
     date: '2025-01-21',
     location: 'Chiang Rai, Thailand',
     country: 'Thailand',
@@ -158,7 +158,7 @@ export const january2025Posts: BlogPost[] = [
   },
   {
     id: 'chiang-rai-bus-journey',
-    title: 'January 20th 2025, Chiang Rai, Thailand',
+    title: 'Chiang Rai and the White Temple',
     date: '2025-01-20',
     location: 'Chiang Rai, Thailand',
     country: 'Thailand',
@@ -180,7 +180,7 @@ export const january2025Posts: BlogPost[] = [
   },
   {
     id: 'pai-jungle-tubing',
-    title: 'January 18th 2025, Pai, Thailand',
+    title: 'Jungle Tubing in Pai',
     date: '2025-01-18',
     location: 'Pai, Thailand',
     country: 'Thailand',
@@ -203,7 +203,7 @@ export const january2025Posts: BlogPost[] = [
   },
   {
     id: 'pai-usa-patriotism',
-    title: 'January 17th 2025, Pai, Thailand',
+    title: 'USA USA USA!',
     date: '2025-01-17',
     location: 'Pai, Thailand',
     country: 'Thailand',
@@ -216,7 +216,7 @@ export const january2025Posts: BlogPost[] = [
   },
   {
     id: 'chiang-dao-epic-adventure',
-    title: 'January 14th 2025, Chiang Dao, Thailand',
+    title: 'Falling in Love with Chiang Dao',
     date: '2025-01-14',
     location: 'Chiang Dao, Thailand',
     country: 'Thailand',
@@ -242,7 +242,7 @@ export const january2025Posts: BlogPost[] = [
   },
   {
     id: 'chiang-mai-acupuncture-physics',
-    title: 'January 13th 2025, Chiang Mai, Thailand',
+    title: 'Acupuncture, Space and Time',
     date: '2025-01-13',
     location: 'Chiang Mai, Thailand',
     country: 'Thailand',
@@ -255,7 +255,7 @@ export const january2025Posts: BlogPost[] = [
   },
   {
     id: 'chiang-mai-morning-wander',
-    title: 'January 12th 2025, Chiang Mai, Thailand',
+    title: 'Chiang Mai Side Streets',
     date: '2025-01-12',
     location: 'Chiang Mai, Thailand',
     country: 'Thailand',
@@ -274,7 +274,7 @@ export const january2025Posts: BlogPost[] = [
   },
   {
     id: 'khao-lak-freedom-thoughts',
-    title: 'January 11th 2025, Khao Lak, Thailand',
+    title: 'I Can Do Anything I Want',
     date: '2025-01-11',
     location: 'Khao Lak, Thailand',
     country: 'Thailand',
@@ -289,7 +289,7 @@ export const january2025Posts: BlogPost[] = [
   },
   {
     id: 'khao-lak-muay-thai',
-    title: 'January 10th 2025, Khao Lak, Thailand',
+    title: 'Khao Lak Muay Thai',
     date: '2025-01-10',
     location: 'Khao Lak, Thailand',
     country: 'Thailand',
@@ -302,7 +302,7 @@ export const january2025Posts: BlogPost[] = [
   },
   {
     id: 'khao-sok-limestone-chemistry',
-    title: 'January 9th 2025, Khao Sok, Thailand',
+    title: 'Floating Bungalows and Limestone Chemistry',
     date: '2025-01-09',
     location: 'Khao Sok, Thailand',
     country: 'Thailand',
@@ -330,7 +330,7 @@ I just returned from a 2 day 1 night jungle floating bungalow stay in Khao Sok N
   },
   {
     id: 'khao-sok-second-half',
-    title: 'January 7th 2025, Khao Sok, Thailand',
+    title: 'The Second Half Begins',
     date: '2025-01-07',
     location: 'Khao Sok, Thailand',
     country: 'Thailand',
@@ -352,7 +352,7 @@ I just returned from a 2 day 1 night jungle floating bungalow stay in Khao Sok N
   },
   {
     id: 'phuket-thai-culture',
-    title: 'January 6th 2025, Phuket, Thailand',
+    title: 'A Treatise on Thai Culture',
     date: '2025-01-06',
     location: 'Phuket, Thailand',
     country: 'Thailand',
@@ -365,7 +365,7 @@ I just returned from a 2 day 1 night jungle floating bungalow stay in Khao Sok N
   },
   {
     id: 'phuket-disposable-generation',
-    title: 'January 3rd 2025, Phuket, Thailand',
+    title: 'The Disposable Generation',
     date: '2025-01-03',
     location: 'Phuket, Thailand',
     country: 'Thailand',
@@ -383,7 +383,7 @@ I just returned from a 2 day 1 night jungle floating bungalow stay in Khao Sok N
   },
   {
     id: 'koh-pha-ngan-new-year',
-    title: 'January 1st 2025, Koh Pha Ngan, Thailand',
+    title: 'Full Moon Party New Year',
     date: '2025-01-01',
     location: 'Koh Pha Ngan, Thailand',
     country: 'Thailand',

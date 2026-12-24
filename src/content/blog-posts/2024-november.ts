@@ -3,7 +3,7 @@ import { BlogPost } from '../../types/blog'
 export const november2024Posts: BlogPost[] = [
   {
     id: 'nepal-colors-symbols',
-    title: 'Saturday November 30th 2024, Kathmandu, Nepal',
+    title: 'The Symbols of Nepal',
     date: '2024-11-30',
     location: 'Kathmandu, Nepal',
     country: 'Nepal',
@@ -23,7 +23,7 @@ export const november2024Posts: BlogPost[] = [
   },
   {
     id: 'africa-reflection-tech',
-    title: 'Saturday November 30th 2024, Kathmandu, Nepal',
+    title: 'Africa Takeaways',
     date: '2024-11-30',
     location: 'Kathmandu, Nepal',
     country: 'Nepal',
@@ -36,7 +36,7 @@ export const november2024Posts: BlogPost[] = [
   },
   {
     id: 'kathmandu-israelis-hinduism',
-    title: 'Friday November 29th 2024, Kathmandu, Nepal',
+    title: 'Kathmandu Temples and Trekking Gear',
     date: '2024-11-29',
     location: 'Kathmandu, Nepal',
     country: 'Nepal',
@@ -53,7 +53,7 @@ export const november2024Posts: BlogPost[] = [
   },
   {
     id: 'first-day-kathmandu',
-    title: 'Wednesday November 27th 2024, Kathmandu, Nepal',
+    title: 'Namaste, Kathmandu',
     date: '2024-11-27',
     location: 'Kathmandu, Nepal',
     country: 'Nepal',
@@ -70,7 +70,7 @@ export const november2024Posts: BlogPost[] = [
   },
   {
     id: 'dubai-intermission',
-    title: 'Monday November 25th 2024, Dubai, UAE',
+    title: 'Dubai Intermission',
     date: '2024-11-25',
     location: 'Dubai, UAE',
     country: 'UAE',
@@ -87,7 +87,7 @@ export const november2024Posts: BlogPost[] = [
   },
   {
     id: 'consumption-reunion',
-    title: 'Sunday November 24th 2024, Dubai, UAE',
+    title: 'Dubai and the Consumption Demon',
     date: '2024-11-24',
     location: 'Dubai, UAE',
     country: 'UAE',
@@ -100,7 +100,7 @@ export const november2024Posts: BlogPost[] = [
   },
   {
     id: 'goodbye-africa',
-    title: 'Sunday November 24th 2024, Addis Ababa, Ethiopia',
+    title: 'Kigali Genocide Memorial',
     date: '2024-11-24',
     location: 'Addis Ababa, Ethiopia',
     country: 'Rwanda',
@@ -123,7 +123,7 @@ export const november2024Posts: BlogPost[] = [
   },
   {
     id: 'innocent-artist',
-    title: 'Thursday November 21st 2024, Kigali, Rwanda',
+    title: 'Painting at Inema Art Center',
     date: '2024-11-21',
     location: 'Kigali, Rwanda',
     country: 'Rwanda',
@@ -143,7 +143,7 @@ export const november2024Posts: BlogPost[] = [
   },
   {
     id: 'gravity-economics',
-    title: 'Thursday November 21st 2024, Kigali, Rwanda',
+    title: 'Gravity Economics',
     date: '2024-11-21',
     location: 'Kigali, Rwanda',
     country: 'Rwanda',
@@ -162,7 +162,7 @@ export const november2024Posts: BlogPost[] = [
   },
   {
     id: 'adventure-capitalism-kigali',
-    title: 'Wednesday November 20th 2024, Kigali, Rwanda',
+    title: 'Adventure Capitalism in Kigali',
     date: '2024-11-20',
     location: 'Kigali, Rwanda',
     country: 'Rwanda',
@@ -177,7 +177,7 @@ export const november2024Posts: BlogPost[] = [
   },
   {
     id: 'arriving-rwanda',
-    title: 'Tuesday November 19th 2024, Kigali, Rwanda',
+    title: 'The Bullet Shell Incident',
     date: '2024-11-19',
     location: 'Kigali, Rwanda',
     country: 'Rwanda',
@@ -195,7 +195,7 @@ export const november2024Posts: BlogPost[] = [
   },
   {
     id: 'train-reflections',
-    title: 'Tuesday November 19th 2024, Nairobi, Kenya',
+    title: 'Thoughts on the Train to Nairobi',
     date: '2024-11-19',
     location: 'Nairobi, Kenya',
     country: 'Kenya',
@@ -213,7 +213,7 @@ Near the end of my six hour train ride to Nairobi I talked with a Kenyan woman. 
   },
   {
     id: 'pole-pole-philosophy',
-    title: 'Monday November 18th 2024, Diani, Kenya',
+    title: 'Pole Pole',
     date: '2024-11-18',
     location: 'Diani, Kenya',
     country: 'Kenya',
@@ -226,7 +226,7 @@ Near the end of my six hour train ride to Nairobi I talked with a Kenyan woman. 
   },
   {
     id: 'community-reflections',
-    title: 'Sunday November 17th 2024, Diani, Kenya',
+    title: 'Two Months In - Building Community',
     date: '2024-11-17',
     location: 'Diani, Kenya',
     country: 'Kenya',
@@ -245,7 +245,7 @@ Near the end of my six hour train ride to Nairobi I talked with a Kenyan woman. 
   },
   {
     id: 'barefoot-days',
-    title: 'Thursday November 14th 2024, Diani, Kenya',
+    title: 'Barefoot in Diani',
     date: '2024-11-14',
     location: 'Diani, Kenya',
     country: 'Kenya',
@@ -258,7 +258,7 @@ Near the end of my six hour train ride to Nairobi I talked with a Kenyan woman. 
   },
   {
     id: 'best-day-diani',
-    title: 'Monday November 11th 2024, Diani, Kenya',
+    title: 'Learning to Kitesurf in Diani',
     date: '2024-11-11',
     location: 'Diani, Kenya',
     country: 'Kenya',
@@ -271,7 +271,7 @@ Near the end of my six hour train ride to Nairobi I talked with a Kenyan woman. 
   },
   {
     id: 'africa-backpacking-challenges',
-    title: 'Sunday November 10th 2024, Diani, Kenya',
+    title: 'Why Africa Is Hard to Backpack',
     date: '2024-11-10',
     location: 'Diani, Kenya',
     country: 'Kenya',
@@ -284,7 +284,7 @@ Near the end of my six hour train ride to Nairobi I talked with a Kenyan woman. 
   },
   {
     id: 'safari-complete',
-    title: 'Saturday November 9th 2024, Moshi, Tanzania',
+    title: 'Serengeti Safari and the Hadza Hunt',
     date: '2024-11-09',
     location: 'Moshi, Tanzania',
     country: 'Tanzania',
@@ -304,7 +304,7 @@ Near the end of my six hour train ride to Nairobi I talked with a Kenyan woman. 
   },
   {
     id: 'heading-to-safari',
-    title: 'Sunday November 3rd 2024, Arusha, Tanzania',
+    title: 'Crossing into Tanzania',
     date: '2024-11-03',
     location: 'Arusha, Tanzania',
     country: 'Tanzania',
@@ -324,7 +324,7 @@ Near the end of my six hour train ride to Nairobi I talked with a Kenyan woman. 
   },
   {
     id: 'first-impressions-africa',
-    title: 'Saturday November 2nd 2024, Nairobi, Kenya',
+    title: 'First Impressions of Africa',
     date: '2024-11-02',
     location: 'Nairobi, Kenya',
     country: 'Kenya',
@@ -342,7 +342,7 @@ Near the end of my six hour train ride to Nairobi I talked with a Kenyan woman. 
   },
   {
     id: 'nairobi-geopolitics',
-    title: 'Friday November 1st 2024, Nairobi, Kenya',
+    title: 'The Backpacker Mindset',
     date: '2024-11-01',
     location: 'Nairobi, Kenya',
     country: 'Kenya',

@@ -166,17 +166,20 @@ export function PackingChecklist() {
         className="flex flex-wrap items-end justify-between gap-6 border-b border-ink pb-6"
       >
         <div className="flex min-w-0 flex-[1_1_20rem] flex-col gap-3">
-          <p className="font-mono text-[13px] tracking-[0.08em] uppercase">
-            {checkedItems.size} of {itemIds.length} packed · {progress}%
+          <p className="text-base">
+            {checkedItems.size} of {itemIds.length} packed, {progress}%
           </p>
-          <div aria-hidden="true" className="h-2 bg-paper-deep">
+          <div
+            aria-hidden="true"
+            className="h-3 overflow-hidden rounded-full bg-paper-deep"
+          >
             <div
-              className="h-full bg-accent transition-[width]"
+              className="h-full rounded-full bg-sun transition-[width]"
               style={{ width: `${progress}%` }}
             />
           </div>
           {storageError && (
-            <p role="alert" className="font-mono text-[13px] text-accent">
+            <p role="alert" className="text-base text-accent">
               {storageError}
             </p>
           )}
@@ -187,20 +190,20 @@ export function PackingChecklist() {
             if (!window.confirm('Clear all checked items?')) return
             updateCheckedItems(new Set())
           }}
-          className="min-h-11 border border-ink px-4 font-mono text-[13px] tracking-[0.08em] uppercase hover:bg-ink hover:text-paper"
+          className="min-h-11 rounded-full border-2 border-ink px-5 font-semibold text-base hover:bg-ink hover:text-paper"
         >
           Reset
         </button>
       </section>
 
       <section aria-labelledby="packing-rules" className="flex flex-col gap-5">
-        <h2 id="packing-rules" className="font-display text-[34px]">
+        <h2 id="packing-rules" className="font-display text-3xl font-semibold">
           Four rules
         </h2>
         <ol className="grid gap-x-10 gap-y-4 sm:grid-cols-2">
           {tips.map((tip, index) => (
             <li key={tip} className="flex gap-4 text-lg leading-relaxed">
-              <span className="font-display text-3xl leading-none text-accent">
+              <span className="w-6 shrink-0 font-display text-3xl leading-none font-semibold text-accent">
                 {index + 1}
               </span>
               {tip}
@@ -209,12 +212,17 @@ export function PackingChecklist() {
         </ol>
       </section>
 
-      <div className="grid items-start gap-x-16 gap-y-12 lg:grid-cols-2">
+      <div className="-mb-12 gap-x-16 lg:columns-2">
         {categories.map((category, categoryIndex) => (
-          <fieldset key={category.name} className="flex flex-col gap-1">
+          <fieldset
+            key={category.name}
+            className="mb-12 flex break-inside-avoid flex-col gap-1"
+          >
             <legend className="mb-3 flex w-full items-baseline justify-between border-b border-ink pb-2">
-              <span className="font-display text-2xl">{category.name}</span>
-              <span className="font-mono text-xs text-ink-soft">
+              <span className="font-display text-2xl font-semibold">
+                {category.name}
+              </span>
+              <span className="text-sm text-ink-soft">
                 {category.items.length} items
               </span>
             </legend>
@@ -230,11 +238,11 @@ export function PackingChecklist() {
                     type="checkbox"
                     checked={checkedItems.has(id)}
                     onChange={() => toggleItem(id)}
-                    className="peer size-4 shrink-0 accent-accent"
+                    className="peer grid size-[22px] shrink-0 cursor-pointer appearance-none place-items-center rounded-xs border-2 border-ink before:hidden before:text-base before:leading-none before:font-bold before:content-['✓'] checked:bg-sun checked:before:block"
                   />
                   <label
                     htmlFor={id}
-                    className="flex-1 py-2 text-lg peer-checked:text-ink-soft peer-checked:line-through"
+                    className="flex-1 cursor-pointer py-2 text-lg peer-checked:text-ink-soft peer-checked:line-through"
                   >
                     {item.label}
                   </label>
@@ -243,7 +251,8 @@ export function PackingChecklist() {
                       href={item.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-mono text-xs text-ink-soft hover:text-accent"
+                      aria-label={`${item.label}, product page`}
+                      className="flex min-h-11 items-center px-2 text-sm underline underline-offset-4 hover:text-accent"
                     >
                       Link ↗
                     </a>

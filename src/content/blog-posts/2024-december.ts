@@ -3,7 +3,7 @@ import { BlogPost } from '../../types/blog'
 export const december2024Posts: BlogPost[] = [
   {
     id: 'koh-tao-reflections',
-    title: 'Saturday December 28th 2024, Koh Tao, Thailand',
+    title: 'An American in Disguise',
     date: '2024-12-28',
     location: 'Koh Tao, Thailand',
     country: 'Thailand',
@@ -16,7 +16,7 @@ export const december2024Posts: BlogPost[] = [
   },
   {
     id: 'ai-tech-rainy-day',
-    title: 'Friday December 27th 2024, Koh Tao, Thailand',
+    title: 'Rainy Day AI Talk',
     date: '2024-12-27',
     location: 'Koh Tao, Thailand',
     country: 'Thailand',
@@ -29,7 +29,7 @@ export const december2024Posts: BlogPost[] = [
   },
   {
     id: 'travel-philosophy',
-    title: 'Thursday December 26th 2024, Koh Tao, Thailand',
+    title: 'My Favorite Type of Travel',
     date: '2024-12-26',
     location: 'Koh Tao, Thailand',
     country: 'Thailand',
@@ -42,7 +42,7 @@ export const december2024Posts: BlogPost[] = [
   },
   {
     id: 'christmas-koh-tao',
-    title: 'Wednesday December 25th 2024, Koh Tao, Thailand',
+    title: 'Snorkeling Shark Bay',
     date: '2024-12-25',
     location: 'Koh Tao, Thailand',
     country: 'Thailand',
@@ -65,7 +65,7 @@ export const december2024Posts: BlogPost[] = [
   },
   {
     id: 'active-koh-tao',
-    title: 'Monday December 23rd 2024, Koh Tao, Thailand',
+    title: 'First Muay Thai Lesson',
     date: '2024-12-23',
     location: 'Koh Tao, Thailand',
     country: 'Thailand',
@@ -84,7 +84,7 @@ export const december2024Posts: BlogPost[] = [
   },
   {
     id: 'journey-to-koh-tao',
-    title: 'Sunday December 22nd 2024, Koh Tao, Thailand',
+    title: 'Rough Ferry to Koh Tao',
     date: '2024-12-22',
     location: 'Koh Tao, Thailand',
     country: 'Thailand',
@@ -97,7 +97,7 @@ export const december2024Posts: BlogPost[] = [
   },
   {
     id: 'bangkok-shabbat',
-    title: 'Saturday December 21st 2024, Bangkok, Thailand',
+    title: 'How Young Europeans See America',
     date: '2024-12-21',
     location: 'Bangkok, Thailand',
     country: 'Thailand',
@@ -110,7 +110,7 @@ export const december2024Posts: BlogPost[] = [
   },
   {
     id: 'bangkok-freedom',
-    title: 'Friday December 20th 2024, Bangkok, Thailand',
+    title: 'Bangkok by Motorbike',
     date: '2024-12-20',
     location: 'Bangkok, Thailand',
     country: 'Thailand',
@@ -125,7 +125,7 @@ export const december2024Posts: BlogPost[] = [
   },
   {
     id: 'international-landscaper',
-    title: 'Thursday December 19th 2024, Bangkok, Thailand',
+    title: 'The International Landscaper',
     date: '2024-12-19',
     location: 'Bangkok, Thailand',
     country: 'Thailand',
@@ -138,7 +138,7 @@ export const december2024Posts: BlogPost[] = [
   },
   {
     id: 'arrival-bangkok',
-    title: 'Wednesday December 18th 2024, Bangkok, Thailand',
+    title: 'Bangkok Arrival',
     date: '2024-12-18',
     location: 'Bangkok, Thailand',
     country: 'Thailand',
@@ -154,7 +154,7 @@ export const december2024Posts: BlogPost[] = [
   },
   {
     id: 'farewell-nepal',
-    title: 'Tuesday December 17th 2024, Kathmandu, Nepal',
+    title: 'Last Day in Nepal',
     date: '2024-12-17',
     location: 'Kathmandu, Nepal',
     country: 'Nepal',
@@ -172,7 +172,7 @@ export const december2024Posts: BlogPost[] = [
   },
   {
     id: 'brutal-bus-ride',
-    title: 'Monday December 16th 2024, Kathmandu, Nepal',
+    title: 'Ten Hours Back to Kathmandu',
     date: '2024-12-16',
     location: 'Kathmandu, Nepal',
     country: 'Nepal',
@@ -190,7 +190,7 @@ export const december2024Posts: BlogPost[] = [
   },
   {
     id: 'cycles-and-emotions',
-    title: 'Sunday December 15th 2024, Pokhara, Nepal',
+    title: 'Cycles and Emotional Intelligence',
     date: '2024-12-15',
     location: 'Pokhara, Nepal',
     country: 'Nepal',
@@ -203,7 +203,7 @@ export const december2024Posts: BlogPost[] = [
   },
   {
     id: 'thorong-la-pass',
-    title: 'Wednesday December 11th 2024, Pokhara, Nepal',
+    title: 'Crossing the Thorong La Pass',
     date: '2024-12-11',
     location: 'Pokhara, Nepal',
     country: 'Nepal',
@@ -226,7 +226,7 @@ export const december2024Posts: BlogPost[] = [
   },
   {
     id: 'annapurna-circuit-complete',
-    title: 'Wednesday December 11th 2024, Pokhara, Nepal',
+    title: 'Annapurna Circuit',
     date: '2024-12-11',
     location: 'Pokhara, Nepal',
     country: 'Nepal',

@@ -4,17 +4,12 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const destinations = [
-  { href: '/', label: 'Latest', matches: (path: string) => path === '/' },
+  { href: '/', label: 'Home', matches: (path: string) => path === '/' },
   {
     href: '/blog',
     label: 'Entries',
-    matches: (path: string) => path.startsWith('/blog'),
-  },
-  {
-    href: '/world',
-    label: 'World',
     matches: (path: string) =>
-      path === '/world' || path.startsWith('/countries/'),
+      path.startsWith('/blog') || path.startsWith('/countries/'),
   },
   {
     href: '/vlogs',
@@ -33,7 +28,7 @@ export function SiteNav() {
 
   return (
     <nav aria-label="Main">
-      <ul className="flex flex-wrap gap-x-1 font-mono text-[13px] tracking-wider uppercase">
+      <ul className="-mx-2.5 flex flex-wrap gap-x-1 font-semibold">
         {destinations.map(({ href, label, matches }) => (
           <li key={href}>
             <Link

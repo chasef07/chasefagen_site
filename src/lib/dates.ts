@@ -14,8 +14,6 @@ const formatters = Object.fromEntries(
   ]),
 ) as Record<keyof typeof formats, Intl.DateTimeFormat>
 
-const romanMonths = 'I II III IV V VI VII VIII IX X XI XII'.split(' ')
-
 export function formatDate(
   date: string | Date,
   format: keyof typeof formats,
@@ -23,11 +21,6 @@ export function formatDate(
   return formatters[format].format(
     typeof date === 'string' ? parseBlogDate(date) : date,
   )
-}
-
-export function stampDate(date: string): string {
-  const parsed = parseBlogDate(date)
-  return `${parsed.getUTCDate()}·${romanMonths[parsed.getUTCMonth()]}`
 }
 
 export function offsetLabel(offsetDays: number): string {
