@@ -1,6 +1,8 @@
 import Link from 'next/link'
 
-import { StoryHome } from '@/components/home/StoryHome'
+import { CountryWall } from '@/components/home/CountryWall'
+import { FollowTheStory } from '@/components/home/FollowTheStory'
+import { ThenAndNow } from '@/components/home/ThenAndNow'
 import { EntryList } from '@/components/journal/EntryList'
 import { EchoList } from '@/components/journal/MarginNotes'
 import { posts } from '@/content/blog/publication'
@@ -21,10 +23,22 @@ export default function Page() {
   return (
     <main>
       <h1 className="sr-only">Chase Fagen&apos;s travel journal</h1>
-      <StoryHome {...story} entryCount={posts.length} />
+      <div className="bg-sea">
+        <FollowTheStory
+          moments={story.moments}
+          stops={story.stops}
+          countries={story.countries}
+          entryCount={posts.length}
+        />
+      </div>
+      <ThenAndNow themes={story.themes} />
+      <CountryWall
+        countries={story.countries}
+        initialCode={story.stops.at(-1)?.code}
+      />
 
-      <div className="bg-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap gap-x-16 gap-y-12 px-4 pb-20 sm:px-8">
+      <div>
+        <div className="page-width flex flex-wrap gap-x-16 gap-y-12">
           <section
             aria-labelledby="newest-heading"
             className="flex min-w-0 flex-[999_1_34rem] flex-col gap-5"

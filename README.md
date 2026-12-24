@@ -63,7 +63,7 @@ src/
 │   ├── blog-registry.ts    # Raw Post and Archive registry
 │   ├── blog/publication.ts # Validated, derived publication interface
 │   └── *.ts                # Journey, country, food, and vlog records
-├── lib/                    # Journal grouping, SEO, countries, dates, route band
+├── lib/                    # Journal grouping, SEO, countries, dates, story
 └── types/                  # Raw Post types
 
 public/
@@ -84,7 +84,7 @@ public/
 
 ## Home page story
 
-The home page opens on the newest entry without any extra work. `src/content/story.ts` holds the picked moments and the "Then and now" themes. Each one names an entry by its path and a quote copied word for word; the build fails if the quote is not in the entry. A new country needs a stop in `src/content/world-journey.ts` to appear on the globe.
+The home page opens on the newest entry without any extra work. `src/content/story.ts` holds the picked moments and the "Then and now" themes. Each one names an entry by its path and a quote copied word for word; the build fails if the quote is not in the entry. Every visited country has at least one moment; a new country appears by its first entry's title until someone picks a quote. Use `at` when one entry covers several countries. The carousel's scroll position drives the globe. A new country needs a stop in `src/content/world-journey.ts` to appear on the globe.
 
 `public/data/land.json` is a smaller copy of `countries.geojson`. Run `bun scripts/build-land.ts` after changing the original.
 

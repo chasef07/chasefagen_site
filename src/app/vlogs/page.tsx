@@ -13,14 +13,14 @@ export const metadata = generatePageMetadata({
 
 export default function VlogsPage() {
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 sm:px-8">
+    <main>
       <PageHeader
-        eyebrow={<>{vlogsData.length} videos</>}
         title="Vlogs"
+        details={`${vlogsData.length} videos`}
         lede="Travel stories that work better in motion."
       />
 
-      <ul className="grid gap-x-6 gap-y-12 pt-12 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="page-width grid gap-x-6 gap-y-12 pt-12 sm:grid-cols-2 lg:grid-cols-3">
         {vlogsData.map((vlog) => (
           <li key={vlog.id}>
             <a
@@ -29,7 +29,7 @@ export default function VlogsPage() {
               rel="noreferrer"
               className="group flex flex-col gap-3"
             >
-              <span className="relative block aspect-video overflow-hidden bg-paper-deep">
+              <span className="relative block aspect-video overflow-hidden rounded-md bg-paper-deep">
                 <Image
                   src={`https://img.youtube.com/vi/${vlog.youtubeId}/hqdefault.jpg`}
                   alt=""
@@ -39,10 +39,10 @@ export default function VlogsPage() {
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </span>
-              <span className="font-mono text-xs tracking-[0.08em] text-ink-soft uppercase">
-                {vlog.country} · YouTube ↗
+              <span className="text-sm text-ink-soft">
+                {vlog.country}, on YouTube ↗
               </span>
-              <span className="font-display text-2xl leading-snug group-hover:text-accent">
+              <span className="font-display text-2xl leading-snug font-semibold group-hover:text-accent">
                 {vlog.title}
               </span>
               <span className="text-base leading-relaxed text-ink-soft">

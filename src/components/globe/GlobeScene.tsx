@@ -23,12 +23,12 @@ export type GeoJSON = {
 }
 
 const colors = {
-  scene: '#f3eee3',
-  sphere: '#fbf8f2',
-  outline: '#b5a990',
-  marker: '#a8461f',
-  label: '#211c16',
-  labelMuted: '#6b6257',
+  scene: '#8fcbdc',
+  sphere: '#74b9cd',
+  outline: '#f4fbfb',
+  marker: '#d3202a',
+  label: '#0e2730',
+  labelMuted: '#2f4d59',
 }
 
 const initialRotation =
@@ -111,7 +111,7 @@ function LocationMarker({
   })
 
   const digits = compact ? 2 : 4
-  const coordinateClass = `font-mono tracking-wide ${compact ? 'text-[10px]' : 'text-xs'}`
+  const coordinateClass = compact ? 'text-[10px]' : 'text-xs'
 
   return (
     <group position={position}>
@@ -153,7 +153,7 @@ function LocationMarker({
         >
           <div className="transition-opacity duration-200">
             <div
-              className={`font-mono font-medium tracking-wider uppercase ${compact ? 'text-[11px]' : 'text-sm'}`}
+              className={`font-medium ${compact ? 'text-[11px]' : 'text-sm'}`}
               style={{ color: colors.label }}
             >
               {stop.stopName ?? stop.name}
@@ -323,13 +323,14 @@ export default function GlobeScene({
     <div className="relative h-full w-full">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center font-mono text-sm tracking-wider transition-opacity duration-700"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm transition-opacity duration-700"
         style={{ color: colors.labelMuted, opacity: isReady ? 0 : 1 }}
       >
-        LOADING GLOBE...
+        Loading globe…
       </div>
 
       <Canvas
+        flat
         camera={{
           position: [0, 0, isMobile ? 6.9 : 7.6],
           fov: isMobile ? 47 : 45,

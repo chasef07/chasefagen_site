@@ -1,60 +1,83 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
-import { createGlobe, type Globe, type Land } from '@/components/home/globe'
+import {
+  createGlobe,
+  MAX_ZOOM,
+  MIN_ZOOM,
+  type Globe,
+  type Land,
+} from '@/components/home/globe'
 import { CountryFlag } from '@/components/journal/CountryFlag'
 import type { StoryStop } from '@/lib/story'
 
+const ZOOM_STEP = 1.7
+
 export function StoryGlobe({
+  ref,
   stops,
-  stop,
+  start,
   label,
   onCountry,
+  onTouch,
 }: {
+  ref: React.RefObject<Globe | null>
   stops: StoryStop[]
-  stop: number
+  start: number
   label: string
   onCountry: (code: string) => void
+  onTouch: () => void
 }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const flags = useRef<HTMLDivElement>(null)
-  const globe = useRef<Globe>(null)
-  const latest = useRef({ stop, onCountry })
+  const handlers = useRef({ onCountry, onTouch })
+  const [zoom, setZoom] = useState(MIN_ZOOM)
   const flagStops = stops.filter(
     ({ code }, index) =>
       stops.findIndex((other) => other.code === code) === index,
   )
 
   useEffect(() => {
-    latest.current = { stop, onCountry }
-    globe.current?.turnTo(stop)
-  }, [stop, onCountry])
+    handlers.current = { onCountry, onTouch }
+  }, [onCountry, onTouch])
 
   useEffect(() => {
     if (!canvas.current || !flags.current) return
-    const instance = createGlobe({
+    const globe = createGlobe({
       canvas: canvas.current,
       flags: flags.current,
       stops,
-      start: latest.current.stop,
-      onCountry: (code) => latest.current.onCountry(code),
+      start,
+      onCountry: (code) => handlers.current.onCountry(code),
+      onTouch: () => handlers.current.onTouch(),
+      onZoom: setZoom,
     })
-    globe.current = instance
+    ref.current = globe
 
     // Without the outlines the globe still shows the route and the flags.
     const request = new AbortController()
     fetch('/data/land.json', { signal: request.signal })
       .then((response) => (response.ok ? response.json() : []))
-      .then((land: Land) => instance.setLand(land))
+      .then((land: Land) => globe.setLand(land))
       .catch(() => {})
 
     return () => {
       request.abort()
-      instance.destroy()
-      globe.current = null
+      globe.destroy()
+      ref.current = null
     }
-  }, [stops])
+  }, [ref, stops, start])
+
+  const zoomButtons = [
+    { name: 'Zoom in', sign: '+', to: zoom * ZOOM_STEP, off: zoom >= MAX_ZOOM },
+    {
+      name: 'Zoom out',
+      sign: '−',
+      to: zoom / ZOOM_STEP,
+      off: zoom <= MIN_ZOOM,
+    },
+  ]
 
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[20.5rem] overflow-hidden md:max-w-none">
@@ -78,6 +101,23 @@ export function StoryGlobe({
               className="block! align-top outline outline-ink/60"
             />
           </span>
+        ))}
+      </div>
+      <div className="absolute right-0 bottom-0 z-10 flex flex-col gap-1.5">
+        {zoomButtons.map(({ name, sign, to, off }) => (
+          <button
+            key={name}
+            type="button"
+            aria-label={name}
+            aria-disabled={off}
+            onClick={() => {
+              onTouch()
+              if (!off) ref.current?.zoomTo(to)
+            }}
+            className="grid size-11 place-items-center rounded-full bg-white text-2xl leading-none font-semibold hover:bg-sun aria-disabled:cursor-default aria-disabled:bg-white/50 aria-disabled:text-ink/50"
+          >
+            {sign}
+          </button>
         ))}
       </div>
     </div>

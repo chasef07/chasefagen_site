@@ -2,7 +2,6 @@ import { EntryList } from '@/components/journal/EntryList'
 import { IntentLink } from '@/components/journal/IntentLink'
 import { PageHeader } from '@/components/journal/PageHeader'
 import { posts } from '@/content/blog/publication'
-import { countryPages } from '@/content/world-journey'
 import { buildJournalYears } from '@/lib/journal'
 import { generatePageMetadata } from '@/lib/seo'
 
@@ -17,28 +16,21 @@ export default function EntriesPage() {
   const years = buildJournalYears(posts)
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 sm:px-8">
-      <PageHeader
-        eyebrow={
-          <>
-            {posts.length} entries · {countryPages.length} countries
-          </>
-        }
-        title="Every entry"
-      />
+    <main>
+      <PageHeader title="Every entry" details={`${posts.length} entries`} />
 
       {years.map((year) => (
         <section
           key={year.year}
           aria-labelledby={`year-${year.year}`}
-          className="flex flex-col gap-10 pt-14"
+          className="page-width flex flex-col gap-10 pt-14"
         >
           <h2
             id={`year-${year.year}`}
-            className="flex items-baseline justify-between gap-4 font-display text-6xl"
+            className="flex items-baseline justify-between gap-4 font-display text-5xl font-semibold"
           >
             {year.year}
-            <span className="font-mono text-[13px] tracking-[0.08em] text-ink-soft uppercase">
+            <span className="text-base text-ink-soft">
               {year.postCount} entries
             </span>
           </h2>
@@ -48,14 +40,14 @@ export default function EntriesPage() {
               aria-labelledby={`month-${month.key}`}
               className="flex flex-col gap-3"
             >
-              <h3
-                id={`month-${month.key}`}
-                className="font-mono text-xs tracking-[0.12em] uppercase"
-              >
+              <h3 id={`month-${month.key}`} className="text-lg font-semibold">
                 <IntentLink href={month.href} className="hover:text-accent">
                   {month.label}
                 </IntentLink>
-                <span className="text-ink-soft"> · {month.posts.length}</span>
+                <span className="font-normal text-ink-soft">
+                  , {month.posts.length}{' '}
+                  {month.posts.length === 1 ? 'entry' : 'entries'}
+                </span>
               </h3>
               <EntryList posts={month.posts} dateFormat="short" />
             </section>

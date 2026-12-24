@@ -1,4 +1,7 @@
+'use client'
+
 import Link from 'next/link'
+import { useState } from 'react'
 
 import { CountryFlag } from '@/components/journal/CountryFlag'
 import { IntentLink } from '@/components/journal/IntentLink'
@@ -7,25 +10,18 @@ import type { StoryCountry } from '@/lib/story'
 const flagSize = (entries: number) => Math.round(33 + Math.sqrt(entries) * 14)
 
 export function CountryWall({
-  ref,
   countries,
-  selectedCode,
-  onSelect,
+  initialCode,
 }: {
-  ref: React.Ref<HTMLElement>
   countries: StoryCountry[]
-  selectedCode?: string
-  onSelect: (code: string) => void
+  initialCode?: string
 }) {
+  const [selectedCode, setSelectedCode] = useState(initialCode)
   const selected = countries.find(({ code }) => code === selectedCode)
 
   return (
-    <section
-      ref={ref}
-      aria-labelledby="countries-heading"
-      className="bg-white [--color-rule:#c9dde2]"
-    >
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 sm:px-8 sm:py-16">
+    <section aria-labelledby="countries-heading" className="bg-paper">
+      <div className="page-width flex flex-col gap-8 py-12 sm:py-16">
         <h2
           id="countries-heading"
           className="font-display text-4xl leading-tight font-semibold text-balance sm:text-[2.75rem]"
@@ -39,7 +35,7 @@ export function CountryWall({
                 type="button"
                 aria-pressed={code === selectedCode}
                 aria-label={`${name}, ${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}`}
-                onClick={() => onSelect(code)}
+                onClick={() => setSelectedCode(code)}
                 className="group flex min-h-11 w-min flex-col gap-1.5 text-left text-sm leading-tight aria-pressed:font-semibold aria-pressed:text-route"
               >
                 <span

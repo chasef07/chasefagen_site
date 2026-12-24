@@ -1,8 +1,19 @@
 import type { Metadata } from 'next'
+import { Cabin, Zilla_Slab } from 'next/font/google'
+
 import './globals.css'
+import { SiteFooter } from '@/components/journal/SiteFooter'
+import { SiteHeader } from '@/components/journal/SiteHeader'
 import { generatePageMetadata, generateWebsiteJsonLd } from '@/lib/seo'
 import { SpeedInsights } from '@vercel/speed-insights/react'
 import { Analytics } from '@vercel/analytics/react'
+
+const zillaSlab = Zilla_Slab({
+  subsets: ['latin'],
+  weight: '600',
+  variable: '--font-zilla-slab',
+})
+const cabin = Cabin({ subsets: ['latin'], variable: '--font-cabin' })
 
 export const metadata: Metadata = generatePageMetadata({
   title: 'Chase Fagen Blog',
@@ -18,7 +29,11 @@ export default function RootLayout({
   const websiteJsonLd = generateWebsiteJsonLd()
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${zillaSlab.variable} ${cabin.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="icon" href="/favicon.ico" sizes="48x48" />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -35,7 +50,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body suppressHydrationWarning>
+      <body suppressHydrationWarning className="flex min-h-svh flex-col">
         {process.env.NEXT_PUBLIC_GA_ID && (
           <>
             <script
@@ -56,7 +71,17 @@ export default function RootLayout({
           </>
         )}
 
-        {children}
+        <a
+          href="#main-content"
+          className="fixed top-3 left-3 z-50 -translate-y-20 bg-ink px-3 py-2 text-paper transition-transform focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <div id="main-content" className="flex-1">
+          {children}
+        </div>
+        <SiteFooter />
         <SpeedInsights />
         <Analytics />
       </body>

@@ -25,11 +25,6 @@ export function formatDate(
   )
 }
 
-export function stampDate(date: string): string {
-  const parsed = parseBlogDate(date)
-  return `${parsed.getUTCDate()}·${romanMonths[parsed.getUTCMonth()]}`
-}
-
 export function offsetLabel(offsetDays: number): string {
   if (offsetDays === 0) return 'same day'
   const days = Math.abs(offsetDays)

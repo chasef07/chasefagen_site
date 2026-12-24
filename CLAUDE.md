@@ -22,13 +22,12 @@ Use its date parser for both ISO calendar dates and legacy display dates.
 `src/lib/journal.ts` groups published entries into journal years and months.
 `src/lib/seo.ts` owns the site identity, canonical URL, metadata, and structured
 data. The App Router exposes the RSS feed, sitemap, and robots directives.
-`src/lib/countries.ts` owns country codes and regions, including region colors.
+`src/lib/countries.ts` owns country codes and regions.
 `src/content/world-journey.ts` owns country pages and the globe route.
 
 ## Components
 
-`src/app/(home)/` and `src/app/(journal)/` have separate layouts, fonts, and colors;
-`theme-atlas` in `globals.css` holds the home page colors. `src/content/story.ts`
+`globals.css` holds the one theme that every page shares. `src/content/story.ts`
 owns the home page quotes, and `src/lib/story.ts` checks them against the entries.
 `src/components/journal/` holds the server-rendered page sections, and
 `PageHeader` owns the shared page title block. `src/components/globe/` holds the

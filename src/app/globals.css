@@ -2,31 +2,22 @@
 @import 'flag-icons/css/flag-icons.min.css';
 
 @theme {
-  --color-paper: #f3eee3;
-  --color-paper-deep: #eae2d2;
-  --color-ink: #211c16;
-  --color-ink-soft: #6b6257;
-  --color-rule: #cfc5b4;
-  --color-accent: #a8461f;
-
-  --color-region-home: #8c8273;
-  --color-region-middle-east: #5b4a8b;
-  --color-region-africa: #b07a1e;
-  --color-region-asia: #2e6b5e;
-  --color-region-latin-america: #c4643f;
-  --color-region-europe: #3f6ea5;
-
   --color-sea: #8fcbdc;
   --color-sea-deep: #74b9cd;
   --color-sun: #ffd23f;
   --color-route: #d3202a;
+
+  --color-paper: #ffffff;
+  --color-paper-deep: #e3f1f5;
+  --color-ink: #0e2730;
+  --color-ink-soft: #2f4d59;
+  --color-rule: #c9dde2;
+  --color-accent: #9c0f18;
 }
 
-/* Each layout sets the three faces, so the same classes work in both looks. */
 @theme inline {
-  --font-display: var(--display-face), Georgia, serif;
-  --font-serif: var(--body-face), Georgia, serif;
-  --font-mono: var(--label-face), ui-monospace, monospace;
+  --font-display: var(--font-zilla-slab), Georgia, serif;
+  --font-sans: var(--font-cabin), system-ui, sans-serif;
 }
 
 :root {
@@ -51,14 +42,12 @@
   }
 }
 
-/* The home page: the journal's roles in the colors of a school atlas. */
-@utility theme-atlas {
-  --color-paper: var(--color-sea);
-  --color-ink: #0e2730;
-  --color-ink-soft: #2a4753;
-  --color-rule: #5b9db2;
-  --color-accent: #9c0f18;
-  --label-face: var(--body-face);
+@utility page-width {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-8;
+}
+
+@utility text-link {
+  @apply flex min-h-11 w-fit items-center font-semibold underline underline-offset-4 hover:text-accent;
 }
 
 @utility no-scrollbar {

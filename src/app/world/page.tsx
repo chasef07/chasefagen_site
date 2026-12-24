@@ -24,18 +24,14 @@ export default function WorldPage() {
     .filter(({ countries }) => countries.length > 0)
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 sm:px-8">
+    <main>
       <PageHeader
-        eyebrow={
-          <>
-            {countryPages.length} countries · {journeyRoute.length} stops
-          </>
-        }
         title="World view"
+        details={`${countryPages.length} countries, ${journeyRoute.length} stops`}
         lede="Rotate the journey, choose a flag, and drop directly into the stories collected there."
       />
 
-      <div className="flex flex-wrap gap-x-16 gap-y-12 pt-12">
+      <div className="page-width flex flex-wrap gap-x-16 gap-y-12 pt-12">
         <section
           aria-label="Journey atlas"
           className="min-w-0 flex-[999_1_34rem]"
@@ -45,16 +41,12 @@ export default function WorldPage() {
 
         <nav
           aria-label="Countries"
-          className="flex min-w-0 flex-[1_1_16rem] flex-col gap-9 font-mono text-[13px]"
+          className="flex min-w-0 flex-[1_1_16rem] flex-col gap-9 text-base"
         >
           {groups.map(({ region, countries }) => (
             <section key={region} className="flex flex-col gap-3">
-              <h2 className="flex items-center gap-2 border-b border-rule pb-2 text-xs font-medium tracking-[0.12em] text-ink-soft uppercase">
-                <span
-                  aria-hidden="true"
-                  className={`size-2.5 ${regions[region].fill}`}
-                />
-                {regions[region].name}
+              <h2 className="flex items-center gap-2 border-b border-rule pb-2 text-lg font-semibold">
+                {regions[region]}
               </h2>
               <ul className="flex flex-col">
                 {countries.map((country) => (

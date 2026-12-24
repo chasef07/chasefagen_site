@@ -8,24 +8,42 @@ import {
 
 import type { StoryStop } from '@/lib/story'
 
+type Coordinates = StoryStop['coordinates']
+
 export type Land = {
   code: string
   type: 'MultiPolygon'
-  coordinates: [longitude: number, latitude: number][][][]
+  coordinates: Coordinates[][][]
 }[]
 
+/** The view between two stops on the route. `share` runs from 0 to 1. */
+export type Leg = { from: number; to: number; share: number }
+
 export type Globe = {
-  turnTo: (stop: number) => void
+  /** Follows the posts: call it with each step of a swipe. */
+  show: (leg: Leg) => void
+  /** Turns straight to a stop, however far away it is. */
+  flyTo: (stop: number) => void
+  zoomTo: (zoom: number) => void
   setLand: (land: Land) => void
   destroy: () => void
 }
 
-const TURN_MS = 1300
-const TAP_SLOP = 5
+type View = { center: Coordinates; progress: number }
+
+export const MIN_ZOOM = 1
+export const MAX_ZOOM = 6
+
+const FLIGHT_MS = 1300
+const EASE_MS = 120
+const TAP_SLOP = 6
+const GLOBE_SHARE = 0.47
 /** Flags disappear just before the edge, where they would hang in the air. */
 const VISIBLE_RADIANS = 1.45
 const FLAG_RATIO = 4 / 3
 
+const clamp = (value: number, min: number, max: number) =>
+  Math.max(min, Math.min(max, value))
 const easeInOut = (t: number) =>
   t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2
 
@@ -36,12 +54,16 @@ export function createGlobe({
   stops,
   start,
   onCountry,
+  onZoom,
+  onTouch,
 }: {
   canvas: HTMLCanvasElement
   flags: HTMLElement
   stops: StoryStop[]
   start: number
   onCountry: (code: string) => void
+  onZoom: (zoom: number) => void
+  onTouch: () => void
 }): Globe {
   const context = canvas.getContext('2d')!
   const projection = geoOrthographic().clipAngle(90).precision(0.4)
@@ -51,6 +73,7 @@ export function createGlobe({
     stops.map(({ code, coordinates }) => [code, coordinates]),
   )
   const listeners = new AbortController()
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 
   const style = getComputedStyle(canvas)
   const colors = {
@@ -65,51 +88,86 @@ export function createGlobe({
   let land: Land = []
   let size = 0
   let frame = 0
-  let target = start
-  /** Position along the route: 2.5 is halfway from the third stop to the fourth. */
-  let progress = start
-  let center = stops[start].coordinates
-  let drag:
-    { x: number; y: number; from: typeof center; distance: number } | undefined
+  let lastFrame = 0
+  /** Where the story is. Position 2.5 is halfway from the third to the fourth stop. */
+  let view = viewOf(start)
+  /** How far the reader has dragged the globe away from the story. */
+  let offset: Coordinates = [0, 0]
+  let isReturning = false
+  let flight:
+    { from: View; to: number; startedAt: number; share: number } | undefined
+  let zoom = MIN_ZOOM
+  let zoomTarget = MIN_ZOOM
+  /** Pulls back in the middle of a leg, so a close-up never races over the sea. */
+  let pullBack = 0
 
-  function fillAndOutline(fill: string) {
-    context.fillStyle = fill
-    context.fill()
-    context.stroke()
+  function viewOf(stop: number): View {
+    return { center: stops[stop].coordinates, progress: stop }
   }
+
+  function between(from: View, to: View, share: number): View {
+    if (share === 0) return from
+    if (share === 1) return to
+    return {
+      center: geoInterpolate(from.center, to.center)(share),
+      progress: from.progress + (to.progress - from.progress) * share,
+    }
+  }
+
+  function pullBackFor(from: View, to: View, share: number) {
+    const distance = Math.min(1, geoDistance(from.center, to.center))
+    return Math.sin(Math.PI * share) * distance
+  }
+
+  const center = (): Coordinates => [
+    view.center[0] + offset[0],
+    clamp(view.center[1] + offset[1], -85, 85),
+  ]
 
   function draw() {
     if (size === 0) return
+    const [longitude, latitude] = center()
+    const radius = size * GLOBE_SHARE
     projection
       .translate([size / 2, size / 2])
-      .scale(size * 0.47)
-      .rotate([-center[0], -center[1]])
+      .scale(radius * zoom ** (1 - pullBack))
+      .rotate([-longitude, -latitude])
+      .clipExtent([
+        [0, 0],
+        [size, size],
+      ])
     context.clearRect(0, 0, size, size)
-
+    context.save()
+    // Zoomed in, the globe's edge becomes a round window onto the map.
     context.beginPath()
-    path({ type: 'Sphere' })
+    context.arc(size / 2, size / 2, radius, 0, 2 * Math.PI)
+    context.clip()
     context.fillStyle = colors.sea
-    context.fill()
+    context.fillRect(0, 0, size, size)
 
-    const reached = Math.floor(progress)
+    const reached = Math.floor(view.progress)
     const visited = new Set(stops.slice(0, reached + 1).map(({ code }) => code))
     context.strokeStyle = colors.border
     context.lineWidth = 0.7
     for (const country of land) {
       context.beginPath()
       path(country)
-      fillAndOutline(visited.has(country.code) ? colors.visited : colors.land)
+      context.fillStyle = visited.has(country.code)
+        ? colors.visited
+        : colors.land
+      context.fill()
+      context.stroke()
     }
 
     const route = stops
       .slice(0, reached + 1)
       .map(({ coordinates }) => coordinates)
-    if (progress > reached) {
+    if (view.progress > reached) {
       route.push(
         geoInterpolate(
           stops[reached].coordinates,
           stops[reached + 1].coordinates,
-        )(progress - reached),
+        )(view.progress - reached),
       )
     }
     context.beginPath()
@@ -118,25 +176,26 @@ export function createGlobe({
     context.lineWidth = 2.2
     context.lineJoin = 'round'
     context.stroke()
+    context.restore()
 
-    placeFlags(visited, stops[reached].code)
+    placeFlags(visited, stops[Math.round(view.progress)].code, radius)
   }
 
-  function placeFlags(visited: Set<string>, current: string) {
+  function placeFlags(visited: Set<string>, current: string, radius: number) {
+    const middle = center()
     context.strokeStyle = colors.ink
     for (const element of flagElements) {
       const code = element.dataset.code!
       const position = positions.get(code)!
-      const point = projection(position)
+      const [x, y] = projection(position) ?? [Infinity, Infinity]
       element.hidden =
         !visited.has(code) ||
-        !point ||
-        geoDistance(position, center) > VISIBLE_RADIANS
-      if (element.hidden || !point) continue
+        geoDistance(position, middle) > VISIBLE_RADIANS ||
+        Math.hypot(x - size / 2, y - size / 2) > radius
+      if (element.hidden) continue
 
       const isCurrent = code === current
       const width = size / (isCurrent ? 8.5 : 26)
-      const [x, y] = point
       const top = y - width * 1.25
       context.lineWidth = isCurrent ? 2.5 : 1.3
       context.beginPath()
@@ -149,24 +208,60 @@ export function createGlobe({
     }
   }
 
-  function turnTo(stop: number) {
-    cancelAnimationFrame(frame)
-    target = stop
-    const fromProgress = progress
-    const alongGlobe = geoInterpolate(center, stops[stop].coordinates)
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    let startedAt: number | undefined
+  function tick(now: number) {
+    const elapsed = lastFrame ? now - lastFrame : 0
+    lastFrame = now
+    const remaining = reducedMotion.matches ? 0 : Math.exp(-elapsed / EASE_MS)
 
-    function tick(now: number) {
-      startedAt ??= now
-      const t = still ? 1 : Math.min(1, (now - startedAt) / TURN_MS)
-      const eased = easeInOut(t)
-      progress = t === 1 ? stop : fromProgress + (stop - fromProgress) * eased
-      center = alongGlobe(eased)
-      draw()
-      if (t < 1) frame = requestAnimationFrame(tick)
+    if (flight) {
+      flight.startedAt ||= now
+      flight.share = reducedMotion.matches
+        ? 1
+        : Math.min(1, (now - flight.startedAt) / FLIGHT_MS)
+      const to = viewOf(flight.to)
+      const share = easeInOut(flight.share)
+      view = between(flight.from, to, share)
+      pullBack = pullBackFor(flight.from, to, share)
+      if (flight.share === 1) flight = undefined
     }
-    frame = requestAnimationFrame(tick)
+
+    zoom = zoomTarget + (zoom - zoomTarget) * remaining
+    if (Math.abs(zoom - zoomTarget) < 0.005) zoom = zoomTarget
+
+    if (isReturning) {
+      offset = [offset[0] * remaining, offset[1] * remaining]
+      if (Math.hypot(...offset) < 0.05) {
+        offset = [0, 0]
+        isReturning = false
+      }
+    }
+
+    draw()
+    if (flight || isReturning || zoom !== zoomTarget) {
+      frame = requestAnimationFrame(tick)
+    } else {
+      frame = 0
+      lastFrame = 0
+    }
+  }
+
+  function animate() {
+    if (!frame) frame = requestAnimationFrame(tick)
+  }
+
+  /** Lets go of a dragged globe so that it turns back to the story. */
+  function returnToStory() {
+    // A globe spun past the date line comes back the short way.
+    offset = [((((offset[0] + 180) % 360) + 360) % 360) - 180, offset[1]]
+    isReturning = true
+    animate()
+  }
+
+  function setZoom(next: number) {
+    zoomTarget = clamp(next, MIN_ZOOM, MAX_ZOOM)
+    canvas.style.touchAction = zoomTarget > MIN_ZOOM ? 'none' : ''
+    onZoom(zoomTarget)
+    animate()
   }
 
   function resize() {
@@ -177,66 +272,104 @@ export function createGlobe({
     draw()
   }
 
+  const pointers = new Map<number, [x: number, y: number]>()
+  let travelled = 0
+  let pinchDistance = 0
+
+  function spread() {
+    const [first, second] = [...pointers.values()]
+    return Math.hypot(first[0] - second[0], first[1] - second[1])
+  }
+
   canvas.addEventListener(
     'pointerdown',
     (event) => {
-      cancelAnimationFrame(frame)
-      progress = target
+      onTouch()
+      isReturning = false
+      if (pointers.size === 0) travelled = 0
+      pointers.set(event.pointerId, [event.offsetX, event.offsetY])
       canvas.setPointerCapture(event.pointerId)
-      drag = {
-        x: event.offsetX,
-        y: event.offsetY,
-        from: center,
-        distance: 0,
-      }
-      draw()
+      if (pointers.size === 2) pinchDistance = spread()
     },
     listeners,
   )
   canvas.addEventListener(
     'pointermove',
     (event) => {
-      if (!drag) return
-      const x = event.offsetX - drag.x
-      const y = event.offsetY - drag.y
-      const degrees = 160 / size
-      drag.distance = Math.max(drag.distance, Math.hypot(x, y))
-      center = [
-        drag.from[0] - x * degrees,
-        Math.max(-75, Math.min(75, drag.from[1] + y * degrees)),
+      const last = pointers.get(event.pointerId)
+      if (!last) return
+      const [x, y] = [event.offsetX - last[0], event.offsetY - last[1]]
+      pointers.set(event.pointerId, [event.offsetX, event.offsetY])
+      travelled += Math.hypot(x, y)
+
+      if (pointers.size === 2) {
+        const distance = spread()
+        setZoom((zoomTarget * distance) / pinchDistance)
+        pinchDistance = distance
+        return
+      }
+      const degrees = 120 / (size * zoom)
+      offset = [
+        offset[0] - x * degrees,
+        clamp(view.center[1] + offset[1] + y * degrees, -75, 75) -
+          view.center[1],
       ]
       draw()
     },
     listeners,
   )
   canvas.addEventListener(
-    'pointercancel',
-    () => {
-      drag = undefined
+    'pointerup',
+    (event) => {
+      const wasTap = pointers.size === 1 && travelled < TAP_SLOP
+      pointers.delete(event.pointerId)
+      if (!wasTap) return
+      const place = projection.invert?.([event.offsetX, event.offsetY])
+      const country =
+        place &&
+        land.find(
+          ({ code, type, coordinates }) =>
+            positions.has(code) && geoContains({ type, coordinates }, place),
+        )
+      if (country) onCountry(country.code)
     },
     listeners,
   )
   canvas.addEventListener(
-    'pointerup',
-    (event) => {
-      const wasTap = drag && drag.distance < TAP_SLOP
-      drag = undefined
-      const place = projection.invert?.([event.offsetX, event.offsetY])
-      if (!wasTap || !place) return
-      const country = land.find(
-        ({ code, ...shape }) =>
-          positions.has(code) && geoContains(shape, place),
-      )
-      if (country) onCountry(country.code)
-    },
+    'pointercancel',
+    (event) => pointers.delete(event.pointerId),
     listeners,
+  )
+  canvas.addEventListener(
+    'wheel',
+    (event) => {
+      // Browsers report a trackpad pinch as a wheel with Ctrl held. A plain
+      // wheel still scrolls the page.
+      if (!event.ctrlKey && !event.metaKey) return
+      event.preventDefault()
+      onTouch()
+      setZoom(zoomTarget * Math.exp(-clamp(event.deltaY, -50, 50) / 100))
+    },
+    { signal: listeners.signal, passive: false },
   )
 
   const observer = new ResizeObserver(resize)
   observer.observe(canvas)
 
   return {
-    turnTo,
+    show({ from, to, share }) {
+      if (flight && share === 0 && flight.to === from) return
+      flight = undefined
+      view = between(viewOf(from), viewOf(to), share)
+      pullBack = pullBackFor(viewOf(from), viewOf(to), share)
+      if (offset[0] || offset[1]) returnToStory()
+      animate()
+    },
+    flyTo(stop) {
+      flight = { from: view, to: stop, startedAt: 0, share: 0 }
+      returnToStory()
+    },
+    zoomTo: setZoom,
     setLand(next) {
       land = next
       draw()

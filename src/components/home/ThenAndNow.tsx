@@ -11,7 +11,7 @@ export function ThenAndNow({ themes }: { themes: StoryTheme[] }) {
 
   return (
     <section aria-labelledby="then-and-now-heading" className="bg-sun">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-12 sm:px-8 sm:py-16">
+      <div className="page-width flex flex-col gap-6 py-12 sm:py-16">
         <h2
           id="then-and-now-heading"
           className="font-display text-4xl font-semibold sm:text-[2.75rem]"

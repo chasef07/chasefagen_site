@@ -166,8 +166,8 @@ export function PackingChecklist() {
         className="flex flex-wrap items-end justify-between gap-6 border-b border-ink pb-6"
       >
         <div className="flex min-w-0 flex-[1_1_20rem] flex-col gap-3">
-          <p className="font-mono text-[13px] tracking-[0.08em] uppercase">
-            {checkedItems.size} of {itemIds.length} packed · {progress}%
+          <p className="text-base">
+            {checkedItems.size} of {itemIds.length} packed, {progress}%
           </p>
           <div aria-hidden="true" className="h-2 bg-paper-deep">
             <div
@@ -176,7 +176,7 @@ export function PackingChecklist() {
             />
           </div>
           {storageError && (
-            <p role="alert" className="font-mono text-[13px] text-accent">
+            <p role="alert" className="text-base text-accent">
               {storageError}
             </p>
           )}
@@ -187,20 +187,20 @@ export function PackingChecklist() {
             if (!window.confirm('Clear all checked items?')) return
             updateCheckedItems(new Set())
           }}
-          className="min-h-11 border border-ink px-4 font-mono text-[13px] tracking-[0.08em] uppercase hover:bg-ink hover:text-paper"
+          className="min-h-11 rounded-full border-2 border-ink px-5 font-semibold text-base hover:bg-ink hover:text-paper"
         >
           Reset
         </button>
       </section>
 
       <section aria-labelledby="packing-rules" className="flex flex-col gap-5">
-        <h2 id="packing-rules" className="font-display text-[34px]">
+        <h2 id="packing-rules" className="font-display text-3xl font-semibold">
           Four rules
         </h2>
         <ol className="grid gap-x-10 gap-y-4 sm:grid-cols-2">
           {tips.map((tip, index) => (
             <li key={tip} className="flex gap-4 text-lg leading-relaxed">
-              <span className="font-display text-3xl leading-none text-accent">
+              <span className="font-display text-3xl leading-none font-semibold text-accent">
                 {index + 1}
               </span>
               {tip}
@@ -213,8 +213,10 @@ export function PackingChecklist() {
         {categories.map((category, categoryIndex) => (
           <fieldset key={category.name} className="flex flex-col gap-1">
             <legend className="mb-3 flex w-full items-baseline justify-between border-b border-ink pb-2">
-              <span className="font-display text-2xl">{category.name}</span>
-              <span className="font-mono text-xs text-ink-soft">
+              <span className="font-display text-2xl font-semibold">
+                {category.name}
+              </span>
+              <span className="text-sm text-ink-soft">
                 {category.items.length} items
               </span>
             </legend>
@@ -243,7 +245,7 @@ export function PackingChecklist() {
                       href={item.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-mono text-xs text-ink-soft hover:text-accent"
+                      className="text-sm text-ink-soft hover:text-accent"
                     >
                       Link ↗
                     </a>

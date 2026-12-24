@@ -28,16 +28,12 @@ const destinations = [
   },
 ]
 
-export function SiteNav({
-  className = 'text-[13px] tracking-wider uppercase',
-}: {
-  className?: string
-}) {
+export function SiteNav() {
   const pathname = usePathname()
 
   return (
     <nav aria-label="Main">
-      <ul className={`flex flex-wrap gap-x-1 font-mono ${className}`}>
+      <ul className="-mx-2.5 flex flex-wrap gap-x-1 font-semibold">
         {destinations.map(({ href, label, matches }) => (
           <li key={href}>
             <Link

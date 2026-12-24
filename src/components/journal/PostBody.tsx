@@ -12,7 +12,7 @@ function PostImage({
 }) {
   return (
     <figure className="my-4 flex flex-col gap-3">
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-paper-deep">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-paper-deep">
         <Image
           src={image.src}
           alt={image.alt}
@@ -23,7 +23,7 @@ function PostImage({
         />
       </div>
       {image.caption && (
-        <figcaption className="font-mono text-xs leading-relaxed text-ink-soft">
+        <figcaption className="text-sm leading-relaxed text-ink-soft">
           {image.caption}
         </figcaption>
       )}
@@ -56,7 +56,7 @@ export function PostBody({ post }: { post: BlogPost }) {
   })
 
   return (
-    <div className="flex flex-col gap-[1.1em] font-serif text-[1.25rem] leading-[1.65] sm:text-[1.3rem] [&>p:first-child]:first-letter:float-left [&>p:first-child]:first-letter:pt-2 [&>p:first-child]:first-letter:pr-3 [&>p:first-child]:first-letter:font-display [&>p:first-child]:first-letter:text-[5.25rem] [&>p:first-child]:first-letter:leading-[0.8] [&>p:first-child]:first-letter:text-accent">
+    <div className="flex flex-col gap-[1.1em] text-xl leading-[1.65]">
       {paragraphs.map((paragraph, index) => (
         <Fragment key={index}>
           <p className="break-words whitespace-pre-line">

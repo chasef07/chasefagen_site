@@ -2,6 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import { posts } from '@/content/blog/publication'
 import { moments, themes } from '@/content/story'
+import { countryPages } from '@/content/world-journey'
+import type { CountryName } from '@/lib/countries'
 import { buildStory, shortTitle } from '@/lib/story'
 
 const story = buildStory(posts, moments, themes)
@@ -15,12 +17,27 @@ describe('the home page story', () => {
     expect(story.moments.filter(({ isLatest }) => isLatest)).toHaveLength(1)
   })
 
-  test('adds the latest entry by title when nobody has picked a quote', () => {
+  test('tells a story from every country, in the order written', () => {
+    const told = new Set(story.moments.map(({ country }) => country))
+    expect(story.countries.filter(({ name }) => !told.has(name))).toEqual([])
+
+    const order = story.moments.map(({ entryNumber }) => entryNumber)
+    expect(order).toEqual([...order].sort((left, right) => left - right))
+  })
+
+  test('falls back to titles for the latest entry and untold countries', () => {
     const uncurated = buildStory(posts, moments.slice(0, 1), [])
-    expect(uncurated.moments.map(({ heading }) => heading)).toEqual([
-      moments[0].quote,
-      posts[0].title,
-    ])
+    expect(uncurated.moments[0].heading).toBe(moments[0].quote)
+    expect(uncurated.moments.at(-1)?.heading).toBe(posts[0].title)
+    expect(new Set(uncurated.moments.map(({ country }) => country)).size).toBe(
+      uncurated.countries.length,
+    )
+  })
+
+  test('covers every country page, and home', () => {
+    expect(story.countries.map(({ name }) => name).sort()).toEqual(
+      [...countryPages.map(({ name }) => name), 'USA'].sort() as CountryName[],
+    )
   })
 
   test('rejects a quote that is not in the entry', () => {
@@ -28,12 +45,13 @@ describe('the home page story', () => {
     expect(() => buildStory(posts, [changed], [])).toThrow('word for word')
   })
 
-  test('puts every entry with a country on the wall once', () => {
-    const urls = story.countries.flatMap(({ entries }) =>
-      entries.map(({ url }) => url),
-    )
-    expect(new Set(urls).size).toBe(urls.length)
-    expect(urls).toHaveLength(posts.filter(({ country }) => country).length)
+  test('puts every entry on the wall under its own country', () => {
+    for (const post of posts.filter(({ country }) => country)) {
+      const country = story.countries.find(({ name }) => name === post.country)
+      expect(
+        country?.entries.filter(({ url }) => url === post.url),
+      ).toHaveLength(1)
+    }
   })
 
   test('has a place on the globe for every country on the wall', () => {

@@ -57,13 +57,13 @@ export default function GlobeExperience() {
     : 'Tap and drag to explore destinations'
   return (
     <div data-testid="globe-experience" className="flex flex-col gap-3">
-      <div className="h-[300px] w-full overflow-hidden border border-rule bg-paper sm:h-[380px] lg:h-[460px] xl:h-[520px]">
+      <div className="h-[300px] w-full overflow-hidden rounded-md bg-sea sm:h-[380px] lg:h-[460px] xl:h-[520px]">
         {status === 'failed' ? (
           <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
             <p
               data-testid="globe-status"
               role="status"
-              className="font-mono text-sm text-ink-soft"
+              className="text-sm text-ink-soft"
             >
               Globe unavailable. The rest of the journey is still available.
             </p>
@@ -75,7 +75,7 @@ export default function GlobeExperience() {
                 setSceneReady(false)
                 void load()
               }}
-              className="min-h-11 border border-ink px-4 font-mono text-[13px] tracking-[0.08em] uppercase hover:bg-ink hover:text-paper"
+              className="min-h-11 rounded-full border-2 border-ink px-5 font-semibold text-base hover:bg-ink hover:text-paper"
             >
               Retry globe
             </button>
@@ -99,10 +99,10 @@ export default function GlobeExperience() {
           </div>
         )}
       </div>
-      <div className="flex flex-col gap-3 font-mono text-[13px] sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 text-base sm:flex-row sm:items-center sm:justify-between">
         <p data-testid="globe-caption" className="text-ink-soft">
           {selectedCountry
-            ? `${selectedCountry.stopName ? `${selectedCountry.stopName}, ` : ''}${selectedCountry.name} · ${selectedCountry.visitDate}`
+            ? `${selectedCountry.stopName ? `${selectedCountry.stopName}, ` : ''}${selectedCountry.name}, ${selectedCountry.visitDate}`
             : guidance}
         </p>
         <div className="flex flex-wrap items-center gap-2">
@@ -133,7 +133,7 @@ export default function GlobeExperience() {
           {selectedCountry?.countrySlug && (
             <Link
               href={`/countries/${selectedCountry.countrySlug}`}
-              className="inline-flex min-h-11 items-center border border-ink px-4 tracking-[0.08em] uppercase hover:bg-ink hover:text-paper"
+              className="inline-flex min-h-11 items-center rounded-full border-2 border-ink px-5 font-semibold hover:bg-ink hover:text-paper"
             >
               Open country →
             </Link>
