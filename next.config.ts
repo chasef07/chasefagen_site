@@ -1,15 +1,15 @@
 import type { NextConfig } from 'next'
 import { posts } from './src/content/blog/publication'
+import { FULL_SIZE, SMALL_WIDTH } from './src/lib/images'
 
 const immutable = 'public, max-age=31536000, immutable'
 
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: [
-      { protocol: 'https', hostname: 'img.youtube.com' },
-      { protocol: 'https', hostname: 'i.ytimg.com' },
-    ],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    loader: 'custom',
+    loaderFile: './src/lib/image-loader.ts',
+    deviceSizes: [SMALL_WIDTH, FULL_SIZE],
+    imageSizes: [],
   },
   poweredByHeader: false,
   reactStrictMode: true,

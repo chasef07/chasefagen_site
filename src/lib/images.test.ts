@@ -1,49 +1,52 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import { extname, join } from 'node:path'
+import { join } from 'node:path'
 
-import { posts } from '@/content/blog/publication'
+import { Glob } from 'bun'
+
+import { archives, posts } from '@/content/blog/publication'
 import { foodData } from '@/content/food-data'
 import { countryPages } from '@/content/world-journey'
-import { isPreoptimizedImage } from './images'
+import imageLoader from './image-loader'
 
-describe('isPreoptimizedImage', () => {
-  test('recognizes WebP images', () => {
-    expect(isPreoptimizedImage('/assets/photo.webp')).toBe(true)
-    expect(isPreoptimizedImage('/assets/photo.WEBP')).toBe(true)
+const publicDir = join(process.cwd(), 'public')
+
+const photos = new Set([
+  ...posts.flatMap((post) => post.images.map((image) => image.src)),
+  ...archives.map((archive) => archive.image),
+  ...Object.values(foodData).flatMap((dishes) =>
+    dishes.map((dish) => dish.image),
+  ),
+])
+
+describe('photos', () => {
+  test('serves the small copy up to 800 pixels and the full photo above', () => {
+    const src = '/assets/images/misc/photo.webp'
+    expect(imageLoader({ src, width: 800 })).toBe(
+      '/assets/images/misc/photo-800.webp',
+    )
+    expect(imageLoader({ src, width: 1600 })).toBe(src)
   })
 
-  test('keeps other image formats eligible for optimization', () => {
-    expect(isPreoptimizedImage('/assets/photo.jpg')).toBe(false)
-  })
-
-  test('keeps food image contents consistent with their extensions', () => {
-    const imagePaths = new Set([
-      ...posts.flatMap((post) =>
-        post.images
-          .map((image) => image.src)
-          .filter((imagePath) => imagePath.includes('/images/food/')),
+  test('has both WebP sizes of every photo, made by `bun run photos`', () => {
+    // Compare against listed names because macOS ignores case and Vercel does not.
+    const files = new Set(
+      [...new Glob('assets/**/*.webp').scanSync(publicDir)].map(
+        (file) => `/${file}`,
       ),
-      ...Object.values(foodData).flatMap((dishes) =>
-        dishes.map((dish) => dish.image),
-      ),
-    ])
+    )
+    const problems = [...photos].flatMap((src) =>
+      [800, 1600]
+        .map((width) => imageLoader({ src, width }))
+        .filter(
+          (path) =>
+            !files.has(path) ||
+            readFileSync(join(publicDir, path)).toString('latin1', 8, 12) !==
+              'WEBP',
+        ),
+    )
 
-    for (const imagePath of imagePaths) {
-      const image = readFileSync(join(process.cwd(), 'public', imagePath))
-      const extension = extname(imagePath).toLowerCase()
-
-      if (extension === '.jpg' || extension === '.jpeg') {
-        expect(
-          image.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff])),
-        ).toBe(true)
-      }
-
-      if (extension === '.webp') {
-        expect(image.subarray(0, 4).toString()).toBe('RIFF')
-        expect(image.subarray(8, 12).toString()).toBe('WEBP')
-      }
-    }
+    expect(problems).toEqual([])
   })
 
   test('places every food collection on an existing country page', () => {

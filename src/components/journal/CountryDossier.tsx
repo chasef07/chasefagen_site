@@ -11,7 +11,6 @@ import {
 import { foodData } from '@/content/food-data'
 import type { CountryPage } from '@/content/world-journey'
 import { getCountry, regions } from '@/lib/countries'
-import { isPreoptimizedImage } from '@/lib/images'
 
 export function CountryDossier({ country }: { country: CountryPage }) {
   const posts = getPostsForCountry(country.name)
@@ -94,7 +93,6 @@ export function CountryDossier({ country }: { country: CountryPage }) {
                     src={dish.image}
                     alt={dish.name}
                     fill
-                    unoptimized={isPreoptimizedImage(dish.image)}
                     sizes="(max-width: 640px) 100vw, 360px"
                     className="object-cover"
                   />

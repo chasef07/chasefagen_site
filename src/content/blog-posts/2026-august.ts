@@ -30,7 +30,7 @@ When you settle into a space, more creative things can flow. That is also what I
 I am excited for the next week at home—and to carry this centeredness with me wherever I go next.`,
     images: [
       {
-        src: '/assets/images/blog/2026/august/home-with-new-eyes.jpg',
+        src: '/assets/images/blog/2026/august/home-with-new-eyes.webp',
         alt: 'Chase relaxing in bed at home with a black-and-white dog',
         caption: 'Back home in Palm Harbor.',
         imagePosition: 'center 45%',
@@ -79,19 +79,19 @@ And it made me realize is that, yeah, I'm so tired of backpacking and moving and
 But yeah, excited for the last day here in European Lover Summers before a 16-hour flight home from Belgrade to New York to Tampa on Tuesday, and that will be it, folks.`,
     images: [
       {
-        src: '/assets/images/blog/2026/august/red-star-match-chase-rachel.jpg',
+        src: '/assets/images/blog/2026/august/red-star-match-chase-rachel.webp',
         alt: 'Chase and Rachel in the stands before a Red Star Belgrade football match',
         caption: 'Rachel and me at the Red Star Belgrade match.',
         imagePosition: 'center 55%',
       },
       {
-        src: '/assets/images/blog/2026/august/red-star-supporters.jpg',
+        src: '/assets/images/blog/2026/august/red-star-supporters.webp',
         alt: 'Red Star Belgrade supporters waving flags amid red smoke in the stadium',
         caption: 'The Red Star supporters during the match.',
         imagePosition: 'center 62%',
       },
       {
-        src: '/assets/images/blog/2026/august/chase-red-star-belgrade.jpg',
+        src: '/assets/images/blog/2026/august/chase-red-star-belgrade.webp',
         alt: 'Chase standing beside the Red Star Belgrade crest',
         caption: 'Outside with the Red Star Belgrade crest.',
         imagePosition: 'center 55%',
@@ -154,19 +154,19 @@ Nationalism can be beneficial when it creates solidarity and responsibility towa
 Overall, I am liking Bosnia a lot. It feels like it has more visible culture and distinctive food than the parts of Montenegro we visited, which often felt more touristy. Both countries are beautiful, and both are shaped by Slavic cultures, but Bosnia already feels different. So far, it has been a really good time.`,
     images: [
       {
-        src: '/assets/images/blog/2026/august/mostar-old-bridge.jpg',
+        src: '/assets/images/blog/2026/august/mostar-old-bridge.webp',
         alt: 'Stari Most crossing the Neretva River beneath the mountains of Mostar',
         caption: 'Stari Most and the Neretva River in the heart of Mostar.',
         imagePosition: 'center 72%',
       },
       {
-        src: '/assets/images/blog/2026/august/neretva-swim.jpg',
+        src: '/assets/images/blog/2026/august/neretva-swim.webp',
         alt: 'Chase climbing out of the Neretva River after swimming in Mostar',
         caption: 'Climbing out after a freezing swim in the Neretva.',
         imagePosition: 'center 66%',
       },
       {
-        src: '/assets/images/blog/2026/august/bosnian-coffee.jpg',
+        src: '/assets/images/blog/2026/august/bosnian-coffee.webp',
         alt: 'Traditional Bosnian coffee served on an engraved copper tray',
         caption: 'Traditional Bosnian coffee served with sugar and lokum.',
         imagePosition: 'center 64%',
@@ -235,19 +235,19 @@ You also asked about the 2006 World Cup. Montenegro and Serbia were still one st
 That is the version I wanted to keep simple: the Balkans is a region of layered identities, empire history, and fear-driven nationalism. To understand today, you have to know those layers, because the map changed, but the memories did not disappear.`,
     images: [
       {
-        src: '/assets/images/blog/2026/august/img-1824-compressed.jpg',
+        src: '/assets/images/blog/2026/august/img-1824-compressed.webp',
         alt: 'The coast near Bečići, Montenegro',
         caption: 'Bečići, Montenegro — a calm start to this part of the trip.',
         imagePosition: 'center 60%',
       },
       {
-        src: '/assets/images/blog/2026/august/img-0389-compressed.jpg',
+        src: '/assets/images/blog/2026/august/img-0389-compressed.webp',
         alt: 'Bečići, Montenegro',
         caption: 'New photo from Bečići.',
         imagePosition: 'center 60%',
       },
       {
-        src: '/assets/images/blog/2026/august/img-0470-compressed.jpg',
+        src: '/assets/images/blog/2026/august/img-0470-compressed.webp',
         alt: 'Bečići, Montenegro',
         caption: 'New photo from Bečići.',
         imagePosition: 'center 60%',
@@ -287,19 +287,19 @@ Our apartment was pretty dirty when we arrived. Rachel did a great job telling t
 Tomorrow we are having another chill day before heading to Kotor, which is supposed to be beautiful, with mountains rising around the bay. For now, I am happy to be here—and very happy to give my legs a break.`,
     images: [
       {
-        src: '/assets/images/blog/2026/august/grindelwald-rachel.jpg',
+        src: '/assets/images/blog/2026/august/grindelwald-rachel.webp',
         alt: 'Rachel standing on a panoramic trail above Grindelwald',
         caption: 'Rachel on the panoramic trail above Grindelwald.',
         imagePosition: 'center 58%',
       },
       {
-        src: '/assets/images/blog/2026/august/oeschinensee-chase.jpg',
+        src: '/assets/images/blog/2026/august/oeschinensee-chase.webp',
         alt: 'Chase standing in front of Lake Oeschinensee and the Swiss Alps',
         caption: 'Lake Oeschinensee, surrounded by the Swiss Alps.',
         imagePosition: 'center 58%',
       },
       {
-        src: '/assets/images/blog/2026/august/becici-coast.jpg',
+        src: '/assets/images/blog/2026/august/becici-coast.webp',
         alt: 'The turquoise coast and mountains of Bečići, Montenegro',
         caption: 'Our first view of the coast from Bečići.',
         imagePosition: 'center 60%',

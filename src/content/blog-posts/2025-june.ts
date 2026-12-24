@@ -36,15 +36,15 @@ Tomorrow, I start a four-day, three-night cruise from Lombok to the Komodo Islan
 I've been on the road for over nine months now and am wrapping up my time in Indonesia soon. Feeling grateful — and excited for what's next.`,
     images: [
       {
-        src: '/assets/images/misc/rinjani1.jpg',
+        src: '/assets/images/misc/rinjani1.webp',
         alt: 'Rinjani mountain views',
       },
       {
-        src: '/assets/images/misc/rinjani2.jpg',
+        src: '/assets/images/misc/rinjani2.webp',
         alt: 'Trekking sunrise views',
       },
       {
-        src: '/assets/images/misc/rinjani3.jpg',
+        src: '/assets/images/misc/rinjani3.webp',
         alt: 'Mountain summit camping',
       },
     ],
@@ -77,13 +77,13 @@ The past two weeks exploring Bali have been amazing—its culture, shaped by Hin
 
 Curious to see for myself. Let's find out.`,
     images: [
-      { src: '/assets/images/misc/diamond.jpg', alt: 'Diamond Beach cliffs' },
+      { src: '/assets/images/misc/diamond.webp', alt: 'Diamond Beach cliffs' },
       {
-        src: '/assets/images/misc/kelking.jpg',
+        src: '/assets/images/misc/kelking.webp',
         alt: 'Kelingking Beach viewpoint',
       },
       {
-        src: '/assets/images/misc/snorkel.jpg',
+        src: '/assets/images/misc/snorkel.webp',
         alt: 'Snorkeling with manta rays',
       },
     ],
@@ -113,7 +113,7 @@ Curious to see for myself. Let's find out.`,
       "Confronting my perfectionist nature while learning to surf at one of the world's most famous breaks - patience is key to mastery.",
     content: `Ok the word Is out, I am a perfectionist! My whole life I have always wanted to be the best at everything I do. Whether it is academics or sports or just random skills. I want to perfect them all. I am very grateful I am naturally gifted at many things. I always am searching how to improve my mind body emotions and soul. Throughout this adventure I have improved myself and habits so much. However I still yearn for more. I believe this will be a life long yearning. Never to be satisfied with the status quo. Always upward and onward. On the other hand you must give yourself grace and see how far you have come and be patient. Recently I have been craving routine to get into focused high growth mode. This is pretty difficult while backpacking and moving around so much trying to see the country. However I learned from that slower is better while traveling. It is best to stay in a place at least 5 nights, preferably more if you like it. As I look to wind down my trip I begin to think about important habits I must continue. Today I went to the sauna and cold plunge on the cliffs of Uluwatu overlooking a world famous surf break. The sauna and cold plunge make me so focused and relaxed. Now back to surfing. As I mentioned I am naturally gifted at many sports, but surfing is one of the more difficult ones to get a hang of. That being said I really have only surfed for 5 days maybe, less than 20 hours total. I think I can become a pro while only just starting. That is silly. To master any skill it takes repetition, patience and time. I am going to continue to put in more hours in surfing.`,
     images: [
-      { src: '/assets/images/misc/sexyrocks.jpg', alt: 'Uluwatu cliff views' },
+      { src: '/assets/images/misc/sexyrocks.webp', alt: 'Uluwatu cliff views' },
     ],
   },
   {
@@ -174,15 +174,15 @@ Envision yourself unbounded, with no restrictions — and do that.
 That's what I plan to do.`,
     images: [
       {
-        src: '/assets/images/misc/dennis1.jpg',
+        src: '/assets/images/misc/dennis1.webp',
         alt: 'Dennis adventure capitalist setup',
       },
       {
-        src: '/assets/images/misc/dennis2.jpg',
+        src: '/assets/images/misc/dennis2.webp',
         alt: 'Beautiful Bali home design',
       },
       {
-        src: '/assets/images/misc/dennis3.jpg',
+        src: '/assets/images/misc/dennis3.webp',
         alt: 'Sacred sound healing space',
       },
     ],
@@ -211,9 +211,12 @@ To end the day, I visited Tirta Empul, a sacred water temple known for its purif
 
 Driving back through Bali, I passed rice fields, jungle canopies, and — no surprise — temples on almost every corner. There's something incredibly special about this island. Maybe it's the way tradition, nature, and everyday life blend together. Maybe it's the lemongrass. Whatever it is, I'm soaking it in.`,
     images: [
-      { src: '/assets/images/misc/balime.jpg', alt: 'Balinese spa experience' },
-      { src: '/assets/images/misc/choco.jpg', alt: 'Local cacao tasting' },
-      { src: '/assets/images/misc/lewak.jpg', alt: 'Luwak coffee process' },
+      {
+        src: '/assets/images/misc/balime.webp',
+        alt: 'Balinese spa experience',
+      },
+      { src: '/assets/images/misc/choco.webp', alt: 'Local cacao tasting' },
+      { src: '/assets/images/misc/lewak.webp', alt: 'Luwak coffee process' },
     ],
   },
   {

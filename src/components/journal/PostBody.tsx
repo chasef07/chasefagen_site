@@ -1,7 +1,6 @@
 import Image from 'next/image'
 import { Fragment } from 'react'
 
-import { isPreoptimizedImage } from '@/lib/images'
 import type { BlogImage, BlogPost } from '@/types/blog'
 
 function PostImage({
@@ -18,7 +17,6 @@ function PostImage({
           src={image.src}
           alt={image.alt}
           fill
-          unoptimized={isPreoptimizedImage(image.src)}
           sizes="(max-width: 640px) calc(100vw - 2rem), 672px"
           className="object-contain"
           loading={eager ? 'eager' : 'lazy'}

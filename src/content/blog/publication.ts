@@ -107,7 +107,7 @@ function deriveMissingArchives(
       date: post.date,
       displayDate,
       excerpt: post.excerpt,
-      image: post.images[0]?.src ?? '/assets/images/misc/posttrip.jpg',
+      image: post.images[0]?.src ?? '/assets/images/misc/posttrip.webp',
     })
   }
 
