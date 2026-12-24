@@ -1,5 +1,14 @@
-import { parseBlogDate, type PublishedPost } from '@/content/blog/publication'
-import type { Moment, Theme } from '@/content/story'
+import {
+  parseBlogDate,
+  posts as publishedPosts,
+  type PublishedPost,
+} from '@/content/blog/publication'
+import {
+  moments as pickedMoments,
+  themes as pickedThemes,
+  type Moment,
+  type Theme,
+} from '@/content/story'
 import {
   countryPages,
   journeyRoute,
@@ -45,6 +54,19 @@ export type StoryCountry = {
   entries: { url: string; title: string; date: string }[]
 }
 
+/** One stay in a country, from arriving to moving on. */
+export type StoryLeg = {
+  /** Used in links: "usa" is the first stay in the USA and "usa-2" the second. */
+  id: string
+  country: CountryName
+  code: string
+  href?: string
+  /** Where on the route this is, as an index into the stops. */
+  stop: number
+  /** Oldest first. */
+  posts: PublishedPost[]
+}
+
 const plainText = (text: string) =>
   text.replaceAll('**', '').replace(/\s+/g, ' ')
 
@@ -85,22 +107,42 @@ function buildVisits(
   )
 }
 
-/** One stop each time the country changes. */
-function buildStops(visits: Visit[]) {
-  const stops: (StoryStop & { entryNumber: number })[] = []
+function countryPath(country: CountryName) {
+  const page = countryPages.find(({ name }) => name === country)
+  return page && `/countries/${page.slug}`
+}
+
+/** One leg, and one stop on the globe, each time the country changes. */
+function buildRoute(visits: Visit[]) {
+  const legs: StoryLeg[] = []
+  const stops: StoryStop[] = []
   for (const { country, post } of visits) {
-    if (stops.at(-1)?.country === country.name) continue
+    const current = legs.at(-1)
+    if (current?.country === country.name) {
+      current.posts.push(post)
+      continue
+    }
     const place = journeyRoute.find((stop) => isIn(country.name, stop))
-    if (!place) continue
-    const [latitude, longitude] = place.coordinates
-    stops.push({
+    if (place) {
+      const [latitude, longitude] = place.coordinates
+      stops.push({
+        country: country.name,
+        code: country.code,
+        coordinates: [longitude, latitude],
+      })
+    }
+    const slug = country.name.toLowerCase().replaceAll(' ', '-')
+    const stay = legs.filter((leg) => leg.country === country.name).length + 1
+    legs.push({
+      id: stay === 1 ? slug : `${slug}-${stay}`,
       country: country.name,
       code: country.code,
-      coordinates: [longitude, latitude],
-      entryNumber: post.entryNumber,
+      href: countryPath(country.name),
+      stop: Math.max(0, stops.length - 1),
+      posts: [post],
     })
   }
-  return stops
+  return { legs, stops }
 }
 
 const datedTitle =
@@ -116,11 +158,10 @@ export function shortTitle(title: string) {
 function buildCountries(visits: Visit[]): StoryCountry[] {
   const countries = new Map<CountryName, StoryCountry>()
   for (const { country, post } of visits) {
-    const page = countryPages.find(({ name }) => name === country.name)
     const group = countries.get(country.name) ?? {
       name: country.name,
       code: country.code,
-      href: page && `/countries/${page.slug}`,
+      href: countryPath(country.name),
       entries: [],
     }
     group.entries.push({
@@ -143,7 +184,7 @@ export function buildStory(
   )
   const latest = oldestFirst.at(-1)
   const visits = buildVisits(oldestFirst, momentRecords)
-  const stops = buildStops(visits)
+  const { legs, stops } = buildRoute(visits)
   const countries = buildCountries(visits)
 
   function toMoment(
@@ -169,13 +210,9 @@ export function buildStory(
         alt: image.alt,
         position: image.imagePosition,
       },
-      stop: Math.max(
-        0,
-        stops.findLastIndex(
-          (stop) =>
-            stop.entryNumber <= post.entryNumber && stop.country === country,
-        ),
-      ),
+      stop:
+        legs.find((leg) => leg.country === country && leg.posts.includes(post))
+          ?.stop ?? 0,
     }
   }
 
@@ -217,11 +254,21 @@ export function buildStory(
   return {
     moments,
     themes,
-    stops: stops.map(({ country, code, coordinates }): StoryStop => ({
-      country,
-      code,
-      coordinates,
-    })),
+    stops,
+    legs,
     countries,
   }
 }
+
+export const story = buildStory(publishedPosts, pickedMoments, pickedThemes)
+
+/** The route up to and including one leg, for a globe that ends there. */
+function routeTo(leg?: StoryLeg): StoryStop[] {
+  return leg ? story.stops.slice(0, leg.stop + 1) : []
+}
+
+export const routeToPost = (post: PublishedPost) =>
+  routeTo(story.legs.findLast(({ posts }) => posts.includes(post)))
+
+export const routeToCountry = (country: string) =>
+  routeTo(story.legs.findLast((leg) => leg.country === country))

@@ -1,12 +1,16 @@
 import { describe, expect, test } from 'bun:test'
 
 import { posts } from '@/content/blog/publication'
-import { moments, themes } from '@/content/story'
+import { moments } from '@/content/story'
 import { countryPages } from '@/content/world-journey'
 import type { CountryName } from '@/lib/countries'
-import { buildStory, shortTitle } from '@/lib/story'
-
-const story = buildStory(posts, moments, themes)
+import {
+  buildStory,
+  routeToCountry,
+  routeToPost,
+  shortTitle,
+  story,
+} from '@/lib/story'
 
 describe('the home page story', () => {
   test('ends on the latest entry', () => {
@@ -51,6 +55,32 @@ describe('the home page story', () => {
       expect(
         country?.entries.filter(({ url }) => url === post.url),
       ).toHaveLength(1)
+    }
+  })
+
+  test('puts every entry in one stay in its own country', () => {
+    for (const post of posts) {
+      const stays = story.legs.filter(
+        (leg) => leg.country === post.country && leg.posts.includes(post),
+      )
+      expect(stays).toHaveLength(1)
+    }
+  })
+
+  test('gives every stay its own link and a place on the globe', () => {
+    const ids = story.legs.map(({ id }) => id)
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const { country, stop } of story.legs) {
+      expect(story.stops[stop].country).toBe(country)
+    }
+  })
+
+  test('ends the route at the entry or country being read', () => {
+    for (const post of posts) {
+      expect(routeToPost(post).at(-1)?.country as string).toBe(post.country!)
+    }
+    for (const { name } of countryPages) {
+      expect(routeToCountry(name).at(-1)?.country as string).toBe(name)
     }
   })
 

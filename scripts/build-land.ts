@@ -1,10 +1,10 @@
 export {}
 
-/** Writes the small country outlines for the home page globe from countries.geojson. */
+/** Writes the small country outlines for the globe from countries.geojson. */
 type Ring = [longitude: number, latitude: number][]
 
 const { features } = (await Bun.file(
-  'public/data/countries.geojson',
+  'scripts/data/countries.geojson',
 ).json()) as {
   features: {
     properties: { ISO_A2_EH: string }

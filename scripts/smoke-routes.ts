@@ -14,6 +14,7 @@ const expectations: [path: string, status: number][] = [
   ...sitemapPaths.map((path): [string, number] => [path, 200]),
   ['/blog', 200],
   ['/countries', 200],
+  ['/world', 200],
   ['/feed.xml', 200],
   ['/robots.txt', 200],
   ['/blog/2026/anywhere', 200],

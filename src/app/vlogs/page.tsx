@@ -1,5 +1,6 @@
 import Image from 'next/image'
 
+import { CountryFlag } from '@/components/journal/CountryFlag'
 import { PageHeader } from '@/components/journal/PageHeader'
 import { vlogsData } from '@/content/vlogs-data'
 import { generatePageMetadata } from '@/lib/seo'
@@ -39,7 +40,14 @@ export default function VlogsPage() {
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </span>
-              <span className="text-sm text-ink-soft">
+              <span className="flex items-center gap-2 text-sm text-ink-soft">
+                {(vlog.countries ?? [vlog.country]).map((country) => (
+                  <CountryFlag
+                    key={country}
+                    country={country}
+                    className="rounded-xs text-lg outline outline-black/20"
+                  />
+                ))}
                 {vlog.country}, on YouTube ↗
               </span>
               <span className="font-display text-2xl leading-snug font-semibold group-hover:text-accent">

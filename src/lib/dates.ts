@@ -14,8 +14,6 @@ const formatters = Object.fromEntries(
   ]),
 ) as Record<keyof typeof formats, Intl.DateTimeFormat>
 
-const romanMonths = 'I II III IV V VI VII VIII IX X XI XII'.split(' ')
-
 export function formatDate(
   date: string | Date,
   format: keyof typeof formats,

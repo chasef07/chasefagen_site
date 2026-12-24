@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { CountryFlag } from '@/components/journal/CountryFlag'
 import { EntryList } from '@/components/journal/EntryList'
 import { MarginNote } from '@/components/journal/MarginNotes'
 import { PageHeader } from '@/components/journal/PageHeader'
@@ -10,13 +11,23 @@ import {
 } from '@/content/blog/publication'
 import { foodData } from '@/content/food-data'
 import type { CountryPage } from '@/content/world-journey'
+import { vlogsData } from '@/content/vlogs-data'
 import { getCountry, regions } from '@/lib/countries'
+import { routeToCountry, story } from '@/lib/story'
 
 export function CountryDossier({ country }: { country: CountryPage }) {
   const posts = getPostsForCountry(country.name)
   const archives = getArchivesForCountry(country.name)
   const dishes = foodData[country.name] ?? []
   const region = getCountry(country.name)?.region
+  const videos = vlogsData.filter((vlog) => {
+    const places: string[] = vlog.countries ?? [vlog.country]
+    return places.includes(country.name)
+  })
+  // The USA has no page of its own, so the trip skips over it here.
+  const trip = story.countries.filter(({ href }) => href)
+  const place = trip.findIndex(({ name }) => name === country.name)
+  const [before, after] = [trip[place - 1], trip[place + 1]]
 
   return (
     <main>
@@ -25,6 +36,7 @@ export function CountryDossier({ country }: { country: CountryPage }) {
         details={region && regions[region]}
         lede={country.description}
         country={country.name}
+        route={routeToCountry(country.name)}
       />
 
       <div className="page-width flex flex-wrap gap-x-16 gap-y-14 pt-12">
@@ -39,7 +51,7 @@ export function CountryDossier({ country }: { country: CountryPage }) {
             Entries
           </h2>
           {posts.length > 0 ? (
-            <EntryList posts={posts} />
+            <EntryList posts={posts} showFlags={false} />
           ) : (
             <p className="border-t border-ink pt-4 text-lg text-ink-soft">
               This country is mapped, but no journal posts are attached.
@@ -63,6 +75,24 @@ export function CountryDossier({ country }: { country: CountryPage }) {
                     <Link href={archive.url} className="hover:text-accent">
                       {archive.displayDate}
                     </Link>
+                  </li>
+                ))}
+              </ul>
+            </MarginNote>
+          )}
+          {videos.length > 0 && (
+            <MarginNote title="Videos">
+              <ul className="flex flex-col gap-1.5">
+                {videos.map((video) => (
+                  <li key={video.id}>
+                    <a
+                      href={`https://www.youtube.com/watch?v=${video.youtubeId}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:text-accent"
+                    >
+                      {video.title} ↗
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -104,6 +134,39 @@ export function CountryDossier({ country }: { country: CountryPage }) {
           </div>
         </section>
       )}
+
+      <nav
+        aria-label="Along the route"
+        className="page-width grid gap-4 pt-16 sm:grid-cols-2"
+      >
+        {before?.href && (
+          <Link href={before.href} className="group flex flex-col gap-1">
+            <span className="text-ink-soft">← Country before</span>
+            <span className="flex items-center gap-2.5 font-display text-xl font-semibold group-hover:text-accent">
+              <CountryFlag
+                country={before.name}
+                className="rounded-xs outline outline-black/20"
+              />
+              {before.name}
+            </span>
+          </Link>
+        )}
+        {after?.href && (
+          <Link
+            href={after.href}
+            className="group flex flex-col gap-1 sm:col-start-2 sm:items-end"
+          >
+            <span className="text-ink-soft">Country after →</span>
+            <span className="flex items-center gap-2.5 font-display text-xl font-semibold group-hover:text-accent">
+              {after.name}
+              <CountryFlag
+                country={after.name}
+                className="rounded-xs outline outline-black/20"
+              />
+            </span>
+          </Link>
+        )}
+      </nav>
     </main>
   )
 }

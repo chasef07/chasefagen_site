@@ -4,8 +4,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import type { Globe } from '@/components/home/globe'
-import { StoryGlobe } from '@/components/home/StoryGlobe'
+import type { Globe } from '@/components/globe/globe'
+import { StoryGlobe } from '@/components/globe/StoryGlobe'
 import { CountryFlag } from '@/components/journal/CountryFlag'
 import type { StoryCountry, StoryMoment, StoryStop } from '@/lib/story'
 
@@ -175,6 +175,7 @@ export function FollowTheStory({
           label={`Globe turned to ${current.place}, with the route so far. Drag to look around, or choose a country below.`}
           onCountry={goToCountry}
           onTouch={stop}
+          className="mx-auto w-full max-w-[20.5rem] md:max-w-none"
         />
 
         <div className="flex min-w-0 flex-col gap-4">

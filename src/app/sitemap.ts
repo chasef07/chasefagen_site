@@ -33,7 +33,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page('', 'weekly', 1.0),
     page('/blog', 'weekly', 0.9),
-    page('/world', 'weekly', 0.9),
     page('/vlogs', 'weekly', 0.8),
     page('/packing-checklist', 'monthly', 0.7),
     ...countryPages.map((country) =>

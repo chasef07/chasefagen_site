@@ -14,11 +14,20 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   async redirects() {
-    return posts.map((post) => ({
-      source: `/blog/${post.year}/${post.slug}`,
-      destination: post.url,
-      permanent: true,
-    }))
+    return [
+      // The home page took over the world page and the list of countries.
+      { source: '/world', destination: '/', permanent: true },
+      {
+        source: '/countries',
+        destination: '/#countries-heading',
+        permanent: true,
+      },
+      ...posts.map((post) => ({
+        source: `/blog/${post.year}/${post.slug}`,
+        destination: post.url,
+        permanent: true,
+      })),
+    ]
   },
   async headers() {
     return [

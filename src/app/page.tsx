@@ -6,14 +6,11 @@ import { ThenAndNow } from '@/components/home/ThenAndNow'
 import { EntryList } from '@/components/journal/EntryList'
 import { EchoList } from '@/components/journal/MarginNotes'
 import { posts } from '@/content/blog/publication'
-import { moments, themes } from '@/content/story'
 import { findClosestEntriesByYear } from '@/lib/journal'
-import { buildStory } from '@/lib/story'
+import { story } from '@/lib/story'
 
 // "Around this date" depends on today, so refresh the page every hour.
 export const revalidate = 3600
-
-const story = buildStory(posts, moments, themes)
 
 export default function Page() {
   const echoes = findClosestEntriesByYear(new Date(), posts).filter(

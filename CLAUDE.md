@@ -30,9 +30,9 @@ data. The App Router exposes the RSS feed, sitemap, and robots directives.
 `globals.css` holds the one theme that every page shares. `src/content/story.ts`
 owns the home page quotes, and `src/lib/story.ts` checks them against the entries.
 `src/components/journal/` holds the server-rendered page sections, and
-`PageHeader` owns the shared page title block. `src/components/globe/` holds the
-client-only globe; `GlobeScene` loads through `next/dynamic` so Three.js stays
-out of other pages.
+`PageHeader` owns the shared page title block. `src/components/globe/` draws
+the canvas globe: `StoryGlobe` on the home page, `RouteGlobe` beside the entries,
+and `HeaderGlobe` in `PageHeader`. All three read the route from `src/lib/story.ts`.
 
 ## Configuration
 

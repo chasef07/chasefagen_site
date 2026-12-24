@@ -8,13 +8,8 @@ const destinations = [
   {
     href: '/blog',
     label: 'Entries',
-    matches: (path: string) => path.startsWith('/blog'),
-  },
-  {
-    href: '/world',
-    label: 'World',
     matches: (path: string) =>
-      path === '/world' || path.startsWith('/countries/'),
+      path.startsWith('/blog') || path.startsWith('/countries/'),
   },
   {
     href: '/vlogs',

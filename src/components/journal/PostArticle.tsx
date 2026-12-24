@@ -17,6 +17,7 @@ import {
   generateBreadcrumbJsonLd,
   siteConfig,
 } from '@/lib/seo'
+import { routeToPost, story } from '@/lib/story'
 
 function JsonLd({ data }: { data: object }) {
   return (
@@ -29,6 +30,7 @@ function JsonLd({ data }: { data: object }) {
 
 export function PostArticle({ post }: { post: PublishedPost }) {
   const archive = getArchiveForPost(post)
+  const country = story.countries.find(({ name }) => name === post.country)
   const { newer, older } = getAdjacentPosts(post)
   const echoes = findClosestEntriesByYear(
     parseBlogDate(post.date),
@@ -69,6 +71,7 @@ export function PostArticle({ post }: { post: PublishedPost }) {
           </>
         }
         country={post.country}
+        route={routeToPost(post)}
       />
 
       <div className="page-width flex flex-wrap gap-x-16 gap-y-14 pt-10">
@@ -108,6 +111,19 @@ export function PostArticle({ post }: { post: PublishedPost }) {
               <dd>
                 {post.entryNumber} of {posts.length}
               </dd>
+              {country?.href && (
+                <>
+                  <dt className="text-ink-soft">Country</dt>
+                  <dd>
+                    <Link
+                      href={country.href}
+                      className="underline underline-offset-4 hover:text-accent"
+                    >
+                      {country.name}
+                    </Link>
+                  </dd>
+                </>
+              )}
               {archive && (
                 <>
                   <dt className="text-ink-soft">Month</dt>

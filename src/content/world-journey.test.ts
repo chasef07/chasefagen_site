@@ -2,10 +2,8 @@ import { describe, expect, test } from 'bun:test'
 
 import {
   countryPages,
-  currentJourneyStop,
   getCountryPage,
   journeyRoute,
-  journeyStopKey,
   type JourneyStop,
 } from './world-journey'
 
@@ -78,9 +76,6 @@ const expectedRoute: [string, readonly [number, number]][] = [
 
 describe('World journey interface', () => {
   test('preserves the country-page index and route order', () => {
-    const stopKeys = journeyRoute.map(journeyStopKey)
-
-    expect(new Set(stopKeys).size).toBe(stopKeys.length)
     expect(countryPages.map((country) => country.slug)).toEqual(
       expectedCountrySlugs,
     )
@@ -109,14 +104,6 @@ describe('World journey interface', () => {
       if (!stop.countrySlug) continue
       expect(getCountryPage(stop.countrySlug)?.name).toBe(stop.name)
     }
-  })
-
-  test('uses the final route stop as the current location', () => {
-    expect(currentJourneyStop).toMatchObject({
-      name: 'Clearwater, Florida, USA',
-      coordinates: [27.9659, -82.8001],
-      visitDate: 'October 2026',
-    })
   })
 
   test('keeps US locations as journey-only stops', () => {

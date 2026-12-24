@@ -8,7 +8,7 @@ import {
   MIN_ZOOM,
   type Globe,
   type Land,
-} from '@/components/home/globe'
+} from '@/components/globe/globe'
 import { CountryFlag } from '@/components/journal/CountryFlag'
 import type { StoryStop } from '@/lib/story'
 
@@ -19,6 +19,8 @@ export function StoryGlobe({
   stops,
   start,
   label,
+  isSmall = false,
+  className = '',
   onCountry,
   onTouch,
 }: {
@@ -26,17 +28,22 @@ export function StoryGlobe({
   stops: StoryStop[]
   start: number
   label: string
-  onCountry: (code: string) => void
-  onTouch: () => void
+  /** Shows one large flag for the last stop and leaves out the zoom buttons. */
+  isSmall?: boolean
+  className?: string
+  onCountry?: (code: string) => void
+  onTouch?: () => void
 }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const flags = useRef<HTMLDivElement>(null)
   const handlers = useRef({ onCountry, onTouch })
   const [zoom, setZoom] = useState(MIN_ZOOM)
-  const flagStops = stops.filter(
-    ({ code }, index) =>
-      stops.findIndex((other) => other.code === code) === index,
-  )
+  const flagStops = isSmall
+    ? stops.slice(-1)
+    : stops.filter(
+        ({ code }, index) =>
+          stops.findIndex((other) => other.code === code) === index,
+      )
 
   useEffect(() => {
     handlers.current = { onCountry, onTouch }
@@ -49,8 +56,9 @@ export function StoryGlobe({
       flags: flags.current,
       stops,
       start,
-      onCountry: (code) => handlers.current.onCountry(code),
-      onTouch: () => handlers.current.onTouch(),
+      flagShare: isSmall ? 1 / 4.5 : undefined,
+      onCountry: (code) => handlers.current.onCountry?.(code),
+      onTouch: () => handlers.current.onTouch?.(),
       onZoom: setZoom,
     })
     ref.current = globe
@@ -67,7 +75,7 @@ export function StoryGlobe({
       globe.destroy()
       ref.current = null
     }
-  }, [ref, stops, start])
+  }, [ref, stops, start, isSmall])
 
   const zoomButtons = [
     { name: 'Zoom in', sign: '+', to: zoom * ZOOM_STEP, off: zoom >= MAX_ZOOM },
@@ -80,7 +88,7 @@ export function StoryGlobe({
   ]
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[20.5rem] overflow-hidden md:max-w-none">
+    <div className={`relative aspect-square overflow-hidden ${className}`}>
       <div className="absolute inset-[3%] rounded-full bg-sea-deep" />
       <canvas
         ref={canvas}
@@ -103,23 +111,25 @@ export function StoryGlobe({
           </span>
         ))}
       </div>
-      <div className="absolute right-0 bottom-0 z-10 flex flex-col gap-1.5">
-        {zoomButtons.map(({ name, sign, to, off }) => (
-          <button
-            key={name}
-            type="button"
-            aria-label={name}
-            aria-disabled={off}
-            onClick={() => {
-              onTouch()
-              if (!off) ref.current?.zoomTo(to)
-            }}
-            className="grid size-11 place-items-center rounded-full bg-white text-2xl leading-none font-semibold hover:bg-sun aria-disabled:cursor-default aria-disabled:bg-white/50 aria-disabled:text-ink/50"
-          >
-            {sign}
-          </button>
-        ))}
-      </div>
+      {!isSmall && (
+        <div className="absolute right-0 bottom-0 z-10 flex flex-col gap-1.5">
+          {zoomButtons.map(({ name, sign, to, off }) => (
+            <button
+              key={name}
+              type="button"
+              aria-label={name}
+              aria-disabled={off}
+              onClick={() => {
+                onTouch?.()
+                if (!off) ref.current?.zoomTo(to)
+              }}
+              className="grid size-11 place-items-center rounded-full bg-white text-2xl outline outline-ink/25 leading-none font-semibold hover:bg-sun aria-disabled:cursor-default aria-disabled:bg-white/50 aria-disabled:text-ink/50"
+            >
+              {sign}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

@@ -12,7 +12,7 @@ describe('social metadata', () => {
     const metadata = generatePageMetadata({
       title: 'World',
       description: 'Travel notes organized by country.',
-      path: '/world',
+      path: '/vlogs',
     })
 
     expect(metadata.openGraph).toMatchObject({

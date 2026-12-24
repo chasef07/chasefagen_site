@@ -53,6 +53,7 @@ export function createGlobe({
   flags,
   stops,
   start,
+  flagShare = 1 / 8.5,
   onCountry,
   onZoom,
   onTouch,
@@ -61,6 +62,8 @@ export function createGlobe({
   flags: HTMLElement
   stops: StoryStop[]
   start: number
+  /** How wide the current flag is, as a share of the globe. */
+  flagShare?: number
   onCountry: (code: string) => void
   onZoom: (zoom: number) => void
   onTouch: () => void
@@ -195,7 +198,7 @@ export function createGlobe({
       if (element.hidden) continue
 
       const isCurrent = code === current
-      const width = size / (isCurrent ? 8.5 : 26)
+      const width = size * (isCurrent ? flagShare : 1 / 26)
       const top = y - width * 1.25
       context.lineWidth = isCurrent ? 2.5 : 1.3
       context.beginPath()

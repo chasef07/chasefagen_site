@@ -1,7 +1,11 @@
+import type { CountryName } from '@/lib/countries'
+
 export interface Vlog {
   id: string
   title: string
   country: string
+  /** For a video about more than one country. */
+  countries?: CountryName[]
   description: string
   youtubeId: string
 }
@@ -11,6 +15,7 @@ export const vlogsData: Vlog[] = [
     id: 'exploring-the-balkans-2026',
     title: 'Exploring the Balkans 2026: The coastline, the cities, the feeling',
     country: 'Balkans',
+    countries: ['Montenegro', 'Bosnia and Herzegovina', 'Serbia'],
     description: 'Exploring the coastline and cities of the Balkans in 2026.',
     youtubeId: '625Bw0Dgm60',
   },

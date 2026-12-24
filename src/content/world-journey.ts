@@ -235,10 +235,6 @@ type JourneyOnlyStop = JourneyStopDetails & {
 
 export type JourneyStop = CountryJourneyStop | JourneyOnlyStop
 
-export function journeyStopKey(stop: JourneyStop): string {
-  return `${stop.countrySlug ?? stop.name}:${stop.stopName ?? stop.name}`
-}
-
 type ItineraryStop = Omit<CountryJourneyStop, 'name'> | JourneyOnlyStop
 
 const itinerary: readonly ItineraryStop[] = [
@@ -435,5 +431,3 @@ export const journeyRoute: readonly JourneyStop[] = itinerary.map((stop) => {
 
   return { ...stop, name: country.name }
 })
-
-export const currentJourneyStop = journeyRoute.at(-1)!

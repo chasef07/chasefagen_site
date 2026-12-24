@@ -6,9 +6,12 @@ import { formatDate } from '@/lib/dates'
 export function EntryList({
   posts,
   dateFormat = 'shortYear',
+  showFlags = true,
 }: {
   posts: PublishedPost[]
   dateFormat?: 'short' | 'shortYear'
+  /** Leave flags out where every entry is from one country. */
+  showFlags?: boolean
 }) {
   return (
     <ol className="border-t border-ink">
@@ -27,7 +30,7 @@ export function EntryList({
             <span className="font-display text-xl leading-snug font-semibold transition-colors group-hover:text-accent">
               {post.title}
             </span>
-            {post.country && (
+            {showFlags && post.country && (
               <CountryFlag
                 country={post.country}
                 className="hidden! justify-self-end rounded-xs text-lg outline outline-black/20 sm:inline-block!"

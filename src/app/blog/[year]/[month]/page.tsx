@@ -13,6 +13,7 @@ import {
 import { getCountry } from '@/lib/countries'
 import { formatDate } from '@/lib/dates'
 import { generatePageMetadata } from '@/lib/seo'
+import { routeToPost } from '@/lib/story'
 
 type Props = {
   params: Promise<{ year: string; month: string }>
@@ -81,6 +82,7 @@ export default async function ArchivePage({ params }: Props) {
           ...countries,
         ].join(', ')}
         lede={subtitle ? `${subtitle}. ${archive.excerpt}` : archive.excerpt}
+        route={routeToPost(monthPosts[0])}
       />
 
       {photos.length > 0 && (
