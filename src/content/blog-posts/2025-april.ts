@@ -32,7 +32,7 @@ Vietnam has been one of my favorite places on this journey. The people are so wa
 I got to see countless smiling, beautiful faces in remote parts of the country—places many people never get the chance to visit. There are amazing people and places in every corner of the globe. You just have to go looking.`,
     images: [
       {
-        src: '/assets/images/misc/peterspic.jpg',
+        src: '/assets/images/misc/peterspic.webp',
         alt: 'With Jared Peters in Da Nang',
       },
     ],
@@ -80,7 +80,7 @@ It drove home the fact that every interaction—whether selling a bike or exchan
 On a lighter note, today wasn't just about economics and negotiations—I also picked up my tailor-made linen shirt and pants, plus a custom pair of Birkenstocks. Both turned out great. Lastly, one thing I'll really miss about Southeast Asia are the incredibly affordable gyms. I trained today at a local spot for just two dollars—shirtless, shoeless, with a sauna included. Can't beat that.`,
     images: [
       {
-        src: '/assets/images/misc/tailormade-2.jpg',
+        src: '/assets/images/misc/tailormade-2.webp',
         alt: 'Custom tailored clothes in Hoi An',
       },
     ],
@@ -150,9 +150,9 @@ Hoi An is known for tailored clothing and custom leather shoes — maybe I'll ge
 
 Overall, today reminded me that real travel and adventure is better than just visiting tourist spots. It's about the unexpected moments — like sitting with a stranger for tea.`,
     images: [
-      { src: '/assets/images/misc/hvp1.jpg', alt: 'Hai Van Pass scenic view' },
+      { src: '/assets/images/misc/hvp1.webp', alt: 'Hai Van Pass scenic view' },
       {
-        src: '/assets/images/misc/hvp2.jpg',
+        src: '/assets/images/misc/hvp2.webp',
         alt: 'Hai Van Pass mountain road',
       },
     ],
@@ -269,12 +269,15 @@ Once I made it to Hue, I treated myself to an incredible sushi dinner — much n
 
 Tomorrow, I'll tackle the Hai Van Pass — a legendary seaside route that winds from Hue through Da Nang to Hoi An. I'm excited to slow things down a bit for my last few days in Vietnam. I'll also need to figure out how to sell my motorbike before I leave. Big days ahead.`,
     images: [
-      { src: '/assets/images/misc/duckstop1.jpg', alt: 'Duck Stop experience' },
       {
-        src: '/assets/images/misc/duckstop2.jpg',
+        src: '/assets/images/misc/duckstop1.webp',
+        alt: 'Duck Stop experience',
+      },
+      {
+        src: '/assets/images/misc/duckstop2.webp',
         alt: 'Feeding ducks at Duck Stop',
       },
-      { src: '/assets/images/misc/duckstop3.jpg', alt: 'Duck Stop fun' },
+      { src: '/assets/images/misc/duckstop3.webp', alt: 'Duck Stop fun' },
     ],
   },
   {
@@ -310,11 +313,11 @@ I am extremely grateful the accident wasn't worse. It could have gone way worse;
 Last night, the daughter of the homestay I was staying at asked me about my dream. I was stumped because I haven't thought about it in a while. But now I know I am living my dream, and I am grateful to share it with you.`,
     images: [
       {
-        src: '/assets/images/misc/cutekidscrash-2.jpg',
+        src: '/assets/images/misc/cutekidscrash-2.webp',
         alt: 'Village kids helping after the crash',
       },
       {
-        src: '/assets/images/misc/cutekidscrash2-2.jpg',
+        src: '/assets/images/misc/cutekidscrash2-2.webp',
         alt: 'Local villagers being kind',
       },
     ],
@@ -347,9 +350,9 @@ Over the past 3.5 weeks, I've ridden more than 3,000 km — close to 2,000 miles
 
 Once I'm home, I'm definitely getting my motorcycle license. As I've said before, I hope to never own a car again. That means I'll either live in a walkable city with good public transport or in a smaller town where I can ride a motorbike — ideally with a surfboard rack attached.`,
     images: [
-      { src: '/assets/images/misc/caobang.jpg', alt: 'Cao Bang landscapes' },
-      { src: '/assets/images/misc/mecb.jpg', alt: 'Me in Cao Bang' },
-      { src: '/assets/images/misc/cbdrone.jpg', alt: 'Cao Bang drone shot' },
+      { src: '/assets/images/misc/caobang.webp', alt: 'Cao Bang landscapes' },
+      { src: '/assets/images/misc/mecb.webp', alt: 'Me in Cao Bang' },
+      { src: '/assets/images/misc/cbdrone.webp', alt: 'Cao Bang drone shot' },
     ],
   },
   {
@@ -395,15 +398,15 @@ People tell so many white lies, including myself, just to be politically correct
 Well that was a really fun post. Today I drove over 200 km from Ha Giang to lake Ba Be. I have been motorbiking for 20 days and will keep on kicking!`,
     images: [
       {
-        src: '/assets/images/misc/mewindy-2.jpg',
+        src: '/assets/images/misc/mewindy-2.webp',
         alt: 'Windy roads of Ha Giang',
       },
       {
-        src: '/assets/images/misc/hagiangview-2.jpg',
+        src: '/assets/images/misc/hagiangview-2.webp',
         alt: 'Ha Giang scenic views',
       },
       {
-        src: '/assets/images/misc/lotttabikes-2.jpg',
+        src: '/assets/images/misc/lotttabikes-2.webp',
         alt: 'Motorbike group at Ha Giang',
       },
     ],
@@ -433,14 +436,14 @@ Happy Pesach, this year I really think I embodied the theme of leaving Egypt and
 4 Days, 3 nights on the legendary Ha Giang Loop starts tomorrow. I will see you all then!`,
     images: [
       {
-        src: '/assets/images/misc/hmongmamis-2.jpg',
+        src: '/assets/images/misc/hmongmamis-2.webp',
         alt: 'Hmong women in Sapa',
       },
       {
-        src: '/assets/images/misc/sexappeal2-2.jpg',
+        src: '/assets/images/misc/sexappeal2-2.webp',
         alt: 'Sapa mountain views',
       },
-      { src: '/assets/images/misc/namvets-2.jpg', alt: 'Vietnam countryside' },
+      { src: '/assets/images/misc/namvets-2.webp', alt: 'Vietnam countryside' },
     ],
   },
   {
@@ -543,11 +546,11 @@ I ate dinner with the family. They made chicken, sweet potatoes, lots of rice, a
 As I'm writing this, I realize I'm not giving the day full justice. I'll never be able to put into words what I'm seeing and experiencing. I'm doing the best I can to share my experiences and learnings with anyone reading this. Thanks for sticking with me, and I'm sorry I can't fully convey the scenes.`,
     images: [
       {
-        src: '/assets/images/misc/nicevietnam.jpg',
+        src: '/assets/images/misc/nicevietnam.webp',
         alt: 'Beautiful Vietnam mountain scenery',
       },
       {
-        src: '/assets/images/misc/mountainvientamset.jpg',
+        src: '/assets/images/misc/mountainvientamset.webp',
         alt: 'Mountain sunset in Vietnam',
       },
     ],
@@ -595,14 +598,17 @@ Tomorrow is my birthday—I'll be turning 25. I'm very grateful for this adventu
 Tomorrow? I drive—and drive some more.`,
     images: [
       {
-        src: '/assets/images/misc/waterbike.jpg',
+        src: '/assets/images/misc/waterbike.webp',
         alt: 'Motorbike by the water',
       },
       {
-        src: '/assets/images/misc/hitthat.jpg',
+        src: '/assets/images/misc/hitthat.webp',
         alt: 'Mountain roads of Tà Xùa',
       },
-      { src: '/assets/images/misc/cloudy.jpg', alt: 'Cloud hunting in Tà Xùa' },
+      {
+        src: '/assets/images/misc/cloudy.webp',
+        alt: 'Cloud hunting in Tà Xùa',
+      },
     ],
   },
   {
@@ -630,10 +636,10 @@ I want to integrate into the culture here more. I think that comes with understa
 My birthday is in three days. I think life is about never being satisfied. You can always improve. You can improve your mind, body, spirituality, emotions. I'm not satisfied. I want to improve in all my faculties. That being said, you have to have respect and happiness for the current state of things — and recognize how far you've come.`,
     images: [
       {
-        src: '/assets/images/misc/terracedfields.jpg',
+        src: '/assets/images/misc/terracedfields.webp',
         alt: 'Terraced rice fields in Mai Chau',
       },
-      { src: '/assets/images/flags/vflaggy.jpg', alt: 'Vietnam flag' },
+      { src: '/assets/images/flags/vflaggy.webp', alt: 'Vietnam flag' },
     ],
   },
   {
@@ -675,11 +681,11 @@ That brings up an interesting idea about cost and economics. Pricing is a functi
 I'm now waiting for the drone. Hopefully, he finishes soon with no problems. I want to drive back to the mountains today—I don't want to stay in Hanoi. The weather here is nice for the first time since I've been here, and yet, I'm sitting in a drone shop. Oh well. I can't complain!`,
     images: [
       {
-        src: '/assets/images/misc/rooster.jpg',
+        src: '/assets/images/misc/rooster.webp',
         alt: 'Beautiful rooster at bike shop',
       },
       {
-        src: '/assets/images/misc/chickena.JPG',
+        src: '/assets/images/misc/chickena.webp',
         alt: 'Chicken at the repair shop',
       },
     ],
@@ -709,10 +715,10 @@ I contemplated what to do. I researched and found a DJI-authorized drone repair 
 Tomorrow morning, I'll start my mission to fix my drone. Nothing can stop a man on a mission. I hope they can fix it and that it's worth it so I can take amazing footage throughout northern Vietnam.`,
     images: [
       {
-        src: '/assets/images/misc/droneshotrice.jpg',
+        src: '/assets/images/misc/droneshotrice.webp',
         alt: 'Drone shot of rice terraces',
       },
-      { src: '/assets/images/misc/sunnyrice.jpg', alt: 'Sunny rice fields' },
+      { src: '/assets/images/misc/sunnyrice.webp', alt: 'Sunny rice fields' },
     ],
   },
   {
@@ -748,15 +754,15 @@ I found a nice homestay before dark and negotiated the price down by 1,000,000 d
 Today was amazing.`,
     images: [
       {
-        src: '/assets/images/misc/ricefield-2.jpg',
+        src: '/assets/images/misc/ricefield-2.webp',
         alt: 'Rice fields in Pu Luong',
       },
       {
-        src: '/assets/images/misc/gasmeup-2.jpg',
+        src: '/assets/images/misc/gasmeup-2.webp',
         alt: 'Getting gas on the road',
       },
       {
-        src: '/assets/images/misc/puliamge-2.jpg',
+        src: '/assets/images/misc/puliamge-2.webp',
         alt: 'Pu Luong mountain views',
       },
     ],

@@ -23,7 +23,7 @@ We talked about marriage a while and the importance of it and he said he wishes 
 
 I arrived at the hostel at 9pm. The Ubers here are extremely cheap and the safest ways round the city. Komora recommended not to use the public transport. Zach and I met up with Josh Katz's fraternity brother Hugh at Nairobi Street Kitchen. Hugh lives here and works for his parents consulting business bringing large fortune 100 companies to Africa and Asia. I tried my first Kenyan beer and we danced to some afro-beats.`,
     images: [
-      { src: '/assets/images/misc/tusker.jpg', alt: 'Tusker beer in Kenya' },
+      { src: '/assets/images/misc/tusker.webp', alt: 'Tusker beer in Kenya' },
     ],
   },
   {
@@ -70,7 +70,7 @@ When I landed in the UAE for the first time I immediately noticed some things. T
 After Africa I will come back and spend a couple days in Dubai to see how I like it. George, who sold us the apartment said Dubai is the place to make money. It's very foreigner friendly for investment and I'm curious about the opportunity there. Headed to bed now because I have to wake up pretty early.`,
     images: [
       {
-        src: '/assets/images/misc/goari.jpg',
+        src: '/assets/images/misc/goari.webp',
         alt: 'Mother Goari from the guesthouse in Tbilisi',
       },
     ],
@@ -102,10 +102,13 @@ Another idea that occurred to me throughout my time here is how two different pe
 6. Continue to strive to be completely present in every interaction`,
     images: [
       {
-        src: '/assets/images/misc/overlook.jpg',
+        src: '/assets/images/misc/overlook.webp',
         alt: 'Overlook view in Georgia',
       },
-      { src: '/assets/images/misc/padel.jpg', alt: 'Playing padel in Georgia' },
+      {
+        src: '/assets/images/misc/padel.webp',
+        alt: 'Playing padel in Georgia',
+      },
     ],
   },
   {
@@ -127,11 +130,14 @@ Wines made in qvevri tend to be robust, earthy, and tannic, with complex flavors
 Overall it was really cool learning about such an ancient technology and the wines were very unique. Also at lunch today overlooking the city, I decided I am going to reinvigorate learning complex mathematics and quantum electrodynamics again.`,
     images: [
       {
-        src: '/assets/images/misc/wine1.jpg',
+        src: '/assets/images/misc/wine1.webp',
         alt: 'Traditional Georgian wine making',
       },
-      { src: '/assets/images/misc/wine4.jpg', alt: 'Qvevri wine vessels' },
-      { src: '/assets/images/misc/wine3.jpg', alt: 'Wine tasting in Sighnagi' },
+      { src: '/assets/images/misc/wine4.webp', alt: 'Qvevri wine vessels' },
+      {
+        src: '/assets/images/misc/wine3.webp',
+        alt: 'Wine tasting in Sighnagi',
+      },
     ],
   },
   {
@@ -194,8 +200,8 @@ After getting cut up I walked back and got ready for Shabbat. At the Shabbat mea
       "Exploring the incredible Prometheus Cave near Kutaisi with Jared and Zach on Jared's last day.",
     content: `Back in Tbilisi, drove all day today. Just wanted to drop these pictures from today. Jared, Zach and I went to Prometheus Cave which is near Kutaisi. Today is Jared's last night. I am very grateful for him coming all the way to Georgia for a week. The three of us are lucky enough to have been on a handful of great adventures together.`,
     images: [
-      { src: '/assets/images/misc/cave.jpg', alt: 'Inside Prometheus Cave' },
-      { src: '/assets/images/misc/man.jpg', alt: 'Exploring the cave' },
+      { src: '/assets/images/misc/cave.webp', alt: 'Inside Prometheus Cave' },
+      { src: '/assets/images/misc/man.webp', alt: 'Exploring the cave' },
     ],
   },
   {
@@ -289,13 +295,13 @@ Later that evening we enjoyed a nice sulphur bath. Georgia is known for their ho
 
 After the sulphur baths we enjoyed traditional Georgian cuisine which was really yummy. To end our night we went to a karaoke bar and the boys all got to sing their favorite songs!`,
     images: [
-      { src: '/assets/images/misc/levan.jpg', alt: 'Meeting with Levan' },
+      { src: '/assets/images/misc/levan.webp', alt: 'Meeting with Levan' },
       {
-        src: '/assets/images/misc/lands.jpg',
+        src: '/assets/images/misc/lands.webp',
         alt: 'Beautiful Georgian landscape',
       },
       {
-        src: '/assets/images/misc/blarg.jpg',
+        src: '/assets/images/misc/blarg.webp',
         alt: 'The boys enjoying Georgia',
       },
     ],
@@ -339,7 +345,7 @@ When we drove to our hostel we stopped for gas. The gas here is super cheap due 
 
 We drove two hours from Tbilisi high into the mountains. It was rainy and cold but we talked to some locals and received very valuable information. **It was cool being on the frontier, as an adventure capitalist for the first time.** We learned so much just from being there and exploring. Tomorrow we meet with realtors to tour some units.`,
     images: [
-      { src: '/assets/images/misc/gehat.jpg', alt: 'First day in Georgia' },
+      { src: '/assets/images/misc/gehat.webp', alt: 'First day in Georgia' },
     ],
   },
   {
@@ -388,10 +394,10 @@ The people are so welcoming and treat you like their own. I want to bring this w
 In the first three weeks here in Israel I learned so much about myself and my outlook on life. I'm looking forward to further growing and integrating my learnings from Israel throughout the trip.`,
     images: [
       {
-        src: '/assets/images/misc/chossid2.jpg',
+        src: '/assets/images/misc/chossid2.webp',
         alt: 'Yom Kippur in Jerusalem',
       },
-      { src: '/assets/images/misc/chossid1.jpg', alt: 'Reflective moment' },
+      { src: '/assets/images/misc/chossid1.webp', alt: 'Reflective moment' },
     ],
   },
   {
@@ -416,9 +422,9 @@ He told us how the IDF tried to airstrike a mansion base in Lebanon but it was s
 
 After the Shuk we went to the old city for selichot. We sang songs and danced together. It was great energy and an awesome time!`,
     images: [
-      { src: '/assets/images/misc/Chaim.JPG', alt: 'Reunion with Chaim' },
+      { src: '/assets/images/misc/Chaim.webp', alt: 'Reunion with Chaim' },
       {
-        src: '/assets/images/misc/Selichot.jpg',
+        src: '/assets/images/misc/Selichot.webp',
         alt: 'Selichot in the Old City',
       },
     ],
@@ -445,8 +451,8 @@ It was so cool to spend time with Ron and his family. Ron Zach and I then went t
 
 After dinner Zach and I met Ron and his father on the beach for his dad's birthday. He was really cool and we talked about surfing. We closed the night by going to a city wide concert that was taking place right outside our Airbnb. It was a band called Akiva. We finished the night by philosophizing about love on the beach while looking up at the stars and hearing the waves crash.`,
     images: [
-      { src: '/assets/images/misc/busstop.jpg', alt: 'Bus stop in Israel' },
-      { src: '/assets/images/misc/safta.jpg', alt: "With Ron's Safta" },
+      { src: '/assets/images/misc/busstop.webp', alt: 'Bus stop in Israel' },
+      { src: '/assets/images/misc/safta.webp', alt: "With Ron's Safta" },
     ],
   },
   {
@@ -469,9 +475,9 @@ After a long day at the beach we got sushi on Rothschild street. We walked a whi
 
 After I met up with my friend Neev who moved here from Dallas. It was great seeing him and hearing about his past month in Israel. It's so cool already in two weeks on the journey meeting up with so many people along the way!`,
     images: [
-      { src: '/assets/images/food/squid.JPG', alt: 'Squid ink face paint' },
-      { src: '/assets/images/misc/memorial.jpg', alt: 'October 7th memorial' },
-      { src: '/assets/images/misc/neev.jpg', alt: 'Reunion with Neev' },
+      { src: '/assets/images/food/squid.webp', alt: 'Squid ink face paint' },
+      { src: '/assets/images/misc/memorial.webp', alt: 'October 7th memorial' },
+      { src: '/assets/images/misc/neev.webp', alt: 'Reunion with Neev' },
     ],
   },
   {
@@ -497,14 +503,14 @@ After the great time with him we headed to TLV via train. It was an easy trip th
 After our workout Zach showed me his favorite burger he ever had. it was pretty yummy in dizengoff square. The rest of the night Zach Marissa and I got drinks at bars. It was a Sunday night so it was pretty quiet. All in all it was a very nice day.`,
     images: [
       {
-        src: '/assets/images/misc/Itay.jpg',
+        src: '/assets/images/misc/Itay.webp',
         alt: 'Reuniting with Itay at the Knesset',
       },
       {
-        src: '/assets/images/misc/knesset.jpg',
+        src: '/assets/images/misc/knesset.webp',
         alt: 'Inside the Israeli Knesset',
       },
-      { src: '/assets/images/misc/Boys.jpg', alt: 'The boys in Israel' },
+      { src: '/assets/images/misc/Boys.webp', alt: 'The boys in Israel' },
     ],
   },
   {

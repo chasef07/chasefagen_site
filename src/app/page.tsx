@@ -6,10 +6,10 @@ import { EchoList, MarginNote, Stamp } from '@/components/journal/MarginNotes'
 import { posts } from '@/content/blog/publication'
 import { upcomingCountries } from '@/content/world-journey'
 import { formatDate } from '@/lib/dates'
-import { isPreoptimizedImage } from '@/lib/images'
 import { findClosestEntriesByYear } from '@/lib/journal'
 
-export const dynamic = 'force-dynamic'
+// "Around this date" depends on today, so refresh the page every hour.
+export const revalidate = 3600
 
 export default function Page() {
   const [latest, ...earlier] = posts
@@ -51,7 +51,6 @@ export default function Page() {
             alt={image.alt}
             fill
             priority
-            unoptimized={isPreoptimizedImage(image.src)}
             sizes="(max-width: 1152px) 100vw, 1088px"
             className="object-cover"
             style={{ objectPosition: image.imagePosition }}

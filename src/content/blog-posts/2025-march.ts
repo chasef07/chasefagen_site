@@ -75,15 +75,15 @@ I arrived in Ninh Binh and stayed at a $4 hostel. I chilled and went to the Layi
 It was a long day of driving, but I'm moving forward tomorrow. So stoked!`,
     images: [
       {
-        src: '/assets/images/misc/meandbikey.jpg',
+        src: '/assets/images/misc/meandbikey.webp',
         alt: 'Me and my new Honda Wave motorbike',
       },
       {
-        src: '/assets/images/misc/bikendrone.jpg',
+        src: '/assets/images/misc/bikendrone.webp',
         alt: 'Motorbike and drone setup',
       },
       {
-        src: '/assets/images/misc/layingdragon.jpg',
+        src: '/assets/images/misc/layingdragon.webp',
         alt: 'Laying Dragon Viewpoint in Ninh Binh',
       },
     ],
@@ -112,13 +112,13 @@ At night, we went to Train Street and watched the famous train pass through a na
 
 Tomorrow, I (hopefully) leave Hanoi and start a crazy adventure. Stay tuned for updates.`,
     images: [
-      { src: '/assets/images/misc/namstreet.jpg', alt: 'Hanoi street scene' },
+      { src: '/assets/images/misc/namstreet.webp', alt: 'Hanoi street scene' },
       {
-        src: '/assets/images/misc/prisoninfo.jpg',
+        src: '/assets/images/misc/prisoninfo.webp',
         alt: 'Hoa Lo Prison information',
       },
       {
-        src: '/assets/images/misc/trainstreeet.jpg',
+        src: '/assets/images/misc/trainstreeet.webp',
         alt: 'Famous Train Street in Hanoi',
       },
     ],
@@ -177,15 +177,15 @@ After a full day of exploring, I took a two-hour bus ride back to the train stat
 Seeing China's unique landscapes and getting a glimpse of Tibetan culture outside of the big cities was an unforgettable experience.`,
     images: [
       {
-        src: '/assets/images/misc/huanglong.jpg',
+        src: '/assets/images/misc/huanglong.webp',
         alt: 'Huanglong National Park colored pools',
       },
       {
-        src: '/assets/images/misc/juzzy1.jpg',
+        src: '/assets/images/misc/juzzy1.webp',
         alt: 'Jiuzhaigou National Park lake',
       },
       {
-        src: '/assets/images/misc/juzzy2.jpg',
+        src: '/assets/images/misc/juzzy2.webp',
         alt: 'Jiuzhaigou National Park waterfall',
       },
     ],
@@ -195,6 +195,7 @@ Seeing China's unique landscapes and getting a glimpse of Tibetan culture outsid
     title: 'March 25th 2025, Chengdu, China',
     date: '2025-03-25',
     location: 'Chengdu, China',
+    country: 'China',
     slug: 'chengdu-people-park-apps',
     year: '2025',
     excerpt:
@@ -222,15 +223,15 @@ The dad was a big NBA fan and likes James Harden. He asked about the differences
 Also, in People's Park, you see people playing badminton, dancing, and playing games. I think activities like this help strengthen national identity too.`,
     images: [
       {
-        src: '/assets/images/misc/volcanoroom.jpg',
+        src: '/assets/images/misc/volcanoroom.webp',
         alt: 'Volcano room at the life spa',
       },
       {
-        src: '/assets/images/misc/pptea.jpg',
+        src: '/assets/images/misc/pptea.webp',
         alt: "Tea time at People's Park",
       },
       {
-        src: '/assets/images/misc/teaholder.jpg',
+        src: '/assets/images/misc/teaholder.webp',
         alt: 'Traditional tea holder',
       },
     ],
@@ -240,6 +241,7 @@ Also, in People's Park, you see people playing badminton, dancing, and playing g
     title: 'March 24th 2025, Chengdu, China',
     date: '2025-03-24',
     location: 'Chengdu, China',
+    country: 'China',
     slug: 'chengdu-pandas-opera',
     year: '2025',
     excerpt:
@@ -261,15 +263,15 @@ After the opera, I went out and ate rabbit. Rabbit is actually the leanest meat�
 I also had Kung Pao chicken, which Chengdu is known for. The spice killed me, but it was good. I was so tired from running around the past few days that I just crashed after that.`,
     images: [
       {
-        src: '/assets/images/misc/pandas.jpg',
+        src: '/assets/images/misc/pandas.webp',
         alt: 'Sichuan pandas at Panda Valley',
       },
       {
-        src: '/assets/images/misc/teatea.jpg',
+        src: '/assets/images/misc/teatea.webp',
         alt: 'Tea ceremony at Mi Xun teahouse',
       },
       {
-        src: '/assets/images/misc/opera.jpg',
+        src: '/assets/images/misc/opera.webp',
         alt: 'Traditional Sichuan Opera performance',
       },
     ],
@@ -279,6 +281,7 @@ I also had Kung Pao chicken, which Chengdu is known for. The spice killed me, bu
     title: 'March 23rd 2025, Chengdu, China',
     date: '2025-03-23',
     location: 'Chengdu, China',
+    country: 'China',
     slug: 'qingcheng-mountain-daoism',
     year: '2025',
     excerpt:
@@ -292,15 +295,15 @@ After the hike, I went to the ancient city of Dujiangyan (都江堰). Dujiangyan
 I found an awesome and cheap place on Trip.com. The owner, whose English name was Spencer, was a sweetheart. He spoke some English and told me he liked the USA. Even though I was exhausted, I gathered enough energy to walk to a famous bridge and riverside. I wanted to fly my drone for the first time, but I decided against it—it was dark, windy, and over water. Flying a drone is actually not that straightforward, and it would've sucked to lose it on my first try. Instead, I drank tea at the hotel and went to bed. A much-needed private room rest.`,
     images: [
       {
-        src: '/assets/images/misc/qingshen.jpg',
+        src: '/assets/images/misc/qingshen.webp',
         alt: 'Qingcheng Mountain temple',
       },
       {
-        src: '/assets/images/flags/chinaflag.jpg',
+        src: '/assets/images/flags/chinaflag.webp',
         alt: 'Chinese flag on the mountain',
       },
       {
-        src: '/assets/images/misc/dujiangynan.jpg',
+        src: '/assets/images/misc/dujiangynan.webp',
         alt: 'Ancient Dujiangyan irrigation system',
       },
     ],
@@ -310,6 +313,7 @@ I found an awesome and cheap place on Trip.com. The owner, whose English name wa
     title: 'March 22nd 2025, Chengdu, China',
     date: '2025-03-22',
     location: 'Chengdu, China',
+    country: 'China',
     slug: 'chengdu-bathhouse-apps',
     year: '2025',
     excerpt:
@@ -335,10 +339,13 @@ Oh, and in the afternoon, I made a big purchase—I bought a DJI drone! DJI is a
 To end the day, I went back to People's Park at night for some tea.`,
     images: [
       {
-        src: '/assets/images/misc/peopleparky.jpg',
+        src: '/assets/images/misc/peopleparky.webp',
         alt: "Evening at People's Park",
       },
-      { src: '/assets/images/food/tofuwofu.jpg', alt: 'Traditional tofu dish' },
+      {
+        src: '/assets/images/food/tofuwofu.webp',
+        alt: 'Traditional tofu dish',
+      },
     ],
   },
   {
@@ -346,6 +353,7 @@ To end the day, I went back to People's Park at night for some tea.`,
     title: 'March 21st 2025, Chengdu, China',
     date: '2025-03-21',
     location: 'Chengdu, China',
+    country: 'China',
     slug: 'cambodia-to-chengdu',
     year: '2025',
     excerpt:
@@ -379,15 +387,15 @@ We went to a cheap hotpot restaurant in a mall and ordered catfish hotpot. In Ch
 This was one of the craziest 48 hours of my life, but I was so stoked to finally be in China.`,
     images: [
       {
-        src: '/assets/images/misc/angorwox.jpg',
+        src: '/assets/images/misc/angorwox.webp',
         alt: 'Sunrise at Angkor Wat on spring equinox',
       },
       {
-        src: '/assets/images/misc/airportvibes.jpg',
+        src: '/assets/images/misc/airportvibes.webp',
         alt: 'Waiting at the airport',
       },
       {
-        src: '/assets/images/misc/chinastreet.jpg',
+        src: '/assets/images/misc/chinastreet.webp',
         alt: 'First impressions of Chinese streets',
       },
     ],
@@ -397,6 +405,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 19th 2025, Siem Reap, Cambodia',
     date: '2025-03-19',
     location: 'Siem Reap, Cambodia',
+    country: 'Cambodia',
     slug: 'siem-reap-inner-machinations',
     year: '2025',
     excerpt:
@@ -409,16 +418,17 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 18th 2025, Siem Reap, Cambodia',
     date: '2025-03-18',
     location: 'Siem Reap, Cambodia',
+    country: 'Cambodia',
     slug: 'angkor-ten-temples',
     year: '2025',
     excerpt:
       '10 temples, 1 man - First day exploring the celestial city of Angkor with ChatGPT as my guide and a semi-automatic motorbike as transport.',
     content: `10 temples 1 man. Today was my first day visiting the celestial city of Angkor. I bought a three day pass for 62 dollars to explore this amazing ancient city. The hostel offers a private guide for 35 USD to give you all the information you need. Obviously I didn't do that! I have a free pocket guide called ChatGPT. I prompted Mr. GPT to be the most profound Angkor scholar of politics, history, architecture, and religion and he did a great job. He told me details of each place and hidden things to look for! You are such a good boy Mr. GPT. It is crazy to see AI replacing jobs in real time! I rented a semi-automatic motorbike, my weapon of choice since the Thakhek loop, for 8 USD/day. I completed the Angkor grand circuit in 2 hours. I guess this is pretty fast. My favorite temples were Bayon, for the many Buddha faces, and Preah Khan for its vastness and intricate sculptures. Some of the temples used to be universities, monasteries, cremation sites, or dedication to family members. Driving through this area you really are taken aback by the vastness of this place. It is so cool driving through a huge ancient city on a modern motorbike. The dichotomy is real. The nature is pretty beautiful as well. There are huge trees and the whole Angkor city is surrounded by jungle. Some temples are being overtaken by trees and nature. I am actually pleased that it was not as busy or touristy as I expected. I did not go to the main temples, Angkor Wat and Ta Prohm because I am saving them for the equinox. I guess that is everything I want to say about the experience. Last night I finally bought The Economist year subscription. Typically it is over 250 dollars a year. I was able to get a 75% off discount through my brother's student email. I read some articles already and it is so crazy how much you can learn about the world. I highly recommend this magazine for anyone interested about the world. There is so much damn info out there!`,
     images: [
-      { src: '/assets/images/misc/angkorgate.jpg', alt: 'Angkor temple gate' },
-      { src: '/assets/images/misc/mydawgg.jpg', alt: 'Local Cambodian dog' },
+      { src: '/assets/images/misc/angkorgate.webp', alt: 'Angkor temple gate' },
+      { src: '/assets/images/misc/mydawgg.webp', alt: 'Local Cambodian dog' },
       {
-        src: '/assets/images/misc/buddhatemp.jpg',
+        src: '/assets/images/misc/buddhatemp.webp',
         alt: 'Buddha temple with carved faces',
       },
     ],
@@ -428,18 +438,19 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 17th 2025, Siem Reap, Cambodia',
     date: '2025-03-17',
     location: 'Siem Reap, Cambodia',
+    country: 'Cambodia',
     slug: 'siem-reap-cycling-tour',
     year: '2025',
     excerpt:
       "Learning about Cambodia's complex religious blend and tragic recent history through a 16km cycling tour of the countryside.",
     content: `This afternoon I went on a 16km cycling tour through the countryside of Siem Reap. I learned some cool stuff and think it is worth sharing. First we went to a temple just outside the city. At this Buddhist temple there was a temple from the Angkor period. The guide explained to us that the temple is a Hindu temple. He explained as Cambodia is almost 100% Buddhist, their traditions and culture are a combination of Hinduism, Animism and Buddhism. Animism is the oldest in Cambodia and most influential in the daily lives of the people. In the 1st century India brought over Hinduism. Theravāda Buddhism entered Cambodia through Sri Lanka and Burma, while Mahayana Buddhism came via India and China around the 5th century.Early Khmer kings practiced both Hinduism and Buddhism together, building temples for both religions. Still today Cambodians whenever they see a Hindu temple pray to the associated Hindu G-D. Temples dedicated to Vishnu are oriented west because Hindu tradition says thats where he resides in the cosmos. Cambodians bury their dead facing the west. After visiting the temple we saw the sunset overlooking a rice field and lotus flower field. Our guide then started to explain modern Cambodia to us. 85% of Cambodians live under the poverty line. The main source of income and the biggest export is still agriculture. Education is a huge problem and over half the population cannot read. Ever since the Cambodian genocide the same government has been in power. The government is one of the most corrupt in the world and is holding Cambodia back. Remember when I said Phnom Penh was impressive with high rises and such. Our guide told us that the Cambodian elite and Chinese. In Phnom Penh you see many Land Rovers driving around actually. I was quite confused why. China owns the Siem Reap airport and the Phnom Penh airport. They are loaning huge sums of money to Cambodia. It does not seem like Cambodia will be able to pay it back. Cambodia is still reeling from the brutal genocide here. The genocide from 1975 to 1979 was one of the deadliest atrocities in 20th century, orchestrated by a radical communist movement, the Khmer Rouge, led by Pol Pot. It resulted in 2 million deaths, a quarter of the Cambodian population. Cambodia gained independence from France in 1953. In the 60s they tried to remain neutral but were drawn into the Vietnam War. The US secretly bombed Cambodia (1969-1973) to target North Vietnamese forces hiding there. This destabilized the country and inadvertently fueled support for the Khmer Rouge. In 1970 there was a coup and civil war. In 1975 the communist Khmer Rouge took power. Once in power Pol Pot wanted to create an agrarian, classless utopia, eliminating urban life, capitalism, and intellectualism. That is so dumb bahahaha. Anyone associated with former government, intellectuals, professionals, or even wore glasses was targeted for execution. The Khmer Rouge waged border attacks against Vietnam and then Vietnam invaded in 1978. By 1979 Vietnam created a government. The Khmer Rouge retreated to the jungle and waged guerrilla war until the late 1990s. In 1991 a peace agreement was signed and in 1993 Cambodia held elections, restoring the monarchy. Cambodia is a constitutional monarchy with a parliamentary system, but in practice, it has been dominated by a single party for decades. After the war there were only 100 teachers for a population of 4 million! You can see why it has taken them so long to recover and they are still not recovered. Ok that's enough. He also showed us lotus flowers and how they are used for offerings to Monks. The stems of the lotus flower can be eaten and inside the stem they make silk from them!`,
     images: [
-      { src: '/assets/images/misc/camtemple.jpg', alt: 'Cambodian temple' },
+      { src: '/assets/images/misc/camtemple.webp', alt: 'Cambodian temple' },
       {
-        src: '/assets/images/misc/camcountry.jpg',
+        src: '/assets/images/misc/camcountry.webp',
         alt: 'Cambodian countryside',
       },
-      { src: '/assets/images/misc/lotus.jpg', alt: 'Lotus flowers' },
+      { src: '/assets/images/misc/lotus.webp', alt: 'Lotus flowers' },
     ],
   },
   {
@@ -447,6 +458,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 16th 2025, Siem Reap, Cambodia',
     date: '2025-03-16',
     location: 'Siem Reap, Cambodia',
+    country: 'Cambodia',
     slug: 'apopo-hero-rats',
     year: '2025',
     excerpt:
@@ -454,15 +466,15 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     content: `Today was nice. This morning I visited the Apopo Center in Siem Reap. This center trains the African giant pouched rat to sniff out unexploded bombs and landmines for the purpose of defusing them. Cambodia is covered in unexploded bombs and landmines from the Vietnam war as well as from the Cambodian genocide. Thousands of people have lost their lives from stepping on an unexploded bomb and even more have lost limbs and eyes. In the streets of Cambodia this is very obvious. You see many people missing limbs and eyes. It is the sad reality of a country ravaged by war. The rats in Cambodia come from Tanzania where they are born and trained. They are trained via a clicker, similar to how you train a dog. When they hear a click they are rewarded with banana or peanuts. The rats are trained to sniff out TNT, gun powder, and other explosive material. They can smell 1 trillionth of a gram of TNT! They also can smell one meter long and deep. Rats are perfect for the job because they are light and move fast. They can clear the size of a tennis court in 30 minutes. The hero rats usually work from 6AM to 9AM clearing various areas in the country. There are four teams in Cambodia scattered throughout. 10 rats are a part of the Siem Reap team and one of them is retired. It was super cool to see the rats in action. I got to hold one and it licked me! I also wanted to talk about how I tried Kefir today. Kefir is a creamy, tangy drink made from milk or water using kefir grains (colonies of yeast and bacteria). It's high in protein, probiotics, and calcium, supporting gut health and digestion. It differs from kombucha which is slightly fizzy, tangy-sweet tea fermented with a SCOBY (symbiotic culture of bacteria and yeast). It's rich in antioxidants and probiotics, promoting digestion and detoxification. Kefir is actually stronger in probiotics. I had passionfruit turmeric flavor and mango lavender flavor. They were both phenomenal. I think I like it even better than kombucha. I might go the local Kefir brewery tomorrow.`,
     images: [
       {
-        src: '/assets/images/misc/herorat.jpg',
+        src: '/assets/images/misc/herorat.webp',
         alt: 'Hero rat detecting explosives',
       },
       {
-        src: '/assets/images/misc/mrlick.jpg',
+        src: '/assets/images/misc/mrlick.webp',
         alt: 'Getting licked by a hero rat',
       },
       {
-        src: '/assets/images/misc/mrratty.jpg',
+        src: '/assets/images/misc/mrratty.webp',
         alt: 'Holding a trained detection rat',
       },
     ],
@@ -472,6 +484,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 15th 2025, Siem Reap, Cambodia',
     date: '2025-03-15',
     location: 'Siem Reap, Cambodia',
+    country: 'Cambodia',
     slug: 'shabbat-older-travelers',
     year: '2025',
     excerpt:
@@ -484,6 +497,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 14th 2025, Phnom Penh, Cambodia',
     date: '2025-03-14',
     location: 'Phnom Penh, Cambodia',
+    country: 'Cambodia',
     slug: 'phnom-penh-purim-toilet-paper',
     year: '2025',
     excerpt:
@@ -496,6 +510,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 13th 2025, Phnom Penh, Cambodia',
     date: '2025-03-13',
     location: 'Phnom Penh, Cambodia',
+    country: 'Cambodia',
     slug: 'three-musketeers-lessons',
     year: '2025',
     excerpt:
@@ -508,6 +523,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 11th 2025, Kampot, Cambodia',
     date: '2025-03-11',
     location: 'Kampot, Cambodia',
+    country: 'Cambodia',
     slug: 'kampot-pepper-police-fine',
     year: '2025',
     excerpt:
@@ -520,6 +536,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 10th 2025, Kampot, Cambodia',
     date: '2025-03-10',
     location: 'Kampot, Cambodia',
+    country: 'Cambodia',
     slug: 'kampot-cute-city-economics',
     year: '2025',
     excerpt:
@@ -532,6 +549,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 9th 2025, Kampot, Cambodia',
     date: '2025-03-09',
     location: 'Kampot, Cambodia',
+    country: 'Cambodia',
     slug: 'kampot-arrival-cute-city',
     year: '2025',
     excerpt:
@@ -539,15 +557,15 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     content: `Why is Kampot super cute? This morning I left the gem of an island, Koh Rong, after 1 week. I spent 2 whole weeks on the Cambodian Islands of Koh Sdach and Koh Rong and it was magical. There are even more islands I did not explore like Koh Rong Sanloem and Koh Ta Kiev. I felt like 2 weeks on the islands was a good amount of time, even though I could have easily spent more time. I only have a 1 month visa and wanted to balance out the beach with actually experiencing Cambodian culture. I rarely say this but Koh Rong is a place I want to come back to in my life. Typically on my travels I do not gravitate to a place to the extent I feel the need to come back. However, Koh Rong, Long Beach, and Koh Touch have my heart. I took a two hour speedboat catamaran to the port city of Kampot. I arrived having no clue what there is to do in this city. Backpackers sometimes overlook Kampot but I felt like it was necessary to go see a real Cambodian city. Kampot is home to one of the world's finest peppers, known for its rich aroma and flavor. It has a Geographical Indication (GI) status, like Champagne in France. Kampot also has huge salt fields to explore as well. Upon entering the port the first thing I noticed was women in hijabs riding scooters. I have not seen any muslims in SE Asia so it made me research why I saw so many here. Muslims in Kampot belong to the Cham ethnic group, who have lived in the region for centuries. They are descendants of the ancient Champa Kingdom, which once thrived in now central and southern Vietnam. When the Vietnamese conquered the Champa, many Cham migrated to Cambodia. During the Khmer Rouge era (1975-1979), the Cham population faced severe persecution. However they persevered and thrive here in Kampot. See I already learned more about Cambodia than I have the past two weeks. Also I noticed Kampot attracts the older western men, similar to Don Det Laos. I think it is due to good warm weather, and cheapness. The hostel I am at is 5 dollars a night. I opted to treat myself to falafel and hummus plate for 12 dollar dinner, which is very expensive for Kampot. I will tone it down tomorrow. Any way as I always do, I walked the city first thing. I was a little pessimistic at first, but then I reached the coast and it was so beautiful. There are tons of viber cafes and walking streets and nice restaurants. I also found a sauna and cold plunge place right by my hostel! You know that is getting hit tomorrow. So why is Kampot super cute? Honestly I have been really impressed with Cambodian cities. The viber cafes and modern infrastructure you can argue surpasses parts of Thailand. I asked ChatGPT why Kampot is super cute and here is what it says: Kampot is super cute because it has a laid-back riverside charm, French colonial architecture, and a creative, artsy vibe. It's a mix of old-world charm, backpacker energy, and Cambodian culture. French colonialism in Cambodia was part of French Indochina, which included Vietnam, Laos, and Cambodia. France controlled Cambodia from 1863 to 1953, shaping its politics, economy, and infrastructure while also preserving the monarchy. In 1863, King Norodom signed a protectorate agreement with France to avoid being taken over by Thailand (Siam) or Vietnam. In 1887, Cambodia was officially merged into French Indochina along with Vietnam.The French allowed Cambodia to keep its royal family, but real power was in the hands of French officials. During World War II, Japan briefly occupied Cambodia (1941–1945), weakening French control.After the war, Cambodian nationalists & King Norodom Sihanouk pushed for independence. In 1953, France finally granted Cambodia full independence without a war, unlike Vietnam's long fight for freedom. Fascinating right? I also researched the Nazi occupation of Tunisia today and the concentration camps throughout Tunisia. I met an Israeli yesterday whose family came from Tunisia and fled the Holocaust. I never knew the Nazis invaded Tunisia or set of labor camps there. I would write about it here but you should research it yourself. Okay that was long. Overall Cambodia has really surprised me. I am going to use every day of my visa here. I look forward to vibing in Kampot a few days!`,
     images: [
       {
-        src: '/assets/images/misc/backpackselfie.jpg',
+        src: '/assets/images/misc/backpackselfie.webp',
         alt: 'Backpack selfie leaving Koh Rong',
       },
       {
-        src: '/assets/images/misc/sillyselfie.jpg',
+        src: '/assets/images/misc/sillyselfie.webp',
         alt: 'Silly selfie on the boat',
       },
       {
-        src: '/assets/images/misc/kampot.jpg',
+        src: '/assets/images/misc/kampot.webp',
         alt: 'Beautiful Kampot riverside',
       },
     ],
@@ -557,6 +575,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 8th 2025, Koh Rong, Cambodia',
     date: '2025-03-08',
     location: 'Koh Rong, Cambodia',
+    country: 'Cambodia',
     slug: 'koh-rong-barefoot-routine',
     year: '2025',
     excerpt:
@@ -569,6 +588,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 6th 2025, Koh Rong, Cambodia - Best Day',
     date: '2025-03-06',
     location: 'Koh Rong, Cambodia',
+    country: 'Cambodia',
     slug: 'koh-rong-best-day-life',
     year: '2025',
     excerpt:
@@ -576,15 +596,15 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     content: `I want to recount one of the best days of my life. Tuesday March 4th 2025. First I want to tell you about some of my internal findings. I grew up in Tampa Bay Florida, near the water, where beach and fish culture thrives. I would have never described myself as a beach or fishing boy, always choosing to play sports in the park more. I always viewed my brother as much more of a salty beach boy than me. Being here in Koh Rong, walking barefoot, drinking fresh fruit shakes and coconuts, eating seafood, has made me realize how much the ocean shaped my upbringing and impacts me today. I think people who are raised in warm beach climates are built different: more down to earth, active, and well rounded. So, even though growing up I never realized the impact of the beach and ocean had on me, I feel it in my veins now. I love waking up in the morning and going to swim in the sea. I love walking around barefoot. I love working out outdoors at the gym or beach. I love eating fresh coconuts and fruits and fish. I realized that living in big urban city is one of the worst things you can do as a human for your mind, body and soul. I hope to never live in an urban city again. It must be a smaller place surrounded by nature, beach or mountains. Side note about coconut water: Coconut water is nature's sports drink, packed with electrolytes, hydration benefits, and essential nutrients. It's low in calories and sugar compared to most commercial sports drinks, making it a great natural option. Coconut water is rich in electrolytes like potassium, sodium, and magnesium. One cup of coconut water has more potassium than a banana. Coconut water is one of the best natural drinks for hydration, heart health, digestion, and recovery. Just choose pure, unsweetened versions for the best benefits. Wow coco's are the best. I also realized how much sugar is in drinks and food in the US. Ok now about Tuesday. I woke up and had coffee and a small breakfast at an Italian coffee shop. I FaceTimed my friend Jacob and we updated each other on life. Around noon I met up with Wisdom, a local Cambodian. I bought mushrooms from him to take on the beach this afternoon. Mushrooms are not a drug, they are a tool for radical self improvement, reflection and learning. I am not ashamed to tell my blog readers I have taken mushrooms because they have made me a more caring, loving, compassionate, and focused human. If anyone is looking to understand and grow themselves more I highly recommend trying. Rachel and I drove our scooter to the most beautiful beach I have ever seen in my life, Long Beach. The water is crystal clear, the sand super white and squeaky, and the beach goes on for a long time on a beautiful cove surrounded by jungle mountains. We dropped our scooter off in some bushes and walked. We came across a beautiful piece of beach where many Israelis were chilling there. It was literally a secret Israeli beach! We sat and talked and laughed and cried. It is crazy how many layers of your ego, of your self, there are. We are all so ignorant as to what shaped us to who we are today. The human psyche is like an onion, and you can go infinitely far to explore why the way you are. It takes real hard inner work. In the end, understanding your self on a deeper level makes you more loving, understanding, and strong. We talked about learning from our parents, how the cycle of life is beautiful. How grandparents teach their children who teach their children. I wish to build a beautiful family one day and teach my children all that I have learned.I thought about the fragility of life, the importance of health. I gained so much perspective and clarity. I am so grateful for my life, my parents my friends. I am grateful for my travels. Sometimes I get numb to the experiences and do not realize how amazing they are. It gave me perspective on how beautiful my life and travels are and the path I am on. I pride myself on being a good listener, to being a faithful and trustworthy friend. I wish to be more loving and tell the people I care about I love them more. The infinite love energy force floored me. This you can call G-D, you can call it whatever you want. It knows no religion, no boundaries, and is pure oneness. I laughed I cried and I swam. I saw the most beautiful sunset. After everything was said and done I drove the scooter back in the dark down the craziest road and hills. I realized and internalized the importance of talking about thoughts in words to understand them deeper. Share it verbally with people to really make an impact on yourself. I learned this from Chassidus but did not internalize it until now. I could say so much more but this is a glimpse. I love you!`,
     images: [
       {
-        src: '/assets/images/misc/longbeachwalk.jpg',
+        src: '/assets/images/misc/longbeachwalk.webp',
         alt: 'Long Beach walk at sunset',
       },
       {
-        src: '/assets/images/misc/lbsunset.jpg',
+        src: '/assets/images/misc/lbsunset.webp',
         alt: 'Long Beach sunset view 1',
       },
       {
-        src: '/assets/images/misc/lbsunset2.jpg',
+        src: '/assets/images/misc/lbsunset2.webp',
         alt: 'Long Beach sunset view 2',
       },
     ],
@@ -594,6 +614,7 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
     title: 'March 6th 2025, Koh Rong, Cambodia - Arrival',
     date: '2025-03-06',
     location: 'Koh Rong, Cambodia',
+    country: 'Cambodia',
     slug: 'koh-rong-bioluminescence',
     year: '2025',
     excerpt:
@@ -602,10 +623,10 @@ This was one of the craziest 48 hours of my life, but I was so stoked to finally
 When the plankton are disturbed, the enzyme reacts with oxygen and luciferin.
 This reaction releases energy in the form of a blue-green glow, which is most visible in dark surroundings. Nature is so damn cool. I really enjoyed going straight to lonely beach away from all the main action. We drove a motorbike there and it was extremely hard to reach, making it even more special. The owner of the lonely beach bungalows was an old French guy born with extremely loose hips. He moved here 15 years ago, speaks fluent Cambodian, and wanted to do something he loves and caress about. The restaurant he has is really good too. I think this island is still in its infancy and would be a great place to invest.`,
     images: [
-      { src: '/assets/images/misc/krmap.jpg', alt: 'Koh Rong island map' },
-      { src: '/assets/images/misc/sunset.jpg', alt: 'Sunset at Lonely Beach' },
+      { src: '/assets/images/misc/krmap.webp', alt: 'Koh Rong island map' },
+      { src: '/assets/images/misc/sunset.webp', alt: 'Sunset at Lonely Beach' },
       {
-        src: '/assets/images/misc/beachwalk.jpg',
+        src: '/assets/images/misc/beachwalk.webp',
         alt: 'Beach walk on Koh Rong',
       },
     ],

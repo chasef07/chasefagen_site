@@ -24,7 +24,7 @@ This is one aspect of Israeli society I really value and think America is extrem
 Even at 10 pm on a Monday afternoon I saw people sitting in the grass with friends just talking, riding bicycles and going out on the town. I'm pretty exhausted from being in the sun all day but I want to continue this idea and develop it more tomorrow. Spending all day on the beach tomorrow working out, relaxing and having fun since I don't have a job or any work to do or anywhere to be!`,
     images: [
       {
-        src: '/assets/images/misc/marissa.JPG',
+        src: '/assets/images/misc/marissa.webp',
         alt: 'Dinner with Marissa in Tel Aviv',
       },
     ],
@@ -54,12 +54,12 @@ Overall America still has extreme social problems to work through and lots of si
 I am excited for tomorrow to start the trip where I have the whole time to plan and do as I wish. I have really enjoyed making working out at the calisthenics park a pillar of my routine and think this will help drive stability throughout the adventure.`,
     images: [
       {
-        src: '/assets/images/misc/IMG_2688.jpg',
+        src: '/assets/images/misc/IMG_2688.webp',
         alt: 'With the boys in Jerusalem',
       },
-      { src: '/assets/images/misc/IMG_2697.jpg', alt: 'At the Kotel' },
+      { src: '/assets/images/misc/IMG_2697.webp', alt: 'At the Kotel' },
       {
-        src: '/assets/images/misc/IMG_2705.jpg',
+        src: '/assets/images/misc/IMG_2705.webp',
         alt: 'Volunteering certificate',
       },
     ],
@@ -162,14 +162,14 @@ At this time when I just sat back and relaxed I realized that this is awesome! I
 I made my way back to the train station. Note I did this all without phone connection which I was pretty happy about. I used the maps and spatial awareness to get me to and from the places I needed. At the airport I got grilled pretty hard by the El Al security guy. He did his job diligently and it was fun getting questioned. I'm waiting for my flight to the Holy Land now!`,
     images: [
       {
-        src: '/assets/images/misc/IMG_2660.jpg',
+        src: '/assets/images/misc/IMG_2660.webp',
         alt: 'Trevi Fountain in Rome',
       },
       {
-        src: '/assets/images/misc/IMG_2665.jpg',
+        src: '/assets/images/misc/IMG_2665.webp',
         alt: 'Kinder and Oreo gelato',
       },
-      { src: '/assets/images/misc/IMG_2653.jpg', alt: 'The Colosseum' },
+      { src: '/assets/images/misc/IMG_2653.webp', alt: 'The Colosseum' },
     ],
   },
   {
@@ -197,7 +197,7 @@ We ate at potluck club and it was pretty good. After that I went to Public hotel
 Also people dressed very fashionably which was cool and there was so many different types of people. I could see how New York was once a prosperous place but it is just not it now. It's dirty and smelly and expensive. Finally I went to back to the airport to catch my flight to Rome. I'm pretty exhausted from a really long day and I hope to sleep some on the flight. I think I have a middle seat which sucks but I'm so tired I think I will make do.`,
     images: [
       {
-        src: '/assets/images/misc/IMG_8571 2.jpg',
+        src: '/assets/images/misc/IMG_8571-2.webp',
         alt: 'With camp friends in NYC',
       },
     ],

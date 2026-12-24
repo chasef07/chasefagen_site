@@ -16,7 +16,6 @@ const fraunces = Fraunces({
 })
 const newsreader = Newsreader({
   subsets: ['latin'],
-  style: ['normal', 'italic'],
   axes: ['opsz'],
   variable: '--font-newsreader',
 })

@@ -26,6 +26,7 @@ Open [http://localhost:3000](http://localhost:3000).
 bun run dev          # Start the development server
 bun test             # Run the content and behavior tests
 bun run lint         # Run ESLint
+bun run photos       # Add photos in the sizes the site serves
 bun run format       # Format the repository with Prettier
 bun run check        # Check formatting, lint, and a production build
 bun run start        # Serve an existing production build
@@ -74,11 +75,15 @@ public/
 1. Add the Post record to `src/content/blog-posts/YYYY-month.ts`.
 2. Import and spread that month into `allBlogPosts` in `src/content/blog-registry.ts`.
 3. Add an explicit `BlogArchive` record when the month needs a curated title or excerpt. The publication module derives an Archive when one is missing.
-4. Put local images under `public/assets/images/` and reference them with `/assets/images/...` paths.
+4. Run `bun run photos blog/YYYY/month <photo...>` and reference the `/assets/images/...` paths it prints. Keep the originals outside the repository.
 5. Add a new country to `src/lib/countries.ts` and, for a country page, to `src/content/world-journey.ts`.
 6. Run `bun test && bun run check`.
 
 `src/content/blog/publication.ts` is the only module that validates calendar identity and derives canonical paths, missing Archives, reading times, entry numbers, and static parameters.
+
+## Photos
+
+`bun run photos` writes two WebP copies of each photo under `public/assets/images/`: `name.webp`, up to 1600 pixels, and `name-800.webp`, 800 pixels wide. It removes metadata, including GPS coordinates. `src/lib/image-loader.ts` picks between the two, so the site does not use Vercel Image Optimization or its monthly limit. HEIC photos need macOS.
 
 ## Configuration and deployment
 

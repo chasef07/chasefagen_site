@@ -74,15 +74,15 @@ This vision of my life I was not sure existed: making money online for myself an
 I may have exciting news to share soon regarding my business endeavors.`,
     images: [
       {
-        src: '/assets/images/blog/2025/october/blacksandbeach.jpg',
+        src: '/assets/images/blog/2025/october/blacksandbeach.webp',
         alt: 'Black sand beach in Puerto Viejo',
       },
       {
-        src: '/assets/images/blog/2025/october/ronkylefun-2.jpg',
+        src: '/assets/images/blog/2025/october/ronkylefun-2.webp',
         alt: 'Ron and Kyle enjoying time together in Puerto Viejo',
       },
       {
-        src: '/assets/images/blog/2025/october/workandchill-2.jpg',
+        src: '/assets/images/blog/2025/october/workandchill-2.webp',
         alt: 'Working and relaxing setup in Puerto Viejo',
       },
     ],
@@ -154,11 +154,11 @@ Why did she think a video that was so clearly AI-generated was real? Because she
 So many people have no idea what this technology has in store. I just want to stay on the right side of it—to help people make efficiency gains and optimize their work.`,
     images: [
       {
-        src: '/assets/images/misc/beach-bum.jpg',
+        src: '/assets/images/misc/beach-bum.webp',
         alt: 'Beach day reset on the Gulf Coast',
       },
       {
-        src: '/assets/images/misc/bucs-game.jpg',
+        src: '/assets/images/misc/bucs-game.webp',
         alt: 'Night out at the Bucs game',
       },
     ],
@@ -198,15 +198,15 @@ Now I’m back and ready to lock in. I have full faith that Kyle and I can make 
 The Jewish New Year, 5786, began this past week, and I’m excited for what’s ahead. My focus this year is to integrate everything I’ve learned and fully execute. I trust the path.`,
     images: [
       {
-        src: '/assets/images/misc/bigjoe.jpg',
+        src: '/assets/images/misc/bigjoe.webp',
         alt: 'Hugging Big Joe before heading home',
       },
       {
-        src: '/assets/images/misc/dallasfriends.jpg',
+        src: '/assets/images/misc/dallasfriends.webp',
         alt: 'Dinner with the Dallas crew',
       },
       {
-        src: '/assets/images/misc/roshhash-2.jpg',
+        src: '/assets/images/misc/roshhash-2.webp',
         alt: 'Rosh Hashanah celebration in South Florida',
       },
     ],

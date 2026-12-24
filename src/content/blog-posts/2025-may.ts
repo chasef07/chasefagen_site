@@ -92,11 +92,11 @@ What a day.
 I hope I sleep like a rock tonight—because I need to surf tomorrow.`,
     images: [
       {
-        src: '/assets/images/misc/surfrack.jpg',
+        src: '/assets/images/misc/surfrack.webp',
         alt: 'Surf rack motorbike setup',
       },
       {
-        src: '/assets/images/misc/siargaotefillin.jpg',
+        src: '/assets/images/misc/siargaotefillin.webp',
         alt: 'Tefillin in Siargao',
       },
     ],
@@ -142,14 +142,14 @@ All of those places seem to have what I'm looking for: beautiful nature and beac
 Anyway, I'm still waiting on this flight. Looking forward to a week in Siargao to cap off my time in the Philippines before heading to Indonesia.`,
     images: [
       {
-        src: '/assets/images/misc/whitebeachme-2.jpg',
+        src: '/assets/images/misc/whitebeachme-2.webp',
         alt: 'Port Barton white beach',
       },
       {
-        src: '/assets/images/misc/mepbbeach-2.jpg',
+        src: '/assets/images/misc/mepbbeach-2.webp',
         alt: 'Me at Port Barton beach',
       },
-      { src: '/assets/images/misc/rachsun-2.jpg', alt: 'Rachel sunset' },
+      { src: '/assets/images/misc/rachsun-2.webp', alt: 'Rachel sunset' },
     ],
   },
   {
@@ -183,9 +183,9 @@ Sometimes I get worked up thinking about what I'll do next—and that pulls me a
 
 Who knows? I might be home in 2 months, 3 months, 1 year… or two.`,
     images: [
-      { src: '/assets/images/misc/zippy-2.jpg', alt: 'Ziplining adventure' },
+      { src: '/assets/images/misc/zippy-2.webp', alt: 'Ziplining adventure' },
       {
-        src: '/assets/images/misc/portbarton-2.jpg',
+        src: '/assets/images/misc/portbarton-2.webp',
         alt: 'Port Barton scenery',
       },
     ],
@@ -232,15 +232,15 @@ My favorite part of the trip? Snorkeling in pristine waters and exploring vibran
 That's about it for now! I've got two more weeks left in the Philippines, split between Palawan and Siargao. Looking forward to a whole lot of surfing, workouts, relaxing, and soaking up the sun.`,
     images: [
       {
-        src: '/assets/images/misc/smileme-2.jpg',
+        src: '/assets/images/misc/smileme-2.webp',
         alt: 'Smiling on boat expedition',
       },
       {
-        src: '/assets/images/misc/huts-2.jpg',
+        src: '/assets/images/misc/huts-2.webp',
         alt: 'Beach huts on expedition',
       },
       {
-        src: '/assets/images/misc/snorkeling-2.jpg',
+        src: '/assets/images/misc/snorkeling-2.webp',
         alt: 'Snorkeling adventure',
       },
     ],
@@ -323,11 +323,11 @@ While I've loved traveling solo and thrive as a lone wolf, I've come to apprecia
 I'm excited to explore more of Siquijor!`,
     images: [
       {
-        src: '/assets/images/misc/stachefall.jpg',
+        src: '/assets/images/misc/stachefall.webp',
         alt: 'Canyoneering at waterfall',
       },
       {
-        src: '/assets/images/misc/watermee-2.jpg',
+        src: '/assets/images/misc/watermee-2.webp',
         alt: 'Swimming in turquoise waters',
       },
     ],
@@ -362,11 +362,11 @@ I don't want to plan too far ahead. I want to preserve spontaneity. I think the 
 After all, the best laid plans of mice and men often go awry.`,
     images: [
       {
-        src: '/assets/images/misc/moalboalbeach.jpg',
+        src: '/assets/images/misc/moalboalbeach.webp',
         alt: 'Moalboal beach scenery',
       },
       {
-        src: '/assets/images/misc/cebuwaterfall.jpg',
+        src: '/assets/images/misc/cebuwaterfall.webp',
         alt: 'Cebu waterfall adventure',
       },
     ],

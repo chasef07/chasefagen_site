@@ -12,7 +12,6 @@ import {
 } from '@/content/blog/publication'
 import { getCountry } from '@/lib/countries'
 import { formatDate } from '@/lib/dates'
-import { isPreoptimizedImage } from '@/lib/images'
 import { generatePageMetadata } from '@/lib/seo'
 
 type Props = {
@@ -116,7 +115,6 @@ export default async function ArchivePage({ params }: Props) {
                   alt={image.alt}
                   fill
                   priority={index < 3}
-                  unoptimized={isPreoptimizedImage(image.src)}
                   sizes="(max-width: 768px) 50vw, 360px"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   style={{ objectPosition: image.imagePosition }}

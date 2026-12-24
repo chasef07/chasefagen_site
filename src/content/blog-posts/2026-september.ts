@@ -6,7 +6,7 @@ export const september2026Posts: BlogPost[] = [
     title: 'Doing the Thing in SF',
     date: '2026-09-19',
     location: 'San Francisco, California',
-    country: 'United States',
+    country: 'USA',
     slug: 'doing-the-thing-in-sf',
     year: '2026',
     excerpt:
@@ -29,7 +29,7 @@ With love. I am proud of the man I am becoming I am Proud of the risks I took to
     title: 'Five Days in San Francisco',
     date: '2026-09-06',
     location: 'San Francisco, California',
-    country: 'United States',
+    country: 'USA',
     slug: 'five-days-in-san-francisco',
     year: '2026',
     excerpt:
@@ -53,17 +53,17 @@ Now I'm writing this from my phone voice memo in Golden Gate Park, remote it int
 San Francisco has some of the best nature and weather in the world. It's been beautiful, 20 degrees Celsius, about 60 to 65 degrees Fahrenheit. And yeah, I'm looking forward to what this month has in store.`,
     images: [
       {
-        src: '/assets/images/blog/2026/september/cafe-phone-booth.jpg',
+        src: '/assets/images/blog/2026/september/cafe-phone-booth.webp',
         alt: 'A builder sitting inside an orange phone booth at a busy San Francisco coworking cafe',
         caption: 'Inside a packed coworking cafe in San Francisco.',
       },
       {
-        src: '/assets/images/blog/2026/september/chase-kyle-acuity-health.jpg',
+        src: '/assets/images/blog/2026/september/chase-kyle-acuity-health.webp',
         alt: 'Chase and Kyle wearing Acuity Health hoodies in San Francisco',
         caption: 'Kyle and me representing Acuity Health in San Francisco.',
       },
       {
-        src: '/assets/images/blog/2026/september/golden-gate-park.jpg',
+        src: '/assets/images/blog/2026/september/golden-gate-park.webp',
         alt: 'Chase lying in the grass at Golden Gate Park in San Francisco',
         caption: 'Writing this post from the grass in Golden Gate Park.',
       },

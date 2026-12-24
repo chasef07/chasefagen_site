@@ -76,7 +76,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'November 2026',
     excerpt:
       'Six weeks of rest and family at home in Clearwater, then back to Santa Teresa to surf big waves with Rachel on her first trip to Costa Rica.',
-    image: '/assets/images/misc/posttrip.jpg',
+    image: '/assets/images/misc/posttrip.webp',
   },
   {
     year: 2026,
@@ -86,7 +86,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'October 2026',
     excerpt:
       "Back home in Clearwater, reflecting on freedom, family, almost a year of building with Kyle, and where to invest in my life's work.",
-    image: '/assets/images/misc/posttrip.jpg',
+    image: '/assets/images/misc/posttrip.webp',
   },
   {
     year: 2026,
@@ -96,7 +96,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'September 2026',
     excerpt:
       'Five days into a month in San Francisco, finding momentum among builders, founders, surf, and the pulse of the tech capital of the world.',
-    image: '/assets/images/blog/2026/september/chase-kyle-acuity-health.jpg',
+    image: '/assets/images/blog/2026/september/chase-kyle-acuity-health.webp',
     imagePosition: 'center 35%',
   },
   {
@@ -107,7 +107,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'August 2026',
     excerpt:
       'From long days hiking through the Swiss Alps to the Balkans and a grounded return home to Florida.',
-    image: '/assets/images/blog/2026/august/mostar-old-bridge.jpg',
+    image: '/assets/images/blog/2026/august/mostar-old-bridge.webp',
     imagePosition: 'center 72%',
   },
   {
@@ -151,7 +151,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'April 2026',
     excerpt:
       'Turning 26, visiting San Diego, and reflecting on friendship, freedom, and the life I want to build.',
-    image: '/assets/images/misc/fagenboyz.jpg',
+    image: '/assets/images/misc/fagenboyz.webp',
   },
   {
     year: 2026,
@@ -161,7 +161,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'March 2026',
     excerpt:
       'Back home in Florida deploying AI agents, attending conferences, and chasing deals in New Jersey.',
-    image: '/assets/images/misc/rays-game.jpg',
+    image: '/assets/images/misc/rays-game.webp',
     imagePosition: 'center 24%',
   },
   {
@@ -172,7 +172,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'February 2026',
     excerpt:
       'A new month in Santa Teresa focused on deep work, consistent surfing, and building the next chapter.',
-    image: '/assets/images/misc/santateresa-boys.jpg',
+    image: '/assets/images/misc/santateresa-boys.webp',
   },
   {
     year: 2026,
@@ -182,7 +182,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'January 2026',
     excerpt:
       "Leaving Guatemala for El Salvador's surf coast, a chance encounter with a pastor, and thoughts on government and infrastructure.",
-    image: '/assets/images/misc/elsalvador-surfcity.jpg',
+    image: '/assets/images/misc/elsalvador-surfcity.webp',
   },
   {
     year: 2025,
@@ -192,7 +192,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'December 2025',
     excerpt:
       'Arriving in Guatemala after Hanukkah with family - one last backpacking adventure before starting a new section of life.',
-    image: '/assets/images/blog/2025/december/guatflag.jpg',
+    image: '/assets/images/blog/2025/december/guatflag.webp',
   },
   {
     year: 2025,
@@ -202,7 +202,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'November 2025',
     excerpt:
       'First impressions of Bocas del Toro, Panama - exploring viber cafes, cultural authenticity, and what makes a place feel like home.',
-    image: '/assets/images/misc/panama-dive.jpg',
+    image: '/assets/images/misc/panama-dive.webp',
   },
   {
     year: 2025,
@@ -212,7 +212,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'October 2025',
     excerpt:
       'On the eve of a one-way flight, reflecting on family, AI consulting with Kyle, and committing to ship real value in Costa Rica.',
-    image: '/assets/images/misc/costa-business.jpg',
+    image: '/assets/images/misc/costa-business.webp',
   },
   {
     year: 2025,
@@ -222,7 +222,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'August 2025',
     excerpt:
       "Reverse culture shock and finding home again after a year of global adventures. Reflections on returning to Florida and what 'home' means now.",
-    image: '/assets/images/misc/posttrip.jpg',
+    image: '/assets/images/misc/posttrip.webp',
   },
   {
     year: 2025,
@@ -231,7 +231,7 @@ export const blogArchives: BlogArchive[] = [
     date: '2025-07-01',
     displayDate: 'July 2025',
     excerpt: 'Hokkaido cuisine, nature, and culture',
-    image: '/assets/images/food/sush.jpg',
+    image: '/assets/images/food/sush.webp',
   },
   {
     year: 2025,
@@ -241,7 +241,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'June 2025',
     excerpt:
       'From surfing worldclass waves to temple-hopping in Bali, Indonesia is a whirlwind of ancient culture, amazing wildlife, and adventure.',
-    image: '/assets/images/misc/indoprof.jpg',
+    image: '/assets/images/misc/indoprof.webp',
   },
   {
     year: 2025,
@@ -251,7 +251,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'May 2025',
     excerpt:
       'Turquoise waterfalls, epic snorkeling, crazy surfing, and laid-back beach vibes — the Philippines hits hard in every direction.',
-    image: '/assets/images/misc/canyoneering.jpg',
+    image: '/assets/images/misc/canyoneering.webp',
   },
   {
     year: 2025,
@@ -261,7 +261,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'April 2025',
     excerpt:
       'Ride with me across terraced rice fields while enjoying traditional Vietnamese cuisine.',
-    image: '/assets/images/misc/droneshotrice.jpg',
+    image: '/assets/images/misc/droneshotrice.webp',
   },
   {
     year: 2025,
@@ -271,7 +271,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'March 2025',
     excerpt:
       'From the ancient temples of Angkor Wat to the pristine beaches of Koh Rong, exploring the wonders of Cambodia.',
-    image: '/assets/images/misc/kohsdach.jpg',
+    image: '/assets/images/misc/kohsdach.webp',
   },
   {
     year: 2025,
@@ -281,7 +281,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'February 2025',
     excerpt:
       "Journeying through Laos' traditional villages and beautiful landscapes, discovering the heart of Southeast Asia.",
-    image: '/assets/images/misc/laosfall-2.jpg',
+    image: '/assets/images/misc/laosfall-2.webp',
   },
   {
     year: 2025,
@@ -291,7 +291,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'January 2025',
     excerpt:
       'From island parties to serene sunsets, experiencing the allure of Thailand.',
-    image: '/assets/images/misc/fullmoon-2.jpg',
+    image: '/assets/images/misc/fullmoon-2.webp',
   },
   {
     year: 2024,
@@ -301,7 +301,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'December 2024',
     excerpt:
       'Exploring the majestic Himalayas and vibrant streets of Kathmandu. From ancient temples to mountain adventures.',
-    image: '/assets/images/misc/namaste8-2.jpg',
+    image: '/assets/images/misc/namaste8-2.webp',
   },
   {
     year: 2024,
@@ -311,7 +311,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'November 2024',
     excerpt:
       'From the vast savannas of Tanzania to the perfectious coffee of Rwanda.',
-    image: '/assets/images/misc/serengeti-2.jpg',
+    image: '/assets/images/misc/serengeti-2.webp',
   },
   {
     year: 2024,
@@ -321,7 +321,7 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'October 2024',
     excerpt:
       'Discovering the rich culture and ancient traditions of Georgia, from the vibrant streets of Tbilisi to the stunning mountains of Gudauri.',
-    image: '/assets/images/misc/blarg-2.jpg',
+    image: '/assets/images/misc/blarg-2.webp',
   },
   {
     year: 2024,
@@ -331,6 +331,6 @@ export const blogArchives: BlogArchive[] = [
     displayDate: 'September 2024',
     excerpt:
       'The start of my world adventure, from the final days in Florida to the first experiences in Israel.',
-    image: '/assets/images/misc/holyholy.jpg',
+    image: '/assets/images/misc/holyholy.webp',
   },
 ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())

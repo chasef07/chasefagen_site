@@ -6,7 +6,7 @@ export const august2025Posts: BlogPost[] = [
     title: 'From Data Collection to Implementation - Eleven Months Later',
     date: '2025-08-31',
     location: 'Dunedin, FL, USA',
-    country: 'United States',
+    country: 'USA',
     slug: 'from-data-collection-to-implementation',
     year: '2025',
     excerpt:
@@ -27,7 +27,7 @@ My world tour was about collecting data—discovering how I want to live, where,
     title: 'Two Weeks Home - Holding onto Travel Lessons',
     date: '2025-08-10',
     location: 'St. Petersburg, FL, USA',
-    country: 'United States',
+    country: 'USA',
     slug: 'two-weeks-home-st-petersburg',
     year: '2025',
     excerpt:
@@ -54,7 +54,7 @@ The best part of my trip was feeling unique, adventurous, and alive. That is the
     title: 'One Week Back - The Reality of Reverse Culture Shock',
     date: '2025-08-02',
     location: 'Clearwater, FL, USA',
-    country: 'United States',
+    country: 'USA',
     slug: 'one-week-back-clearwater',
     year: '2025',
     excerpt:

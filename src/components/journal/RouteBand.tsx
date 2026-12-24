@@ -1,9 +1,9 @@
 'use client'
 
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 
+import { IntentLink } from '@/components/journal/IntentLink'
 import type { Region } from '@/lib/countries'
 import { regions } from '@/lib/countries'
 import type { RouteCell } from '@/lib/route-band'
@@ -66,7 +66,11 @@ export function RouteBand({ cells }: { cells: RouteCell[] }) {
         </ul>
       </div>
 
-      <div ref={scroller} className="no-scrollbar overflow-x-auto pt-1 pb-1">
+      {/* Positioned so it clips the absolutely positioned sr-only labels. */}
+      <div
+        ref={scroller}
+        className="no-scrollbar relative overflow-x-auto pt-1 pb-1"
+      >
         <ol className="grid min-w-full auto-cols-[minmax(1.75rem,1fr)] grid-flow-col items-end gap-[3px]">
           {cells.map((cell, index) => {
             const marker = yearMarker(cells, index)
@@ -81,7 +85,7 @@ export function RouteBand({ cells }: { cells: RouteCell[] }) {
                   {marker}
                 </span>
                 {cell.kind === 'month' ? (
-                  <Link
+                  <IntentLink
                     href={cell.href}
                     aria-current={
                       isActive(pathname, cell.href) ? 'page' : undefined
@@ -104,7 +108,7 @@ export function RouteBand({ cells }: { cells: RouteCell[] }) {
                     <span className="text-center font-mono text-[10px] leading-none text-ink-soft group-hover:text-ink group-aria-[current=page]:text-ink">
                       {cell.code}
                     </span>
-                  </Link>
+                  </IntentLink>
                 ) : cell.kind === 'quiet' ? (
                   <span
                     title={`${cell.label} · no entries`}

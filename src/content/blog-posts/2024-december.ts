@@ -52,13 +52,13 @@ export const december2024Posts: BlogPost[] = [
       'Christmas day adventure exploring Koh Tao by motorbike, snorkeling with sea turtles, and discovering hidden beaches.',
     content: `Woke up this morning and got a Thai milk tea at the tiki bar next to my hostel. After Zach and I rented a motorbike to explore the hard to get to parts of the island. We first stopped off at Shark Bay, a small little bay great for snorkeling. I really loved the vibe there. It was small and the tiki bar played reggae. I had a phenomenal passionfruit and mango shake there. This was the first time being away from the main touristy area and it was really nice. The water was really blue and beautiful. I rented a snorkel and went for a nice long swim. I saw beautiful colored parrot fish and even a rare sea turtle. This experience made coming to Koh Tao worth it. I at first was disappointed by it being too touristy but when you take a motorbike to the farther places from the center you get to see the majestic beauty of the island. A tropical jungle with beautiful aquatic life. It was some of the most beautiful water I have seen. While snorkeling I noticed a lot of dead or bleached coral. Coral bleaching occurs when corals expel the symbiotic algae living in their tissues, called zooxanthellae, which are essential for their health and vibrant coloration. This phenomenon happens as a stress response to environmental changes, particularly: Rising Sea Temperatures: The most common cause is prolonged exposure to elevated sea surface temperatures due to global warming. A mere one degree celsius change in water temperature can destroy coral reefs and aquatic habitats. On my travels I have really seen the starting effects of climate change first hand. City centers are over polluted and crowded, cold climates such as Nepal and Georgia are seeing less snow, and sea temperature levels are rising. We all need to do our part to help minimize greenhouse emissions to reduce global warming. After snorkeling in Shark bay Zach and I had lunch at Eagle's View. I ordered a grilled whole grouper. The waitress said her dad is a fisherman and caught the fish fresh today and I hand picked the exact fish I was going to eat. I was surprised they have grouper in the gulf of Thailand. It was really yummy but Florida grouper still reigns supreme. I explored some other lowkey beaches with the motorbike and finally found a good beach to skimboard! Hopefully tomorrow I can go back and try to ride. At sunset Zach and I went to Mango viewpoint, a high viewpoint on the mountain. It was beautiful and relaxing. It was a pain getting the motorbike up and down the mountain but it was well worth it. After sunset I got a 10 dollar haircut on the side of the road from a Thai woman. It is crazy how much you can learn about business from these small business owners. This woman has a single chair on the main walking road of Koh Tao. Everyone can see her working and how many clients she has. She has been completely full the past three days. It really proves how real estate is king, location matters, and seeing is believing. People are more inclined to pay for a service, whether it is a rock climbing gym, haircut, or club if they see the vibe and the traffic going through the place.`,
     images: [
-      { src: '/assets/images/misc/kobeachy0.jpg', alt: 'Koh Tao beach view' },
+      { src: '/assets/images/misc/kobeachy0.webp', alt: 'Koh Tao beach view' },
       {
-        src: '/assets/images/misc/kobeachy1.jpg',
+        src: '/assets/images/misc/kobeachy1.webp',
         alt: 'Koh Tao beach scenery',
       },
       {
-        src: '/assets/images/misc/mangoview.jpg',
+        src: '/assets/images/misc/mangoview.webp',
         alt: 'Mango viewpoint sunset',
       },
     ],
@@ -75,9 +75,9 @@ export const december2024Posts: BlogPost[] = [
       'An action-packed day in Koh Tao with Muay Thai training, beach volleyball, and exploring the Israeli backpacker scene.',
     content: `Today was a very active day. I woke up and went to the beach to do some push ups and stretches. After waking up my body I walked the beach and the streets of Koh Tao to get an understanding of the city. I always like aimlessly wandering a new place, you always seem to stumble upon some cool places. I spent the majority of the morning running around the island looking for a working ATM. All of the shops and restaurants here only accept cash. After going to over 5 different ATMS and none of them working I gave up and decided to go read some of my book. Zach and I met up for lunch around 1300 at Flower restaurant and we had really good mango sticky rice and pad Thai. In the afternoon I played footvolley with some Israelis on the beach. The beach near my hostel is literally filled with Israelis. It is almost like they just all came from Tel Aviv to this 10m strip of beach in Koh Tao, doing the same exact things. After a good round of footvolley I went to train Muay Thai at a local gym. This was my first time properly training and I learned the proper footwork and form. I never realized how tactical and precise martial arts is. From the angle you throw a punch to the timing of the footwork to make sure you are balanced. I really enjoyed the two hour session and I learned a lot. It was a really good workout too, working my whole body. After finishing Muay Thai I went to the beach to catch sunset. To my surprise a beach volleyball net was set up, my favorite! I was able to play three games and played really well. I like beach volleyball a lot. At night Zach and I met up again and had a great dinner. I had a full white snapper. We drank some kombucha after dinner instead of alcohol to not ruin the active, healthy day I had.`,
     images: [
-      { src: '/assets/images/misc/kohtao1.jpg', alt: 'Koh Tao island life' },
+      { src: '/assets/images/misc/kohtao1.webp', alt: 'Koh Tao island life' },
       {
-        src: '/assets/images/misc/kotao2.jpg',
+        src: '/assets/images/misc/kotao2.webp',
         alt: 'Koh Tao beach activities',
       },
     ],
@@ -120,7 +120,7 @@ export const december2024Posts: BlogPost[] = [
       'Exploring Bangkok by motorbike, visiting Iconosiam mall, and reflecting on the concept of international landscaping.',
     content: `Another midday blog post! Nothing screams freedom like riding on the back of a motorbike through Bangkok, swerving in and out of traffic and running through red lights with sandals and no helmet. Sorry mom. It was sketchy but I effectively rode a motorcycle for four years in university so I wanted to try it out. I woke up this morning a little tired and walked to a nice park to do some stretches and workout. I picked up a passionfruit juice along the way which was so fresh and yummy. It has been about a month since I worked out because it was too cold in Nepal and the trek took up all my time. I look forward to getting back on the grind here in Thailand. After the workout I headed to Iconosiam, a brand new 8 story mall in Bangkok. On the ground floor there was so much food and a floating market with street vendors. Thailand is really the master of street food and vending. There is almost any food you can think of on the street and clothes as well. The food ranges from noodles, fruit, to scorpions, alligator and worms. It was cool how they integrated the street food market into the boujee mall. I went up and down the 7 stories to see what they were selling. I got a nice Thai boba tea, edamame, and boiled peanuts! If you really know me you know I love boiled peanuts. A mall in Thailand was the last place I expected to see my niche favorite snack. I really want to try dry needling for my piriformis of my left hip so I went to an office which offered it but the doctor was not there. I arrived back at my hostel around 1500. Tonight I look forward to celebrating shabbat at Chabad here in Bangkok. The Chabad here is unreal, it has a rooftop garden, two restaurants, a lounge for backpackers, and more. It is right in the heart of the city and is at least a 10 million dollar building. It will be nice to sing and connect. On Sunday I leave for Koh Tao, an island on the southeast side of Thailand. I am really looking forward getting back to beach vibes since Kenya. Hopefully I can find an outdoor gym, play beach volleyball, and play mermaids or beached whales in the ocean.`,
     images: [
-      { src: '/assets/images/misc/thaipark.jpg', alt: 'Thai park workout' },
+      { src: '/assets/images/misc/thaipark.webp', alt: 'Thai park workout' },
     ],
   },
   {
@@ -148,8 +148,8 @@ export const december2024Posts: BlogPost[] = [
       "Flying from Nepal to Thailand, reuniting with Zach, and first impressions of Bangkok's famous Khao San Road.",
     content: `Today was a nice day. I woke up and packed my bags to head to Thailand. I spent the morning reading my new book, The Black Tulip and had a nice breakfast at 4stories. Around noon I met up with Maya and Shantel, two Israeli girls who were taking the same flight as me to Bangkok. Yesterday I went to donate my needed stuff to Chabad where there is a pile of used trekking gear for people to take. While I was there I ran into Maya and Shantel and we found out we were on the same flight to Thailand. So today we met up and shared a taxi to the airport, it was super cheap. They spent a whole 2 months in Nepal! Israelis really love to travel super slow and soak in the whole culture. At the airport I reunited with Zach who went to India for a 48 hour trip. The flight to Thailand was a brief 3.5 hours. When we landed we went to a convenience store and got seaweed snacks. It was nice being back in East Asia since my Japan trip a year ago with nice convenience store snacks. We took a 45 minute taxi to our hostel in the city center. After dropping off our bags Zach and I got mango sticky rice at a restaurant called Myth, recommended by my friend Kyle. At the ATM I took out some cash and somehow misplaced my debit card. I hope I can get a new one shipped here. After dinner we walked the streets of the place Khao San road. This place was consumption and a tourist zoo. Super loud clubs blaring music, people trying to sell you random shit, and tons of food stalls. Also in Thailand weed is legal and you can just rip bong or smoke a J anywhere. I did not realize this. The street was a little much and kind of disgusting seeing how much filth and partying was going on. On this trip I have rarely gone out or drank so it was weird seeing so many westerners go out of their way just to smoke or party. I can see why the Hangover was set in Bangkok. After walking this famous street we headed back to our hostel to rest. Looking forward to exploring the real parts of the city tomorrow.`,
     images: [
-      { src: '/assets/images/misc/flight.jpg', alt: 'Flight to Bangkok' },
-      { src: '/assets/images/misc/mango.jpg', alt: 'Mango sticky rice' },
+      { src: '/assets/images/misc/flight.webp', alt: 'Flight to Bangkok' },
+      { src: '/assets/images/misc/mango.webp', alt: 'Mango sticky rice' },
     ],
   },
   {
@@ -165,7 +165,7 @@ export const december2024Posts: BlogPost[] = [
     content: `Well today is my last day in Nepal. A total of three weeks filled with many learnings and memories. Nepal is one of my favorite countries I have ever visited and I recommend it to everyone. The people are friendly, the nature is beautiful and the culture is unique. Here are some key takeaways from my three weeks in the Himalayan gem. 1. Urban planning must be resilient for future urbanization. The narrow streets here are slammed with motorcycles and cars. The city is unable to handle the boom in urbanization. People around the globe will continue to move to city centers for opportunities so it's essential our city infrastructure can handle the expected growth. 2. Variety of food options is healthy. There is not much variety here and it made me grateful for the plethora of cuisine in the US. 3. Don't take a warm shower and toilet paper for granted 4. Warm weather makes me feel more alive/energized. It is harder to workout in the cold. 5. Need to do our part in minimizing pollution/littering/global warming, it is a big and growing issue. 6. Paved roads are an amazing invention. Also today I was able to get an hour massage at seeing hands. Seeing hands is a massage studio which employs blind people. In Asia, the tradition of blind masseur is centuries old. It is well known that their increased sense of perception and touch makes them ideally suited for massage therapists. On my travels I have ran across this place and a coffee shop in Africa which employs deaf people. I think this type of business is great for awareness and giving people with disabilities opportunities to be social and work. In the US I have never heard of such a concept and it seems that we just try to hide our disabled citizens and are ashamed. Many of these people are amazing individuals with great talents to lend a hand to. Also today I tried a tablespoon of mad honey in my tea while reading. Mad honey is a rare and potent honey derived from the nectar of Rhododendron flowers, which contain natural neurotoxins. It is praised for its medicinal properties and psychoactive effects. I felt alert and a little etheric. It was cool trying a local product straight from the Himalayas. Tomorrow I fly to Bangkok Thailand for the next leg of the journey. I have been wanting to go to Thailand for a while so I am excited to relax on the beach, train Muay Thai, and explore.`,
     images: [
       {
-        src: '/assets/images/misc/seeinghands.jpg',
+        src: '/assets/images/misc/seeinghands.webp',
         alt: 'Seeing Hands massage studio',
       },
     ],
@@ -182,7 +182,10 @@ export const december2024Posts: BlogPost[] = [
       'Enduring a challenging 10-hour bus ride from Pokhara to Kathmandu on bumpy, unpaved roads.',
     content: `Sometimes it is overlooked the less glamorous parts of traveling, which is traveling itself. Today I took a 10 hour bus ride from Pokhara back to Kathmandu. I booked the nicer bus with plushy seats and reclining for a couple extra bucks but it still made the transit pretty brutal. The bus took off at 7:30 in the morning and arrived in Kathmandu around 16:30. Traveling these long distances and for a long time really tests your patience. First I was told I could not recline my seat back which was annoying but not the end of the world. The Nepali guy sitting next to me decided to play his Tik Tok feed out loud for a solid thirty minutes. He also was man spreading and had his arms and legs all over me, despite being 5 foot 3. I pride myself on my patience but I did not want to deal with it anymore so I decided to move to the back of the bus. In the back of the bus the seats are more stiff so I had to roll with the punches. A couple minutes later a kid in front of me starts vomiting vigorously and audibly. At this point I just surrendered and tried to rest. I could not rest because my mind was exploring thoughts of life. Another aspect which made the trip pretty brutal was that the roads in Nepal are rarely paved. The entirety of the ride was so bumpy. At times I even got airborne from the large bumps. I was relieved to make it back to Kathmandu tonight. I felt emotional because it was the final step to complete the trek. I retrieved my bags from the trek company and relished in the busy streets of Kathmandu. I have enjoyed taking the past few days very slowly, not spending much money and recuperating after the trek and before a busy time in Thailand. Tomorrow is my last day in the great country of Nepal. Hopefully I can workout and get a massage.`,
     images: [
-      { src: '/assets/images/misc/pokhrastop.jpg', alt: 'Bus stop in Pokhara' },
+      {
+        src: '/assets/images/misc/pokhrastop.webp',
+        alt: 'Bus stop in Pokhara',
+      },
     ],
   },
   {
@@ -211,14 +214,14 @@ export const december2024Posts: BlogPost[] = [
     content: `This is a recount of Monday December 9th 2024, one of the most challenging days of my life. Today I woke up at 3AM to trek through the Thorong La Pass: elevation of 5,416 m (17,769 ft). I slept in all my layers, base layer, fleece, windbreaker, down jacket, two pairs of socks, so I did not have to fumble around putting on clothes early this morning. I woke up with a slight headache due to the altitude. The starting altitude was 4500m. I put on my head lamp and went to the dining area to have a black tea and Tibetan bread. I was scared how my stomach would react so I did not eat that much. We started the trek around 4AM and it was pitch black dark. It was -17 degrees Fahrenheit. I did not even think of the cold because I was trying to fight off my headache. The stars were numerous and so bright. The first two hours was straight uphill. As the altitude increased breathing became harder and my heart rate accelerated. I only could see two feet in front of me due to the darkness and focused on going forward slowly. After five steps I would have to take a break and was huffing and puffing. I felt dizzy. My heart felt like it was about to burst out of my chest. I was nervous I would pass out and roll down the side of the cliff. One wrong step or slip on a rock could send you rolling thousands of meters to death. Every time I needed a sip of water it was frozen and I had to exert so much effort to unfreeze it. The sun started peaking over the mountain just at the second half of the leg, around 6:45 am. For a second I thought I was going to be stuck in perpetual darkness and realized how thankful I am for the sunlight. At the halfway mark we stopped in a closed teahouse to shield ourselves from the wind. At this point it was probably -25 degrees Fahrenheit. I had hand warmers but my thumbs felt numb and like they were about to fall off. I was dizzy and my stomach was churning, I thought I would throw up or pass out any second. We took a nice long break in the closed tea house before starting the next leg. The second half was just as hard due to the increasing altitude. Now I would take five steps and had to stop. I tried to calm my heart and breathe. In the mountains everything is so quiet, you can hear your neuron synapsis. Every time we made it over a hill I thought we were finished, but it seemed to never end. The last thirty minutes I literally was taking one step every three seconds. When I reached the top it was a relief. We took some pictures at the 5416m (17,769 feet) peak of the world's largest pass. We thought it was time to celebrate but then we had to trek another four hours downhill to lunch. After being so gassed that was the last thing I wanted to hear. It started snowing on the back side of the mountain and the snow would get into my clothing making me cold and shiver. It hurt my knees going downhill. I couldn't believe we needed to trek more after the four most excruciating hours of my life. Horses passed us on the way and I never wanted to ride a horse more. After a very long four hours downhill we made it to lunch. It was nice sitting in a local place to rest and eat. The host made a fire and we ate simply. I reflected how simple humans can be. After lunch we had one more hour trek. It was snowing hard and windy but we had to power through. We stopped by Muktinath temple and finally made it back to society. Unfortunately at the hotel the electricity was broken so that meant no shower or running water. This was one of the most difficult experiences of my life and I am happy we did it. When I was hating the trek my mind took me to warm places and places of love. I hadn't had a good shower or clean clothes in a week and a half. This trek pushed me to my limits. It was one of the hardest things I have ever done in the moment but it all fades away after. When you do hard things it is important to tell yourself the pain is only temporary.`,
     images: [
       {
-        src: '/assets/images/misc/thorangla.jpg',
+        src: '/assets/images/misc/thorangla.webp',
         alt: 'Thorong La Pass peak sign',
       },
       {
-        src: '/assets/images/misc/thoranglaview.jpg',
+        src: '/assets/images/misc/thoranglaview.webp',
         alt: 'View from Thorong La Pass',
       },
-      { src: '/assets/images/misc/muktinath.jpg', alt: 'Muktinath temple' },
+      { src: '/assets/images/misc/muktinath.webp', alt: 'Muktinath temple' },
     ],
   },
   {
@@ -255,15 +258,15 @@ Tea culture is wonderful.
 Overall, it was an unforgettable experience. It was painful and uncomfortable at times, but incredibly rewarding. I'm not jumping with excitement to do another intense trek anytime soon, but I believe it will call me again in the future.`,
     images: [
       {
-        src: '/assets/images/misc/teahouse.jpg',
+        src: '/assets/images/misc/teahouse.webp',
         alt: 'Traditional tea house in the mountains',
       },
       {
-        src: '/assets/images/misc/bestphoto.jpg',
+        src: '/assets/images/misc/bestphoto.webp',
         alt: 'Best photo from the trek',
       },
       {
-        src: '/assets/images/misc/trekkin.jpg',
+        src: '/assets/images/misc/trekkin.webp',
         alt: 'Trekking through the Himalayas',
       },
     ],
