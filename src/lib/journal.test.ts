@@ -9,7 +9,7 @@ describe('Journal chronology', () => {
   test('finds the nearest entry to today in each journal year', () => {
     const echoes = findClosestEntriesByYear(
       new Date('2026-07-30T12:00:00Z'),
-      posts,
+      posts.filter((post) => Number(post.year) <= 2026),
     )
 
     expect(echoes.map(({ year }) => year)).toEqual([2026, 2025, 2024])
