@@ -27,6 +27,7 @@ import { september2026Posts } from './blog-posts/2026-september'
 import { october2026Posts } from './blog-posts/2026-october'
 import { november2026Posts } from './blog-posts/2026-november'
 import { december2026Posts } from './blog-posts/2026-december'
+import { january2027Posts } from './blog-posts/2027-january'
 
 export type BlogArchive = {
   year: number
@@ -67,9 +68,21 @@ export const allBlogPosts: BlogPost[] = [
   ...october2026Posts,
   ...november2026Posts,
   ...december2026Posts,
+  ...january2027Posts,
 ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 
 export const blogArchives: BlogArchive[] = [
+  {
+    year: 2027,
+    slug: 'january',
+    title: 'January 2027: New Year in the Netherlands',
+    date: '2027-01-01',
+    displayDate: 'January 2027',
+    excerpt:
+      "Starting the fourth year of the blog in Serooskerke with Rachel's family, and thinking about simple living and ambition.",
+    image: '/assets/images/blog/2026/may/may-2026.webp',
+    imagePosition: 'center 52%',
+  },
   {
     year: 2026,
     slug: 'december',
